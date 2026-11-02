@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "topicId": "hbv-markers",
+  "title": "两份都有抗体的结果，说明了什么？",
+  "goal": "用指标组合和给定条件解释结果，区分有依据的判断与暂时不能确定的判断。",
+  "instructions": "以下均为虚构教学结果，不是真实化验单。先比较甲、乙，再处理两个变式。请保留你的理由；搭子收到回答后再与你讨论。",
+  "stimulus": {
+    "text": "题设：均为成人常规教学情境，排除近期被动输入抗体等特殊因素。甲有完成乙肝疫苗全程接种的记录，题目给定其接种后抗体应答达到保护性水平。阳性与阴性只表示本项结果，不能直接代替完整结论。",
+    "table": {
+      "caption": "甲与乙：只有一项结果不同。可点选你认为有区分作用的单元格。",
+      "columns": ["指标", "甲", "乙"],
+      "rows": [["HBsAg", "阴性", "阴性"], ["抗-HBs", "阳性", "阳性"], ["总抗-HBc", "阴性", "阳性"]],
+      "selectable": true
+    }
+  },
+  "questions": [
+    {
+      "id": "comparison", "type": "single",
+      "prompt": "结合题设，哪种解释最有依据？",
+      "choices": [
+        {"id":"both-infected","text":"两人都有抗体，所以都支持当前感染"},
+        {"id":"different-history","text":"甲支持接种后免疫，乙支持既往自然感染后恢复"},
+        {"id":"both-vaccinated","text":"两人抗-HBs均阳性，所以都只能来自接种"}
+      ],
+      "requireReason": true, "reference": {"answer": "different-history"}
+    },
+    {
+      "id": "isolated", "type": "single",
+      "prompt": "丙：HBsAg阴性、抗-HBs阴性、总抗-HBc阳性。现有结果支持怎样的回答？",
+      "choices": [
+        {"id":"never","text":"肯定从未感染，因为表面抗原阴性"},
+        {"id":"uncertain","text":"有多种可能，不能只凭这三项唯一确定"},
+        {"id":"acute","text":"肯定是急性感染，因为核心抗体阳性"}
+      ],
+      "requireReason": true, "reference": {"answer": "uncertain"}
+    },
+    {
+      "id": "current", "type": "text",
+      "prompt": "丁：HBsAg阳性、抗-HBs阴性、总抗-HBc阳性。题目另给结果已经确认，且排除近期接种后一过性阳性。有人说“肯定是慢性肝炎，而且肝损伤很重”。你会怎样回应？请分别说出能判断的和还不能判断的。",
+      "requireReason": false
+    }
+  ],
+  "rubric": {
+    "criteria": [
+      "甲乙比较应结合总抗-HBc不同及接种题设。抗-HBs可以来自感染恢复或接种；只有疫苗免疫不产生抗-HBc。若选项正确但理由是‘抗-HBc是另一种保护性抗体’，仍需补讲检测对象。",
+      "孤立性总抗-HBc阳性不是唯一结论：可举既往感染后抗-HBs消退、隐匿感染或假阳性等；不要求学生列全，但必须说明信息不足，不把它判作肯定从未感染或肯定急性感染。",
+      "丁在确认结果及排除给定特殊因素的前提下支持当前感染；仅凭三项不能区分急慢性，也不能判断肝损伤严重程度。可提IgM抗-HBc、时间经过、肝功能等缺失信息，但不要求提供治疗。IgM也并非在所有情形下唯一判定急性。",
+      "依据为examples/hepatitis/material.md对应小节、CDC MMWR 2023 Interpretation of Screening Tests和Table 1及脚注；客观选择核对不代替开放理由判读。"
+    ],
+    "misconceptions": [
+      {"idea":"把所有抗体都当成当前感染的证据","next":"先确认他把抗-HBs的检测对象认成了什么，再比较甲乙中唯一不同的一行"},
+      {"idea":"把表面抗原阴性理解为从未感染","next":"用乙或丙追问阴性能排除哪项证据，不能排除哪些历史"},
+      {"idea":"把当前感染等同于慢性且严重","next":"请区分当前感染、时间经过和肝损伤三个不同问题"}
+    ]
+  }
+}

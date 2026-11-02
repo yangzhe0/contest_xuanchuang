@@ -1,0 +1,17 @@
+{
+  "id": "infectious-diseases-hbv",
+  "title": "传染病学 · 病毒性肝炎",
+  "scope": "乙肝血清学：表面抗原、表面抗体、核心抗体的含义与组合；不展开治疗",
+  "topic": {
+    "id": "hbv-markers",
+    "title": "同样是抗体阳性，为什么含义不同？",
+    "goal": "区分抗原与抗体，结合三项指标解释接种后与既往感染后的典型组合，并识别不能单凭现有信息下结论的情况",
+    "next": "先回答学生对抗体阳性的疑问，需要时打开结构与指标观察页"
+  },
+  "initialQuestion": "我在学传染病学的病毒性肝炎。抗-HBs和抗-HBc都是抗体，为什么一个阳性和另一个阳性的意思不一样？别让我背表，先帮我理解。",
+  "rights": "独立编写中文学习材料、虚构教学条件和概念示意；学校课件只作课程定位并链接，不随包分发；不使用第三方插图。CDC免费原件可从原站阅读，引用不表示其认可本项目。",
+  "sources": [
+    {"label":"南方医科大学《传染病学》病毒性肝炎","locator":"学习指南：二（二）3、二（六）3；课件上册13、15页，下册19页。原课件不随包分发","url":"https://aike.smu.edu.cn/course/view.php?id=2696&section=4"},
+    {"label":"CDC MMWR 2023 乙肝筛查与检测建议","locator":"Interpretation of Screening Tests；Table 1及脚注。仅用于核对指标含义，不在本单元讲授美国筛查政策","url":"https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm"}
+  ]
+}

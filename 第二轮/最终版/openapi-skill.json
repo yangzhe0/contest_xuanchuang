@@ -1,0 +1,817 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "医学血清学课程伴学接口",
+    "version": "1.1.0",
+    "description": "高校医护课程与合成病例教学接口。教材按章/节定位，公开指南按条款定位，不复制教材正文、不编造页码。mode=preset为已内置的课程内容；mode=live为在线生成；mode=local为故障兜底。"
+  },
+  "servers": [
+    {
+      "url": "https://study3.zheoi.com",
+      "description": "旋创赛3线上教学服务"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "getCourseHealth",
+        "summary": "服务健康与网关配置状态",
+        "responses": {
+          "200": {
+            "description": "只返回配置状态，不包含凭据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "modelConfigured": {
+                      "type": "boolean"
+                    },
+                    "project": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "modelStatus": {
+                      "type": "object",
+                      "properties": {
+                        "lastSuccess": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "lastGateway": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "failures": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/knowledge": {
+      "get": {
+        "operationId": "getCourseKnowledge",
+        "summary": "获取五大考点、权威来源、12个典型组合和10道种子题",
+        "responses": {
+          "200": {
+            "description": "公开教学知识库",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sandbox-explain": {
+      "post": {
+        "operationId": "explainSerology",
+        "summary": "生成三步启发式临床推演",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "教学结果；mode=local时为本地兜底，不能声称在线生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplainResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "来源不被允许"
+          },
+          "413": {
+            "description": "请求体过大"
+          },
+          "415": {
+            "description": "媒体类型错误"
+          },
+          "429": {
+            "description": "请求过密或并发已满"
+          }
+        }
+      }
+    },
+    "/api/generate-quiz": {
+      "post": {
+        "operationId": "generateTargetedQuiz",
+        "summary": "为指定考点命制合成病例题",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuizRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "教学结果；mode=local时为本地兜底，不能声称在线生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "来源不被允许"
+          },
+          "413": {
+            "description": "请求体过大"
+          },
+          "415": {
+            "description": "媒体类型错误"
+          },
+          "429": {
+            "description": "请求过密或并发已满"
+          }
+        }
+      }
+    },
+    "/api/diagnose-error": {
+      "post": {
+        "operationId": "diagnoseLearningError",
+        "summary": "诊断错选或生成同考点变式题",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosisRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "教学结果；mode=local时为本地兜底，不能声称在线生成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosisResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "来源不被允许"
+          },
+          "413": {
+            "description": "请求体过大"
+          },
+          "415": {
+            "description": "媒体类型错误"
+          },
+          "429": {
+            "description": "请求过密或并发已满"
+          }
+        }
+      }
+    },
+    "/api/feedback": {
+      "post": {
+        "operationId": "submitStudentFeedback",
+        "summary": "提交真实试用后的匿名评价",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "已持久保存，返回随机回执；不公开反馈正文",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "receipt": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "字段、隐私或同意条件不符合要求"
+          },
+          "429": {
+            "description": "请求过密"
+          }
+        }
+      }
+    },
+    "/api/feedback/export": {
+      "get": {
+        "operationId": "exportStudentFeedback",
+        "summary": "授权导出匿名反馈Markdown表（不向普通访客公开）",
+        "security": [
+          {
+            "FeedbackExportKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "markdown",
+                "json"
+              ],
+              "default": "markdown"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "反馈表或授权记录，供项目说明书采用；条数不能证明独立真实用户数",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "缺少或错误的导出管理码"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "State": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "s",
+          "a",
+          "e",
+          "b",
+          "c",
+          "ig",
+          "dna"
+        ],
+        "properties": {
+          "s": {
+            "type": "boolean",
+            "description": "HBsAg阳性"
+          },
+          "a": {
+            "type": "boolean",
+            "description": "Anti-HBs阳性"
+          },
+          "e": {
+            "type": "boolean",
+            "description": "HBeAg阳性"
+          },
+          "b": {
+            "type": "boolean",
+            "description": "Anti-HBe阳性"
+          },
+          "c": {
+            "type": "boolean",
+            "description": "Anti-HBc阳性"
+          },
+          "ig": {
+            "type": "string",
+            "enum": [
+              "IgM",
+              "IgG"
+            ]
+          },
+          "dna": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "positive",
+              "negative"
+            ]
+          }
+        }
+      },
+      "Quiz": {
+        "type": "object",
+        "required": [
+          "id",
+          "topicId",
+          "stem",
+          "options",
+          "answer",
+          "analysis",
+          "errorTag",
+          "wrongReasons"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topicId": {
+            "type": "string",
+            "enum": [
+              "types",
+              "markers",
+              "window",
+              "failure",
+              "nursing"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "A2",
+              "A3"
+            ]
+          },
+          "stem": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "options": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
+          "answer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "正确答案下标，0=A，4=E"
+          },
+          "analysis": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "errorTag": {
+            "type": "string",
+            "enum": [
+              "概念张冠李戴",
+              "题干关键体征漏读",
+              "时间窗动态演变混淆",
+              "护理措施禁忌误判"
+            ]
+          },
+          "wrongReasons": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "string"
+            },
+            "description": "与选项同序，正确项允许空串"
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "anchor": {
+            "type": "string",
+            "enum": [
+              "types",
+              "markers",
+              "window",
+              "failure",
+              "nursing"
+            ]
+          },
+          "variantKind": {
+            "type": "string"
+          }
+        }
+      },
+      "Diagnosis": {
+        "type": "object",
+        "required": [
+          "tag",
+          "thinking",
+          "explanation",
+          "anchorTopicId"
+        ],
+        "properties": {
+          "tag": {
+            "type": "string"
+          },
+          "thinking": {
+            "type": "string",
+            "minLength": 1
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchorTopicId": {
+            "type": "string",
+            "enum": [
+              "types",
+              "markers",
+              "window",
+              "failure",
+              "nursing"
+            ]
+          }
+        }
+      },
+      "Step": {
+        "type": "object",
+        "required": [
+          "title",
+          "body"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "correctIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "label",
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "ExplainRequest": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/State"
+          },
+          "topicId": {
+            "type": "string",
+            "enum": [
+              "types",
+              "markers",
+              "window",
+              "failure",
+              "nursing"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 1200
+          },
+          "realtime": {
+            "type": "boolean",
+            "default": false,
+            "description": "true强制在线推演；默认六个精确预设直接返回预置卡片"
+          }
+        }
+      },
+      "QuizRequest": {
+        "type": "object",
+        "properties": {
+          "topicId": {
+            "type": "string",
+            "enum": [
+              "types",
+              "markers",
+              "window",
+              "failure",
+              "nursing"
+            ]
+          },
+          "excludeIds": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "DiagnosisRequest": {
+        "type": "object",
+        "required": [
+          "selected"
+        ],
+        "description": "种子题传quizId；在线题必须同时传回完整quiz对象。本公开教学接口不用于正式考试或防作弊评分。",
+        "properties": {
+          "quizId": {
+            "type": "string"
+          },
+          "quiz": {
+            "$ref": "#/components/schemas/Quiz"
+          },
+          "selected": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "variant": {
+            "type": "boolean",
+            "default": false
+          },
+          "prepared": {
+            "type": "boolean",
+            "default": false,
+            "description": "variant=true且prepared=true时，种子题直接返回其独立预置变式"
+          }
+        }
+      },
+      "ExplainResponse": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            }
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "local",
+              "preset"
+            ]
+          },
+          "gateway": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "fallback"
+            ]
+          },
+          "notice": {
+            "type": "string"
+          }
+        }
+      },
+      "QuizResponse": {
+        "type": "object",
+        "properties": {
+          "quiz": {
+            "$ref": "#/components/schemas/Quiz"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "local",
+              "preset"
+            ]
+          },
+          "notice": {
+            "type": "string"
+          }
+        }
+      },
+      "DiagnosisResponse": {
+        "type": "object",
+        "properties": {
+          "diagnosis": {
+            "$ref": "#/components/schemas/Diagnosis"
+          },
+          "quiz": {
+            "$ref": "#/components/schemas/Quiz"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "local",
+              "preset"
+            ]
+          },
+          "notice": {
+            "type": "string"
+          }
+        }
+      },
+      "FeedbackRequest": {
+        "type": "object",
+        "required": [
+          "major",
+          "grade",
+          "alias",
+          "modules",
+          "rating",
+          "comments",
+          "consent"
+        ],
+        "properties": {
+          "major": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "grade": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "alias": {
+            "type": "string",
+            "maxLength": 24,
+            "description": "匿名昵称或短代号，不填完整学号"
+          },
+          "modules": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "enum": [
+                "考点与双锚点",
+                "血清学沙盘",
+                "三步推演",
+                "病例自测",
+                "错因与变式",
+                "路演导览"
+              ]
+            }
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comments": {
+            "type": "string",
+            "maxLength": 1200
+          },
+          "suggestions": {
+            "type": "string",
+            "maxLength": 800
+          },
+          "consent": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "FeedbackExportKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Feedback-Export-Key",
+        "description": "反馈导出专用管理码，非模型凭据；只由研究者保管"
+      }
+    }
+  }
+}

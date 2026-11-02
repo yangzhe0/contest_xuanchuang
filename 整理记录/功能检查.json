@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "command": "npm test",
+      "directory": "第一轮/源码",
+      "passed": true
+    },
+    {
+      "command": "npm run check",
+      "directory": "第二轮/01-旋创赛/课程搭子",
+      "passed": true,
+      "tests": 7
+    },
+    {
+      "command": "npm test",
+      "directory": "第二轮/01-旋创赛/重做版",
+      "passed": true,
+      "tests": 6
+    },
+    {
+      "command": "npm run check",
+      "directory": "第二轮/最终版",
+      "passed": true
+    },
+    {
+      "command": "node scripts/integration.mjs",
+      "directory": "第二轮/最终版",
+      "passed": true
+    },
+    {
+      "command": "node --check server.mjs and isolated HTTP checks",
+      "directory": "第二轮/02-02版本",
+      "passed": true
+    }
+  ],
+  "productionDeploymentChanged": false,
+  "remoteCreated": false,
+  "pushedToGitHub": false
+}

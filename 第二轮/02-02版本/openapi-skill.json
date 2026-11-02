@@ -1,0 +1,230 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "《内科学·传染病学》数字伴学工作台 API",
+    "description": "面向高校医护专业课《内科学》与《传染病护理学》「病毒性肝炎血清学标志物」模块的课后伴学服务。提供教材溯源知识库查询、血清学化验单三步启发式推演、执业医/护考靶向命题、错因透视诊断与同考点变式题生成。所有内容仅用于课后助学与考前训练，不构成临床医疗诊断或治疗建议。",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "https://study2.zheoi.com", "description": "公网入口（Cloudflare Tunnel → 127.0.0.1:24187）" }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "summary": "服务健康检查",
+        "description": "返回服务状态、当前模型名与模型网关连通性（不含任何凭据）。",
+        "responses": {
+          "200": {
+            "description": "服务正常",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "ok" },
+                    "project": { "type": "string", "example": "旋创赛2" },
+                    "model": { "type": "string", "example": "gemini-3.8-flash-high" },
+                    "gateway": { "type": "string", "example": "ok" },
+                    "time": { "type": "string", "format": "date-time" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/knowledge": {
+      "get": {
+        "operationId": "getKnowledgeBase",
+        "summary": "获取完整知识库",
+        "description": "返回肝炎五大核心考点（含教材页码与原文切片）、乙肝五项 12 种开关组合判读字典、10 道带错因分析的种子真题。",
+        "responses": {
+          "200": { "description": "知识库 JSON", "content": { "application/json": { "schema": { "type": "object" } } } }
+        }
+      }
+    },
+    "/api/sandbox-explain": {
+      "post": {
+        "operationId": "sandboxExplain",
+        "summary": "血清学化验单三步启发式推演",
+        "description": "根据乙肝五项开关组合（可附学生提问），返回 Step 1 病案线索锚定（含互动判断选项）→ Step 2 免疫机制拆解 → Step 3 考场秒杀口诀的三步结构化推演卡片。网关不可用时自动降级本地教材模板。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["pattern"],
+                "properties": {
+                  "pattern": { "type": "array", "items": { "type": "integer", "enum": [0, 1] }, "minItems": 5, "maxItems": 5, "description": "依次为 HBsAg、Anti-HBs、HBeAg、Anti-HBe、Anti-HBc，1=阳性 0=阴性", "example": [1, 0, 1, 0, 1] },
+                  "igm": { "type": "boolean", "description": "Anti-HBc 分型：true=IgM 高滴度，false=IgG 为主", "example": false },
+                  "question": { "type": "string", "maxLength": 300, "description": "可选，学生的具体提问", "example": "为什么窗口期 HBsAg 和 Anti-HBs 都是阴性？" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "三步推演卡片",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": { "type": "string", "enum": ["gateway", "local"] },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "stage": { "type": "string" },
+                          "title": { "type": "string" },
+                          "content": { "type": "string" },
+                          "quiz": {
+                            "type": "object",
+                            "properties": {
+                              "ask": { "type": "string" },
+                              "options": { "type": "array", "items": { "type": "string" } },
+                              "hint": { "type": "string" }
+                            }
+                          },
+                          "anchor": { "type": "string" },
+                          "risk": {
+                            "type": "object",
+                            "properties": {
+                              "level": { "type": "string", "enum": ["high", "mid", "safe"] },
+                              "label": { "type": "string" }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "参数错误" }
+        }
+      }
+    },
+    "/api/generate-quiz": {
+      "post": {
+        "operationId": "generateQuiz",
+        "summary": "针对考点实时命制靶向题",
+        "description": "围绕指定考点实时生成一道执业医/护考 A2 型临床病例单选题（5 选 1，含解析与每个错误选项的错因分析）。网关不可用时自动从内置 10 道种子真题中抽取。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "topicId": { "type": "string", "enum": ["t1", "t2", "t3", "t4", "t5"], "example": "t2", "description": "t1病原学分型 t2五项动态演变 t3窗口期与隐匿性感染 t4重型肝炎分期 t5肝性脑病诱因与护理" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "命制的题目",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": { "type": "string", "enum": ["gateway", "local"] },
+                    "quiz": { "$ref": "#/components/schemas/Quiz" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/diagnose-error": {
+      "post": {
+        "operationId": "diagnoseError",
+        "summary": "错因透视诊断 / 同考点变式题生成",
+        "description": "mode=diagnose：对学生错选的选项出具结构化错因复盘单（错因定性标签、错选思维还原、教材锚点）；mode=variant：针对同一错因生成 1 道同考点变式题用于当场巩固。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["question", "chosen"],
+                "properties": {
+                  "mode": { "type": "string", "enum": ["diagnose", "variant"], "default": "diagnose" },
+                  "question": { "$ref": "#/components/schemas/Quiz" },
+                  "chosen": { "type": "integer", "description": "学生错选的选项下标（0-4）", "example": 0 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "诊断结果或变式题",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": { "type": "string" },
+                    "diagnosis": {
+                      "type": "object",
+                      "properties": {
+                        "tag": { "type": "string", "enum": ["概念张冠李戴", "题干关键体征漏读", "时间窗动态演变混淆", "护理措施禁忌误判"] },
+                        "analysis": { "type": "string" },
+                        "anchor": { "type": "string" },
+                        "topicId": { "type": "string" }
+                      }
+                    },
+                    "variant": { "$ref": "#/components/schemas/Quiz" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "参数错误" },
+          "429": { "description": "请求过于频繁" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Quiz": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "topicId": { "type": "string" },
+          "type": { "type": "string", "example": "A2" },
+          "difficulty": { "type": "string" },
+          "stem": { "type": "string", "description": "临床病例题干" },
+          "options": { "type": "array", "items": { "type": "string" }, "minItems": 5, "maxItems": 5 },
+          "answer": { "type": "integer", "minimum": 0, "maximum": 4 },
+          "explanation": { "type": "string" },
+          "anchor": { "type": "string", "description": "教材溯源锚点" },
+          "traps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "option": { "type": "integer" },
+                "tag": { "type": "string" },
+                "analysis": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

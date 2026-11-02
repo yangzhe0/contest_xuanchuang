@@ -1,0 +1,16 @@
+Third-party distributions, original copyright/license banners retained.
+daisyui.min.css: DaisyUI 4.12.10 / MIT
+Source: https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css
+
+alpine.esm.js: Alpine.js 3.14.8 / MIT
+Source: https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/module.esm.js
+
+chart.umd.min.js: Chart.js 4.4.7 / MIT
+Source: https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js
+
+mermaid.min.js: Mermaid 11.4.1 / MIT
+Source: https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js
+
+lucide.min.js: Lucide 0.468.0 / ISC
+Source: https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js
+Tailwind CSS 3.4.17 (MIT) is compiled locally; see package-lock.json.

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "role": "learning-extension",
+  "title": "课程学习搭子工具目录",
+  "addressRule": "Resolve relative paths against the actual origin you accessed.",
+  "tools": [
+    {"id":"hbv-serology","path":"/observe/hepatitis/","purpose":"区分乙肝表面抗原、表面抗体与核心抗体，比较虚构结果并保留判断理由","inputs":"选择三个指标、三个固定教学情境；填写判断、理由与未解决问题","output":"下载kind=course-buddy-observation的JSON或复制文字交回Agent；保存查看解释前的原始判断","limit":"概念示意不表示完整病毒结构；不是个人诊断或正式交卷；预写解释不替代Agent判读，不自动回传、评分或记为掌握"},
+    {"id":"screening-population","path":"/observe/screening/","purpose":"改变合成人群中目标状态的比例，对照灵敏度与阳性预测值各自的分母","inputs":"总人数1000；目标状态比例1至30的整数百分比；灵敏度、特异度均固定90%","output":"下载原始猜想、当前计算、观察视图、交互变化及学习者解释；由Agent读取文件继续讨论","limit":"用于该模型的课程观察，不是诊断或实际检测性能估计；不自动评分或回传"},
+    {"id":"activity","path":"/activity/","purpose":"载入本次学习者活动文件，完成观察和作答","inputs":"course-buddy learner activity schemaVersion 2","output":"下载结果JSON后由Agent导入；没有在线自动回传","supports":["table selection","bars","line","remote image/GIF","single choice","number","open answer"]},
+    {"id":"compare","path":"/compare/","purpose":"按课程提供的数据观察数量关系","inputs":"标签、有限数值、单位；2至20组","output":"包含实际数据与变更条件的JSON","limit":"只显示输入数据，不执行课程公式或医学模型"},
+    {"id":"skill","path":"/downloads/course-buddy.zip","purpose":"加载课程学习搭子与本地运行工具"}
+  ],
+  "privacy":"公开页面不提供文件上传、学习档案或交卷结果接口。本机活动与记录独立保存。",
+  "examples":[{"id":"hepatitis","path":"/activity/?example=hepatitis","course":"传染病学：乙肝血清学","status":"虚构教学情境；解释与题设已按来源核对，尚待独立专业复核"},{"id":"communication","path":"/activity/?example=communication","course":"健康教育：主信息与行动要求","status":"公开文字活动工具示例"}]
+}

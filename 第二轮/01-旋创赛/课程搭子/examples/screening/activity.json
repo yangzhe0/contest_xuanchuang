@@ -1,0 +1,6 @@
+{
+ "schemaVersion":2,"topicId":"test-performance","title":"先选出分母，再解释这个比例","goal":"区分灵敏度和阳性预测值各自观察的人群。","instructions":"观察人数表。先点选你认为应纳入阳性预测值分母的数值，再回答问题并保留理由。数据为合成例题，不对应真实检测。",
+ "stimulus":{"text":"1000人中有100人具有目标状态。题设检测的灵敏度和特异度均为90%。这里每格表示人数，不是概率。","table":{"caption":"本题的合成人数表","columns":["检测结果","有目标状态","无目标状态"],"rows":[["阳性",90,90],["阴性",10,810]],"selectable":true},"chart":{"kind":"bars","unit":"人","caption":"阳性结果中的两组人","values":[{"label":"真阳性","value":90},{"label":"假阳性","value":90}]}},
+ "questions":[{"id":"denominator","type":"single","prompt":"计算“阳性的人中有多少具有目标状态”，分母应选哪一组？","choices":[{"id":"condition","text":"有目标状态的100人"},{"id":"positive","text":"检测为阳性的180人"},{"id":"all","text":"全部1000人"}],"requireReason":true,"reference":{"answer":"positive"}},{"id":"ppv","type":"number","prompt":"本例的阳性预测值是多少？","unit":"%","requireReason":true,"reference":{"answer":50,"tolerance":0.01}},{"id":"transfer","type":"text","prompt":"假设其他条件不变，目标状态人数变少，你预计阳性预测值可能怎样变化？先说明理由，不必代入新数值。","requireReason":false}],
+ "rubric":{"criteria":["阳性预测值从所有阳性结果中看真阳性，分母90＋90；灵敏度从有目标状态者中看真阳性，分母90＋10。","数值为50%时仍要看原始理由；若说这是灵敏度或因检测质量减半，应继续辨别条件方向。","迁移题应保留灵敏度和特异度固定这一题设，并考虑假阳性来自无目标状态人群；不能推断个人诊断或所有实际人群的检测性能。"],"misconceptions":[{"idea":"把灵敏度直接当作阳性预测值","next":"让学生分别指出题目已知条件是哪一组人，再选对应分母"},{"idea":"只算出50%但说检测变差","next":"追问本题是否改变了灵敏度与特异度，比较改变的是人群组成还是检测条件"}]}
+}

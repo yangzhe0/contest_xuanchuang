@@ -1,0 +1,2031 @@
+{
+  "version": "2026.11.01-r2",
+  "title": "《内科学·传染病学》数字伴学工作台",
+  "disclaimer": "⚠️ 教学合规声明：本工作台知识库严格溯源至人民卫生出版社《内科学（第10版）》及《传染病护理学》等高校规划教材，仅供大健康相关专业学生课后助学与考前训练使用，不构成任何临床医疗诊断或治疗建议。",
+  "editorialNote": "采用高校规划教材章节与中华医学会临床指南条款双锚点。切片为原创教学转述，不复制教材正文、不编造页码。所有病例均为合成，题目为按A2/A3题型组织的原创教学命题，并非官方考试题库或历年真题。",
+  "textbooks": [
+    {
+      "id": "infectious10",
+      "title": "人民卫生出版社《传染病学（第10版）》",
+      "isbn": "9787117366168",
+      "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1",
+      "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+      "status": "2024年版 · 按公开目录定位到章/节"
+    },
+    {
+      "id": "internal10",
+      "title": "人民卫生出版社《内科学（第10版）》",
+      "isbn": "9787117365710",
+      "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1",
+      "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎 / 第十五章 肝硬化 / 第十七章 急性肝衰竭",
+      "status": "2024年版 · 按篇/章定位，肝性脑病纳入肝硬化相关内容"
+    },
+    {
+      "id": "nursing7",
+      "title": "人民卫生出版社《内科护理学（第7版）》",
+      "isbn": "9787117330879",
+      "url": "https://www.pmphmall.com/gdsdetail/645558-323155",
+      "locator": "第四章 消化系统疾病病人的护理 · 肝硬化与肝性脑病护理",
+      "status": "2022年版 · 课程章节对齐",
+      "curriculumUrl": "https://hlxy.jzmu.edu.cn/info/1122/2601.htm"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hbv",
+      "title": "慢性乙型肝炎防治指南（2022年版）",
+      "citation": "中华医学会肝病学分会、感染病学分会 · 中华肝脏病杂志 2022;30(12):1309–1331",
+      "locator": "实验室检查 · HBV血清学标志物；自然史及临床诊断 · HBeAg阴性慢性肝炎与隐匿性感染",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/",
+      "quote": "患者血清HBsAg阴性，但血清和/或肝组织中HBV DNA阳性。"
+    },
+    {
+      "id": "cdc",
+      "title": "CDC · Clinical Testing and Diagnosis for Hepatitis B",
+      "citation": "CDC · How to interpret test results（网页，无固定页码）",
+      "locator": "How to interpret test results · 血清学组合表",
+      "url": "https://www.cdc.gov/hepatitis-b/hcp/diagnosis-testing/index.html",
+      "quote": "People who have immunity to hepatitis B from a vaccine do not develop anti-HBc."
+    },
+    {
+      "id": "failure",
+      "title": "肝衰竭诊治指南（2024年版）",
+      "citation": "中华临床感染病杂志 · DOI:10.3760/cma.j.issn.1674-2397.2024.05.001",
+      "locator": "1.1 定义；2.1 分类、表4；ACLF诊断与分级；3.1 并发症的内科综合治疗 · 肝性脑病",
+      "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf",
+      "quote": null
+    },
+    {
+      "id": "he",
+      "title": "肝硬化肝性脑病诊疗指南（2024年版）",
+      "citation": "中华医学会肝病学分会 · DOI:10.3760/cma.j.cn501113-20240630-00309",
+      "locator": "治疗 · 诱因处理；营养支持 · 能量、蛋白质与支链氨基酸（英文对照版同节）",
+      "url": "https://cmab.yiigle.com/uploads/guide_html/6797.html",
+      "quote": null,
+      "alternateUrl": "https://www.xiahepublishing.com/2310-8819/JCTH-2024-00484"
+    },
+    {
+      "id": "who",
+      "title": "WHO · Hepatitis",
+      "citation": "世界卫生组织 · 肝炎专题与分型说明（网页，无固定页码）",
+      "locator": "甲、乙、丙、丁、戊型肝炎",
+      "url": "https://www.who.int/health-topics/hepatitis",
+      "quote": null
+    },
+    {
+      "id": "failure2018",
+      "title": "肝衰竭诊治指南（2018年版）· 版本对照",
+      "citation": "中华临床感染病杂志 2018;11(6):401–410",
+      "locator": "2.4 分期：前期、早期、中期、晚期（历史教学标准）",
+      "url": "https://cmab.yiigle.com/uploads/guide_html/肝衰竭诊治指南(2018年版).html",
+      "quote": null
+    }
+  ],
+  "topics": [
+    {
+      "id": "types",
+      "short": "病原与传播",
+      "title": "病原学分型与传播途径对比",
+      "eyebrow": "01 / ETIOLOGY",
+      "sourceIds": [
+        "who",
+        "hbv"
+      ],
+      "textbookLocator": "人民卫生出版社《传染病学（第10版）》 · 第三章 病毒性疾病 · 第一节 病毒性肝炎",
+      "summary": "把传播途径与慢性化拆开记。甲、戊偏粪口；乙、丙、丁关注血液等暴露。丁型病毒依赖乙型病毒表面抗原。慢性化与感染年龄、免疫状态有关，不能背成一个固定百分比。",
+      "keypoints": [
+        "HBV是DNA病毒；其余四型为RNA病毒。",
+        "HAV不慢性化；HEV在免疫抑制者中可慢性化。",
+        "婴幼儿感染HBV的慢性化风险显著高于成人。"
+      ],
+      "columns": [
+        "分型 / 核酸",
+        "主要传播",
+        "慢性化（教学概览）"
+      ],
+      "rows": [
+        [
+          "甲 / RNA",
+          "粪口",
+          "通常不慢性化"
+        ],
+        [
+          "乙 / DNA",
+          "血液、性、母婴",
+          "成人急性感染后较少；婴幼儿高"
+        ],
+        [
+          "丙 / RNA",
+          "以血液为主",
+          "未经治疗常慢性化"
+        ],
+        [
+          "丁 / RNA",
+          "依赖HBV；血液等",
+          "叠加感染更易慢性化"
+        ],
+        [
+          "戊 / RNA",
+          "粪口、部分人畜共患",
+          "免疫抑制者可能慢性化"
+        ]
+      ],
+      "hook": "看到丁肝，先找HBV这个依赖条件。",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "病原学与流行病学",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ]
+    },
+    {
+      "id": "markers",
+      "short": "五项动态",
+      "title": "乙肝五项血清学动态演变",
+      "eyebrow": "02 / SEROLOGY",
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "textbookLocator": "人民卫生出版社《传染病学（第10版）》 · 第三章 病毒性疾病 · 第一节 病毒性肝炎；人民卫生出版社《内科学（第10版）》 · 第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+      "summary": "HBsAg提示当前感染线索，Anti-HBs提示免疫应答，Anti-HBc提示自然感染暴露。HBeAg常与复制活跃相关，但判断复制水平与传播风险仍需HBV DNA。一次血清学不能独立确定病程或是否需要治疗。",
+      "keypoints": [
+        "疫苗应答通常为Anti-HBs单独阳性，Anti-HBc阴性。",
+        "IgM偏向近期感染，也可见慢性感染急性发作。",
+        "HBsAg持续阳性超过6个月支持慢性感染。"
+      ],
+      "columns": [
+        "指标",
+        "抓住的含义",
+        "不能直接推出"
+      ],
+      "rows": [
+        [
+          "HBsAg",
+          "感染线索",
+          "病情轻重"
+        ],
+        [
+          "Anti-HBs",
+          "免疫应答",
+          "绝对不会感染"
+        ],
+        [
+          "HBeAg / Anti-HBe",
+          "e系统状态",
+          "复制量的确定数值"
+        ],
+        [
+          "Anti-HBc IgM / IgG",
+          "近期 / 既往或持续暴露线索",
+          "单次就确定病程"
+        ]
+      ],
+      "hook": "表抗看感染、表抗体看免疫、核心抗体看自然暴露。",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "实验室检查 · HBV血清学标志物",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "short": "窗口与隐匿",
+      "title": "核心窗口期与隐匿性感染机制",
+      "eyebrow": "03 / WINDOW PERIOD",
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "textbookLocator": "人民卫生出版社《传染病学（第10版）》 · 第三章 病毒性疾病 · 第一节 病毒性肝炎；人民卫生出版社《内科学（第10版）》 · 第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+      "summary": "窗口期是HBsAg已消退、Anti-HBs尚未出现的时间差，Anti-HBc IgM是关键线索。孤立核心抗体并不等于窗口期；既往感染后抗体衰减、假阳性和隐匿性感染也需鉴别。隐匿性感染必须有HBV DNA证据。",
+      "keypoints": [
+        "双阴性不是排除感染的充分条件。",
+        "孤立Anti-HBc IgG不应直接判定急性感染。",
+        "HBsAg阴性且HBV DNA阳性才满足隐匿性感染的核心定义。"
+      ],
+      "columns": [
+        "线索",
+        "优先考虑",
+        "仍需核对"
+      ],
+      "rows": [
+        [
+          "HBsAg− / Anti-HBs− / IgM+",
+          "窗口期线索",
+          "病史、复测；慢性急性发作可能"
+        ],
+        [
+          "HBsAg− / 孤立IgG+",
+          "多种解释",
+          "HBV DNA与复测"
+        ],
+        [
+          "HBsAg− / HBV DNA+",
+          "隐匿性感染",
+          "检测质量及临床背景"
+        ]
+      ],
+      "hook": "双阴先看核心IgM；隐匿必须补DNA。",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "临床诊断 · 隐匿性HBV感染；血清学鉴别",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ]
+    },
+    {
+      "id": "failure",
+      "short": "肝衰竭分期",
+      "title": "重型肝炎 / 肝衰竭临床分期",
+      "eyebrow": "04 / SEVERITY",
+      "sourceIds": [
+        "failure",
+        "failure2018"
+      ],
+      "textbookLocator": "人民卫生出版社《内科学（第10版）》 · 第四篇 消化系统疾病 · 第十七章 急性肝衰竭；人民卫生出版社《传染病学（第10版）》 · 第三章 病毒性疾病 · 第一节 病毒性肝炎",
+      "summary": "分型先核对基础肝病与起病时间，严重度再联合凝血、意识、并发症及器官功能。以下2018版分期与2024版分类/分级要点分列，学习时先读清题目指定版本，不能把PTA或INR阈值跨版本机械替换。",
+      "keypoints": [
+        "ALT不是肝脏储备功能的单独刻度。",
+        "判断严重程度必须结合INR/PTA、意识和器官功能。",
+        "黄疸加深而转氨酶下降时，应警惕胆酶分离。"
+      ],
+      "columns": [
+        "2018版分期",
+        "PTA / INR范围",
+        "同时关注的表现"
+      ],
+      "rows": [
+        [
+          "前期",
+          "40%＜PTA≤50%；INR＜1.5",
+          "黄疸进行性加深，尚未达肝衰竭标准"
+        ],
+        [
+          "早期",
+          "30%＜PTA≤40%；1.5≤INR＜1.9",
+          "无并发症及其他肝外器官衰竭"
+        ],
+        [
+          "中期",
+          "20%＜PTA≤30%；1.9≤INR＜2.6",
+          "1项并发症和/或1个肝外器官衰竭"
+        ],
+        [
+          "晚期",
+          "PTA≤20%；INR≥2.6",
+          "2个以上并发症和/或2个以上肝外器官衰竭"
+        ]
+      ],
+      "hook": "酶降未必好；胆红素、凝血、意识一起看。",
+      "textbookAnchors": [
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十七章 急性肝衰竭",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        },
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "failure",
+          "title": "肝衰竭诊治指南（2024年版）",
+          "locator": "2018版2.4分期；2024版2.1分类、表4及ACLF分级",
+          "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf"
+        },
+        {
+          "sourceId": "failure2018",
+          "title": "肝衰竭诊治指南（2018年版）· 版本对照",
+          "locator": "2018版2.4分期；2024版2.1分类、表4及ACLF分级",
+          "url": "https://cmab.yiigle.com/uploads/guide_html/肝衰竭诊治指南(2018年版).html"
+        }
+      ],
+      "versionComparison": {
+        "classicTitle": "2018版 · 经典教学分期",
+        "classicNote": "2.4节：用于亚急性与慢加急性肝衰竭，前期为预警状态。",
+        "currentTitle": "2024版 · 分类与分级更新",
+        "updates": [
+          {
+            "label": "急性肝衰竭时间窗",
+            "text": "无基础肝病史，急性起病，4周以内出现以Ⅱ级及以上肝性脑病为特征的肝衰竭；2018版为2周以内。"
+          },
+          {
+            "label": "亚急性时间窗",
+            "text": "2024版分类表为4～24周；2018版为2～26周。应同时满足相应临床诊断条件。"
+          },
+          {
+            "label": "ACLF与器官功能",
+            "text": "强调基础慢性肝病（有无肝硬化）、肝脏和/或肝外器官衰竭、短期预后，介绍COSSH等分级体系；不与旧版INR分期逐项等同。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nursing",
+      "short": "脑病与护理",
+      "title": "肝性脑病诱因与护理禁忌",
+      "eyebrow": "05 / NURSING",
+      "sourceIds": [
+        "he",
+        "failure"
+      ],
+      "textbookLocator": "人民卫生出版社《内科护理学（第7版）》 · 第四章 消化系统疾病病人的护理 · 肝硬化与肝性脑病护理；人民卫生出版社《内科学（第10版）》 · 第四篇 消化系统疾病 · 第十五章 肝硬化（肝性脑病相关内容）",
+      "summary": "消化道出血、感染、便秘与电解质紊乱是常考诱因。护理题先判断意识与误吸风险，再识别会增加氨负荷或影响神经评估的措施。现代指南不支持把长期禁蛋白当作常规护理答案。",
+      "keypoints": [
+        "碱性肠道环境有利于NH3吸收，是护理禁忌题的机制锚点。",
+        "镇静药可能掩盖或加重意识障碍，不应自行应用。",
+        "营养支持需个体化，不能机械长期禁蛋白。"
+      ],
+      "columns": [
+        "考场场景",
+        "机制锚点",
+        "易错措施"
+      ],
+      "rows": [
+        [
+          "便秘 / 消化道出血",
+          "肠源性氨负荷增加",
+          "忽视诱因"
+        ],
+        [
+          "意识改变",
+          "意识、气道与安全观察",
+          "自行加镇静药"
+        ],
+        [
+          "灌肠选择",
+          "避免增加氨吸收",
+          "碱性肥皂水"
+        ],
+        [
+          "营养护理",
+          "按病情与医嘱个体化",
+          "长期一律禁蛋白"
+        ]
+      ],
+      "hook": "先去诱因、守住气道；碱液与盲目镇静要避开。",
+      "textbookAnchors": [
+        {
+          "bookId": "nursing7",
+          "title": "人民卫生出版社《内科护理学（第7版）》",
+          "locator": "第四章 消化系统疾病病人的护理 · 肝硬化与肝性脑病护理",
+          "url": "https://www.pmphmall.com/gdsdetail/645558-323155"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十五章 肝硬化（肝性脑病相关内容）",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "he",
+          "title": "肝硬化肝性脑病诊疗指南（2024年版）",
+          "locator": "肝性脑病诱因处理与营养支持 · 蛋白质 / BCAA",
+          "url": "https://cmab.yiigle.com/uploads/guide_html/6797.html"
+        },
+        {
+          "sourceId": "failure",
+          "title": "肝衰竭诊治指南（2024年版）",
+          "locator": "肝性脑病诱因处理与营养支持 · 蛋白质 / BCAA",
+          "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf"
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "key": "s",
+      "name": "HBsAg",
+      "cn": "表面抗原"
+    },
+    {
+      "key": "a",
+      "name": "Anti-HBs",
+      "cn": "表面抗体"
+    },
+    {
+      "key": "e",
+      "name": "HBeAg",
+      "cn": "e抗原"
+    },
+    {
+      "key": "b",
+      "name": "Anti-HBe",
+      "cn": "e抗体"
+    },
+    {
+      "key": "c",
+      "name": "Anti-HBc",
+      "cn": "核心抗体"
+    }
+  ],
+  "combinations": [
+    {
+      "id": "large",
+      "label": "大三阳",
+      "bits": "10101",
+      "ig": "IgG",
+      "topicId": "markers",
+      "conclusion": "大三阳血清学模式；不能仅凭五项判定病情轻重。",
+      "risk": "high",
+      "riskText": "复制活跃可能 · 待DNA定量",
+      "point": "①③⑤阳性，HBeAg不是肝损伤刻度。"
+    },
+    {
+      "id": "small",
+      "label": "小三阳",
+      "bits": "10011",
+      "ig": "IgG",
+      "topicId": "markers",
+      "conclusion": "小三阳血清学模式；HBeAg阴性仍可存在病毒复制。",
+      "risk": "medium",
+      "riskText": "复制水平待DNA确认",
+      "point": "①④⑤阳性 ≠ 无传染性，别漏掉HBeAg阴性慢乙肝。"
+    },
+    {
+      "id": "window",
+      "label": "急性窗口期",
+      "bits": "00001",
+      "ig": "IgM",
+      "topicId": "window",
+      "conclusion": "符合窗口期的血清学线索，需结合病史与复测鉴别。",
+      "risk": "medium",
+      "riskText": "感染可能 · 不能判安全",
+      "point": "表面抗原已消退，表面抗体尚未跟上；抓核心IgM。"
+    },
+    {
+      "id": "recovered",
+      "label": "既往感染恢复期",
+      "bits": "01011",
+      "ig": "IgG",
+      "topicId": "markers",
+      "conclusion": "符合既往自然感染后恢复的模式；免疫抑制时仍应关注再激活。",
+      "risk": "low",
+      "riskText": "常规模式无复制证据",
+      "point": "②④⑤阳性；核心抗体提示自然感染，不是单纯疫苗应答。"
+    },
+    {
+      "id": "vaccine",
+      "label": "疫苗接种应答",
+      "bits": "01000",
+      "ig": "IgG",
+      "topicId": "markers",
+      "conclusion": "Anti-HBs单独阳性，结合完整接种史支持疫苗免疫应答。",
+      "risk": "low",
+      "riskText": "此模式无当前感染证据",
+      "point": "疫苗没有核心抗原刺激，通常不产生Anti-HBc。"
+    },
+    {
+      "id": "occult",
+      "label": "隐匿性乙肝",
+      "bits": "00001",
+      "ig": "IgG",
+      "dna": "positive",
+      "topicId": "window",
+      "conclusion": "HBsAg阴性且HBV DNA阳性，符合隐匿性HBV感染的核心定义。",
+      "risk": "medium",
+      "riskText": "DNA阳性 · 存在复制证据",
+      "point": "隐匿要靠DNA；孤立核心抗体本身不能确诊。"
+    },
+    {
+      "id": "negative",
+      "label": "五项全阴",
+      "bits": "00000",
+      "ig": "IgG",
+      "topicId": "markers",
+      "conclusion": "未检出五项标志物；可能易感，不能排除极早期暴露或抗体衰减。",
+      "risk": "low",
+      "riskText": "未见血清学证据 ≠ 零风险",
+      "point": "结合接种与暴露时间，不能一句“完全健康”收尾。"
+    },
+    {
+      "id": "acute",
+      "label": "急性感染线索",
+      "bits": "10101",
+      "ig": "IgM",
+      "topicId": "markers",
+      "conclusion": "支持近期感染线索；IgM也可见慢性乙肝急性发作，需病史。",
+      "risk": "high",
+      "riskText": "复制活跃可能 · 待DNA定量",
+      "point": "IgM阳性提示近期，但不是急性初感染的唯一判据。"
+    },
+    {
+      "id": "isolated",
+      "label": "孤立核心IgG",
+      "bits": "00001",
+      "ig": "IgG",
+      "topicId": "window",
+      "conclusion": "孤立Anti-HBc：既往感染抗体衰减、假阳性或隐匿性感染均可能。",
+      "risk": "medium",
+      "riskText": "不确定 · 需DNA与复测",
+      "point": "别把孤立IgG直接叫窗口期。"
+    },
+    {
+      "id": "early",
+      "label": "表面抗原单阳",
+      "bits": "10000",
+      "ig": "IgG",
+      "topicId": "markers",
+      "conclusion": "HBsAg单独阳性需复核，考虑早期感染、短暂疫苗相关阳性或检测问题。",
+      "risk": "medium",
+      "riskText": "感染待核实",
+      "point": "孤立抗原不能一张单定病程。"
+    },
+    {
+      "id": "e-negative",
+      "label": "e抗原阴性感染",
+      "bits": "10001",
+      "ig": "IgG",
+      "topicId": "markers",
+      "conclusion": "HBsAg与核心抗体阳性，e系统阴性不能排除复制。",
+      "risk": "medium",
+      "riskText": "待DNA量化",
+      "point": "e抗原阴性不等于DNA阴性。"
+    },
+    {
+      "id": "resolved2",
+      "label": "恢复后二抗体",
+      "bits": "01001",
+      "ig": "IgG",
+      "topicId": "markers",
+      "conclusion": "表面抗体和核心IgG阳性，支持自然感染后的恢复模式。",
+      "risk": "low",
+      "riskText": "常规模式无复制证据",
+      "point": "恢复期Anti-HBe不一定始终检出。"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q1",
+      "topicId": "window",
+      "type": "A2",
+      "stem": "23岁学生，数周前有乙肝相关暴露，乏力、尿黄后症状减轻。HBsAg（−）、Anti-HBs（−）、Anti-HBc IgM高滴度（+）。无既往慢性肝病史。最符合的血清学阶段是？",
+      "options": [
+        "疫苗接种后的免疫应答",
+        "仅凭双阴性排除乙肝",
+        "急性感染的窗口期线索",
+        "既往感染远期且IgG单阳",
+        "单凭此报告确诊隐匿性感染"
+      ],
+      "answer": 2,
+      "analysis": "HBsAg消退与Anti-HBs出现存在时间差，核心IgM提供近期感染线索。隐匿性感染需要HBV DNA证据；实际情境仍须病史和复核。",
+      "errorTag": "时间窗动态演变混淆",
+      "wrongReasons": [
+        "你把免疫应答和核心IgM阳性混在了一起；疫苗应答通常是表面抗体单阳。",
+        "你把两个表面指标阴性当成排除依据，漏掉核心IgM这一时间线索。",
+        "",
+        "你把IgM当成IgG，错过了题干的近期暴露与近期感染线索。",
+        "你跳过了HBV DNA这一隐匿性感染的必要证据。"
+      ],
+      "anchor": "window",
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "临床诊断 · 隐匿性HBV感染；血清学鉴别",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题"
+    },
+    {
+      "id": "q2",
+      "topicId": "markers",
+      "type": "A2",
+      "stem": "20岁护理学生完成乙肝疫苗全程接种后复查：HBsAg（−）、Anti-HBs（+）、Anti-HBc（−）。最合理的解释是？",
+      "options": [
+        "慢性乙肝活动期",
+        "急性乙肝窗口期",
+        "隐匿性感染已确诊",
+        "疫苗相关免疫应答",
+        "既往自然感染恢复"
+      ],
+      "answer": 3,
+      "analysis": "接种史与表面抗体单阳吻合；核心抗体阴性不支持既往自然感染的典型模式。",
+      "errorTag": "概念张冠李戴",
+      "wrongReasons": [
+        "你把保护性抗体当作感染抗原，忽略HBsAg阴性。",
+        "窗口期是表面两项阴性并常有核心IgM线索；本题表面抗体已阳性。",
+        "隐匿性感染必须给出HBV DNA阳性证据，题干没有。",
+        "",
+        "你把疫苗产生的表面抗体与自然感染后的核心抗体混淆了。"
+      ],
+      "anchor": "markers",
+      "sourceIds": [
+        "cdc"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "理解",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "实验室检查 · HBV血清学标志物",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题"
+    },
+    {
+      "id": "q3",
+      "topicId": "markers",
+      "type": "A2",
+      "stem": "38岁男性HBsAg持续阳性2年，本次HBeAg（−）、Anti-HBe（+）、Anti-HBc（+）。同学称“小三阳肯定没有传染性”。哪项检测最能直接评价病毒复制水平？",
+      "options": [
+        "HBV DNA定量",
+        "Anti-HBs定性",
+        "血清白蛋白",
+        "血小板计数",
+        "单次ALT"
+      ],
+      "answer": 0,
+      "analysis": "小三阳只描述e系统血清学状态，HBeAg阴性仍可能复制。病毒核酸定量直接回答复制水平问题。",
+      "errorTag": "概念张冠李戴",
+      "wrongReasons": [
+        "",
+        "你把免疫应答指标当成复制指标；表面抗体不是病毒核酸。",
+        "白蛋白反映合成功能的一部分，不能定量复制。",
+        "血小板可提供其他临床线索，但不能直接测出病毒复制量。",
+        "ALT反映肝细胞损伤，不能替代HBV DNA定量。"
+      ],
+      "anchor": "markers",
+      "sourceIds": [
+        "hbv"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "实验室检查 · HBV血清学标志物",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题"
+    },
+    {
+      "id": "q4",
+      "topicId": "window",
+      "type": "A2",
+      "stem": "体检者HBsAg（−）、Anti-HBs（−）、Anti-HBc IgG（+），尚未进行核酸检测。下列判读最严谨的是？",
+      "options": [
+        "确定处于急性窗口期",
+        "确定没有任何感染风险",
+        "确定为疫苗应答",
+        "确定为隐匿性乙肝",
+        "孤立核心抗体，需鉴别并结合HBV DNA"
+      ],
+      "answer": 4,
+      "analysis": "孤立核心IgG有多种解释，不能等同IgM窗口期，也不能缺少核酸证据就诊断隐匿性感染。",
+      "errorTag": "时间窗动态演变混淆",
+      "wrongReasons": [
+        "你把IgG读成了IgM，把远期或持续暴露线索套进近期窗口期。",
+        "你让HBsAg阴性覆盖了核心抗体阳性的鉴别价值。",
+        "疫苗通常不会产生核心抗体，题干并非表面抗体单阳。",
+        "你把一种可能性当成结论，缺少HBV DNA证据。",
+        ""
+      ],
+      "anchor": "window",
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "临床诊断 · 隐匿性HBV感染；血清学鉴别",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题"
+    },
+    {
+      "id": "q5",
+      "topicId": "types",
+      "type": "A2",
+      "stem": "病房讨论一例丁型肝炎叠加感染。带教要求找出丁型病毒完成感染过程所依赖的条件。最恰当的是？",
+      "options": [
+        "甲型肝炎病毒衣壳",
+        "乙型肝炎病毒表面抗原",
+        "丙型肝炎核心抗原",
+        "戊型肝炎抗体",
+        "患者Anti-HBs必须阳性"
+      ],
+      "answer": 1,
+      "analysis": "HDV为缺陷性RNA病毒，依赖HBV提供表面抗原；不能把同属肝炎病毒理解成可以任意互相辅助。",
+      "errorTag": "概念张冠李戴",
+      "wrongReasons": [
+        "你把同为肝炎病毒当作可互换条件，HAV不提供HDV需要的外壳。",
+        "",
+        "你把丙肝与乙肝的辅助关系记反了。",
+        "抗体不是丁型病毒装配所需的包膜来源。",
+        "表面抗体与表面抗原功能不同，题目问的是病毒依赖条件。"
+      ],
+      "anchor": "types",
+      "sourceIds": [
+        "who"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "记忆",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "病原学与流行病学",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题"
+    },
+    {
+      "id": "q6",
+      "topicId": "types",
+      "type": "A2",
+      "stem": "肾移植受者出现持续肝酶异常，核酸检测提示HEV持续感染。关于戊型肝炎慢性化，下列说法最准确的是？",
+      "options": [
+        "任何人均绝不慢性化",
+        "与乙肝一样属于DNA病毒",
+        "只经母婴传播",
+        "免疫抑制者可发生慢性感染",
+        "必须依赖HBV才能复制"
+      ],
+      "answer": 3,
+      "analysis": "HEV为RNA病毒，主要经粪口等途径传播；免疫抑制者可慢性化。绝对化口诀会漏掉这类场景。",
+      "errorTag": "题干关键体征漏读",
+      "wrongReasons": [
+        "你套用“戊肝不慢性”的绝对说法，漏读了肾移植和免疫抑制背景。",
+        "你把HBV的核酸类型移植给了HEV。",
+        "你把乙肝常见传播途径套给戊肝，并用了“只”这一绝对表述。",
+        "",
+        "依赖HBV的是HDV，题干是HEV。"
+      ],
+      "anchor": "types",
+      "sourceIds": [
+        "who"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "理解",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "病原学与流行病学",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题"
+    },
+    {
+      "id": "q7",
+      "topicId": "failure",
+      "type": "A3",
+      "stem": "合成病例组（1/2）：45岁慢性乙肝患者黄疸迅速加深，ALT由1600 U/L降至320 U/L，同时INR升高并出现嗜睡。对ALT下降最恰当的理解是？",
+      "options": [
+        "提示病情一定好转",
+        "必须结合胆红素、凝血和意识警惕病情加重",
+        "说明病毒已经清除",
+        "足以排除肝衰竭",
+        "说明可以停止观察"
+      ],
+      "answer": 1,
+      "analysis": "转氨酶降低不能脱离黄疸、凝血和意识判断；胆酶分离与功能恶化并存时需高度警惕。",
+      "errorTag": "题干关键体征漏读",
+      "wrongReasons": [
+        "你只盯住酶值下降，漏掉黄疸加深、INR升高和意识变化。",
+        "",
+        "ALT是细胞损伤指标，不等于HBV DNA，也不能证明病毒清除。",
+        "酶下降不构成排除标准；凝血和意识反而提示危险。",
+        "你把单项数字改善当作全局改善，忽略了连续观察价值。"
+      ],
+      "anchor": "failure",
+      "sourceIds": [
+        "failure"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十七章 急性肝衰竭",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        },
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "failure",
+          "title": "肝衰竭诊治指南（2024年版）",
+          "locator": "2018版2.4分期；2024版2.1分类、表4及ACLF分级",
+          "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf"
+        },
+        {
+          "sourceId": "failure2018",
+          "title": "肝衰竭诊治指南（2018年版）· 版本对照",
+          "locator": "2018版2.4分期；2024版2.1分类、表4及ACLF分级",
+          "url": "https://cmab.yiigle.com/uploads/guide_html/肝衰竭诊治指南(2018年版).html"
+        }
+      ],
+      "provenance": "原创合成教学命题"
+    },
+    {
+      "id": "q8",
+      "topicId": "failure",
+      "type": "A3",
+      "stem": "合成病例组（2/2，可独立作答）：45岁慢性乙肝患者黄疸迅速加深，ALT由1600 U/L降至320 U/L，INR升高并出现嗜睡。进一步评估肝衰竭严重度时，下列信息中最应联合观察的是？",
+      "options": [
+        "仅HBsAg是否阳性",
+        "仅一次ALT",
+        "凝血功能、意识及并发症与器官功能",
+        "仅Anti-HBs滴度",
+        "仅是否大三阳"
+      ],
+      "answer": 2,
+      "analysis": "严重度与分期需要综合肝脏合成功能、脑功能、并发症和器官功能，不由两对半组合或单项ALT决定。",
+      "errorTag": "概念张冠李戴",
+      "wrongReasons": [
+        "HBsAg提供感染线索，不是严重度分期工具。",
+        "单次ALT不能表示肝储备，更不能代表器官衰竭情况。",
+        "",
+        "表面抗体不是肝衰竭的分期刻度。",
+        "你把血清学命名当成了病情严重度。"
+      ],
+      "anchor": "failure",
+      "sourceIds": [
+        "failure"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十七章 急性肝衰竭",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        },
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "failure",
+          "title": "肝衰竭诊治指南（2024年版）",
+          "locator": "2018版2.4分期；2024版2.1分类、表4及ACLF分级",
+          "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf"
+        },
+        {
+          "sourceId": "failure2018",
+          "title": "肝衰竭诊治指南（2018年版）· 版本对照",
+          "locator": "2018版2.4分期；2024版2.1分类、表4及ACLF分级",
+          "url": "https://cmab.yiigle.com/uploads/guide_html/肝衰竭诊治指南(2018年版).html"
+        }
+      ],
+      "provenance": "原创合成教学命题"
+    },
+    {
+      "id": "q9",
+      "topicId": "nursing",
+      "type": "A2",
+      "stem": "肝硬化患者便秘3天后出现扑翼样震颤与定向力下降。护理方案讨论中，哪项措施最应避免？",
+      "options": [
+        "观察意识与生命体征",
+        "报告意识变化",
+        "评估误吸和跌倒风险",
+        "排查消化道出血等诱因",
+        "自行使用碱性肥皂水灌肠"
+      ],
+      "answer": 4,
+      "analysis": "碱性肠道环境促进非离子型氨吸收；题目考护理措施的机制。意识变化需及时报告并遵医嘱处理。",
+      "errorTag": "护理措施禁忌误判",
+      "wrongReasons": [
+        "你把必要的病情观察误判成禁忌，题目问的是应避免的措施。",
+        "报告意识变化有助于及时处置，并非禁忌。",
+        "意识障碍会增加误吸和跌倒风险，应评估。",
+        "出血、感染、便秘均应纳入诱因评估。",
+        ""
+      ],
+      "anchor": "nursing",
+      "sourceIds": [
+        "he",
+        "failure"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "nursing7",
+          "title": "人民卫生出版社《内科护理学（第7版）》",
+          "locator": "第四章 消化系统疾病病人的护理 · 肝硬化与肝性脑病护理",
+          "url": "https://www.pmphmall.com/gdsdetail/645558-323155"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十五章 肝硬化（肝性脑病相关内容）",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "he",
+          "title": "肝硬化肝性脑病诊疗指南（2024年版）",
+          "locator": "肝性脑病诱因处理与营养支持 · 蛋白质 / BCAA",
+          "url": "https://cmab.yiigle.com/uploads/guide_html/6797.html"
+        },
+        {
+          "sourceId": "failure",
+          "title": "肝衰竭诊治指南（2024年版）",
+          "locator": "肝性脑病诱因处理与营养支持 · 蛋白质 / BCAA",
+          "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf"
+        }
+      ],
+      "provenance": "原创合成教学命题"
+    },
+    {
+      "id": "q10",
+      "topicId": "nursing",
+      "type": "A2",
+      "stem": "肝硬化患者曾发生肝性脑病，目前意识清楚，准备制定长期营养护理计划。哪项表述更符合当前指南原则？",
+      "options": [
+        "所有患者终身禁食蛋白",
+        "按病情与医嘱个体化保证营养，避免长期一律禁蛋白",
+        "只吃糖即可满足长期需要",
+        "自行加用镇静药预防脑病",
+        "忽视便秘，只关注营养"
+      ],
+      "answer": 1,
+      "analysis": "营养支持需个体化。长期一律禁蛋白可加重营养不良；当前指南不支持把这种绝对化做法当作常规策略。",
+      "errorTag": "护理措施禁忌误判",
+      "wrongReasons": [
+        "你把急性期可能需要的短期调整扩大成终身措施，忽略营养不良风险。",
+        "",
+        "单一糖类不能替代完整营养支持。",
+        "你把镇静当作预防措施，可能掩盖或加重意识障碍。",
+        "便秘是可纠正的常见诱因，不能忽视。"
+      ],
+      "anchor": "nursing",
+      "sourceIds": [
+        "he"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "nursing7",
+          "title": "人民卫生出版社《内科护理学（第7版）》",
+          "locator": "第四章 消化系统疾病病人的护理 · 肝硬化与肝性脑病护理",
+          "url": "https://www.pmphmall.com/gdsdetail/645558-323155"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十五章 肝硬化（肝性脑病相关内容）",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "he",
+          "title": "肝硬化肝性脑病诊疗指南（2024年版）",
+          "locator": "肝性脑病诱因处理与营养支持 · 蛋白质 / BCAA",
+          "url": "https://cmab.yiigle.com/uploads/guide_html/6797.html"
+        },
+        {
+          "sourceId": "failure",
+          "title": "肝衰竭诊治指南（2024年版）",
+          "locator": "肝性脑病诱因处理与营养支持 · 蛋白质 / BCAA",
+          "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf"
+        }
+      ],
+      "provenance": "原创合成教学命题"
+    }
+  ],
+  "quizCollectionTitle": "执业医/护考 A2/A3 临床情境标准命题",
+  "misconceptions": [
+    {
+      "id": "e-negative",
+      "topicId": "markers",
+      "title": "小三阳 ≠ 安全无传染",
+      "trigger": "HBeAg阴性 / DNA阳性",
+      "body": "前C区或基础核心启动子（BCP）变异可使HBeAg表达降低或消失，病毒仍可复制。小三阳是血清学模式，不能据此推断病毒不复制或决定疾病严重度。需用HBV DNA定量结合肝损伤指标判断。",
+      "sourceIds": [
+        "hbv"
+      ],
+      "locator": "2022慢乙肝指南 · 病毒学与HBeAg阴性慢性肝炎"
+    },
+    {
+      "id": "isolated-core",
+      "topicId": "window",
+      "title": "孤立 Anti-HBc ≠ 隐匿性感染",
+      "trigger": "仅核心抗体阳性时重点对照",
+      "body": "窗口期关注近期病史与核心IgM；IgG单阳还可见于既往感染后表面抗体衰减、假阳性等。隐匿性HBV感染须有HBsAg阴性且血清和/或肝组织HBV DNA阳性证据。不能从五项组合越过核酸证据。",
+      "sourceIds": [
+        "hbv",
+        "cdc"
+      ],
+      "locator": "2022慢乙肝指南 · 临床诊断 / 隐匿性HBV感染"
+    },
+    {
+      "id": "igm",
+      "topicId": "window",
+      "title": "IgM阳性，也要问既往病程",
+      "trigger": "高滴度是线索，不是唯一裁决",
+      "body": "高滴度核心IgM更支持近期急性感染；低至中滴度亦可见于慢性乙肝急性发作，严重发作时也可阳性。检测方法与滴度阈值不同，不能只凭滴度分急慢性。ACLF警示需联合黄疸、凝血、意识与器官功能，IgM阳性本身不能判为ACLF。",
+      "sourceIds": [
+        "cdc",
+        "hbv",
+        "failure"
+      ],
+      "locator": "HBV血清学标志物；肝衰竭临床诊断"
+    },
+    {
+      "id": "protein",
+      "topicId": "nursing",
+      "title": "脑病护理 ≠ 长期绝对禁蛋白",
+      "trigger": "营养支持按疾病与脑病分级",
+      "body": "一般营养目标可参考蛋白质1.2–1.5 g/(kg·d)，并按病情逐步恢复，植物或乳蛋白可替代部分动物蛋白。肝硬化脑病与肝衰竭中的重度脑病须分别遵循对应指南，不统一套用同一摄入途径或目标。BCAA用于特定营养不耐受等情境，不是人人必加。长期过度限蛋白会加重负氮平衡与肌少症，影响肌肉清除氨。此为课程参数，不是个人饮食处方。",
+      "sourceIds": [
+        "he",
+        "failure"
+      ],
+      "locator": "2024肝性脑病指南 · 营养支持；2024肝衰竭指南 · 并发症 / 肝性脑病"
+    },
+    {
+      "id": "versions",
+      "topicId": "failure",
+      "title": "分期标准，先读清版本",
+      "trigger": "经典2018版 × 临床2024版",
+      "body": "2018版前/早/中/晚期分期与2024版ACLF器官衰竭分级并列学习。2024版ALF分类时间窗更新为4周以内、SALF为4–24周，并加强器官衰竭与预后评估。旧版凝血阈值不能直接当成新版COSSH分级。",
+      "sourceIds": [
+        "failure2018",
+        "failure"
+      ],
+      "locator": "2018版2.4；2024版2.1及ACLF分级"
+    }
+  ],
+  "precomputedExplain": {
+    "large": {
+      "title": "大三阳：复制线索和损伤刻度分开读",
+      "steps": [
+        {
+          "title": "病案线索锚定 & 反问",
+          "body": "①③⑤阳性，是典型大三阳模式。题目没给DNA和ALT，先别把病情轻重补出来。",
+          "question": "这张报告直接支持哪一条？",
+          "options": [
+            "HBeAg阳性，复制活跃可能；需DNA定量",
+            "一定是重型肝炎"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "title": "免疫 / 病理机制拆解",
+          "body": "HBsAg提示当前感染线索；HBeAg常与复制活跃相伴；核心IgG说明自然感染暴露。血清学组合、复制量与肝细胞损伤是三个维度。",
+          "timeline": [
+            {
+              "label": "感染线索",
+              "text": "HBsAg阳性"
+            },
+            {
+              "label": "复制水平",
+              "text": "结合HBeAg与DNA定量"
+            },
+            {
+              "label": "损伤程度",
+              "text": "ALT、凝血与病史综合判断"
+            }
+          ]
+        },
+        {
+          "title": "执业医 / 护考避坑口诀",
+          "body": "大三阳看组合，复制查DNA，轻重看功能。"
+        }
+      ],
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "topicId": "markers",
+      "mode": "preset",
+      "notice": "预置课程推演 · 本地即时展开"
+    },
+    "small": {
+      "title": "小三阳：e抗原转阴，复制就停了吗？",
+      "steps": [
+        {
+          "title": "病案线索锚定 & 反问",
+          "body": "①④⑤阳性，HBeAg阴性。若补充DNA阳性，不能叫“安全携带”。",
+          "question": "HBeAg阴性但DNA阳性，如何解释？",
+          "options": [
+            "报告矛盾，DNA应忽略",
+            "可能存在e抗原阴性复制，需结合变异与病程"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "title": "免疫 / 病理机制拆解",
+          "body": "前C区/BCP变异等可影响HBeAg表达，病毒复制并未因此必然停止。Anti-HBe出现属于e系统状态变化，并非病毒根除证明。",
+          "timeline": [
+            {
+              "label": "e系统",
+              "text": "HBeAg− / Anti-HBe+"
+            },
+            {
+              "label": "核酸证据",
+              "text": "DNA可以仍为阳性"
+            },
+            {
+              "label": "临床整合",
+              "text": "复制量与肝功能分别评价"
+            }
+          ]
+        },
+        {
+          "title": "执业医 / 护考避坑口诀",
+          "body": "小三阳不等于不复制；e抗原阴性，DNA仍要看。"
+        }
+      ],
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "topicId": "markers",
+      "mode": "preset",
+      "notice": "预置课程推演 · 本地即时展开"
+    },
+    "window": {
+      "title": "窗口期：两个表面指标之间的时间差",
+      "steps": [
+        {
+          "title": "病案线索锚定 & 反问",
+          "body": "HBsAg（−）、Anti-HBs（−），核心IgM阳性，近期有暴露线索。双阴性真能排除感染吗？",
+          "question": "哪条解释保留了关键时间线索？",
+          "options": [
+            "双阴可排除感染",
+            "考虑窗口期，结合病史、复测与核酸"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "title": "免疫 / 病理机制拆解",
+          "body": "抗原清除与表面抗体达到可检测水平之间存在时间差。核心IgM可保留近期感染线索；也要问既往慢性病程，不能只凭IgM一项定急性初感染。",
+          "timeline": [
+            {
+              "label": "感染阶段",
+              "text": "HBsAg曾可检出"
+            },
+            {
+              "label": "窗口阶段",
+              "text": "表抗原消退，表抗体尚未检出"
+            },
+            {
+              "label": "恢复阶段",
+              "text": "Anti-HBs可能出现，核心IgG持续"
+            }
+          ]
+        },
+        {
+          "title": "执业医 / 护考避坑口诀",
+          "body": "双阴先找核心IgM；窗口是时间差，不是无感染。"
+        }
+      ],
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "topicId": "window",
+      "mode": "preset",
+      "notice": "预置课程推演 · 本地即时展开"
+    },
+    "recovered": {
+      "title": "恢复期：核心抗体留下自然感染足迹",
+      "steps": [
+        {
+          "title": "病案线索锚定 & 反问",
+          "body": "②④⑤阳性，HBsAg阴性，核心IgG阳性。与只打过疫苗的人比，多了什么？",
+          "question": "核心IgG阳性更支持哪一种背景？",
+          "options": [
+            "既往自然感染暴露",
+            "单凭疫苗接种即可解释全部指标"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "title": "免疫 / 病理机制拆解",
+          "body": "自然感染会引起对核心抗原的免疫应答，核心IgG可持续存在。恢复后表面抗体与核心抗体并存较典型；免疫抑制等特殊情境仍应关注再激活。",
+          "timeline": [
+            {
+              "label": "既往暴露",
+              "text": "核心抗体可持续"
+            },
+            {
+              "label": "恢复模式",
+              "text": "表面抗体出现"
+            },
+            {
+              "label": "特殊情境",
+              "text": "免疫抑制时留意再激活"
+            }
+          ]
+        },
+        {
+          "title": "执业医 / 护考避坑口诀",
+          "body": "表抗体加核心IgG，先想自然感染后恢复。"
+        }
+      ],
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "topicId": "markers",
+      "mode": "preset",
+      "notice": "预置课程推演 · 本地即时展开"
+    },
+    "vaccine": {
+      "title": "疫苗应答：为什么没有核心抗体？",
+      "steps": [
+        {
+          "title": "病案线索锚定 & 反问",
+          "body": "仅Anti-HBs阳性，核心抗体阴性，合成病例有完整接种史。",
+          "question": "哪项最能区分疫苗应答与自然感染恢复？",
+          "options": [
+            "单看Anti-HBs阳性即可区分",
+            "结合接种史和核心抗体是否阳性"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "title": "免疫 / 病理机制拆解",
+          "body": "乙肝疫苗以表面抗原形成免疫刺激，通常不产生核心抗体。自然感染后的恢复模式常伴核心抗体；表面抗体单阳的解释仍需完整接种背景。",
+          "timeline": [
+            {
+              "label": "免疫刺激",
+              "text": "疫苗含表面抗原"
+            },
+            {
+              "label": "抗体应答",
+              "text": "产生Anti-HBs"
+            },
+            {
+              "label": "鉴别线索",
+              "text": "通常不产生Anti-HBc"
+            }
+          ]
+        },
+        {
+          "title": "执业医 / 护考避坑口诀",
+          "body": "疫苗看表抗体，核心抗体找自然暴露。"
+        }
+      ],
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "topicId": "markers",
+      "mode": "preset",
+      "notice": "预置课程推演 · 本地即时展开"
+    },
+    "occult": {
+      "title": "隐匿性感染：决定性的证据是DNA",
+      "steps": [
+        {
+          "title": "病案线索锚定 & 反问",
+          "body": "HBsAg阴性，核心IgG阳性，补充的HBV DNA为阳性。隐匿的判断来自哪一项新增信息？",
+          "question": "若移除DNA结果，还能确诊隐匿性感染吗？",
+          "options": [
+            "不能；只能保留孤立核心抗体的多种解释",
+            "能；核心IgG单阳已足够"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "title": "免疫 / 病理机制拆解",
+          "body": "隐匿性HBV感染的核心定义是HBsAg阴性但血清和/或肝组织HBV DNA阳性。核心抗体可阳性也可阴性；它不是隐匿性感染的充分条件。",
+          "timeline": [
+            {
+              "label": "表面抗原",
+              "text": "HBsAg未检出"
+            },
+            {
+              "label": "核酸证据",
+              "text": "HBV DNA检出"
+            },
+            {
+              "label": "移除核酸",
+              "text": "回到鉴别，不能直接确诊"
+            }
+          ]
+        },
+        {
+          "title": "执业医 / 护考避坑口诀",
+          "body": "隐匿必须补DNA，孤立核心不能越级下结论。"
+        }
+      ],
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "topicId": "window",
+      "mode": "preset",
+      "notice": "预置课程推演 · 本地即时展开"
+    }
+  },
+  "variants": [
+    {
+      "id": "variant-q1",
+      "topicId": "window",
+      "type": "A2",
+      "stem": "36岁男性HBsAg已持续阳性18个月，近期肝酶升高，Anti-HBc IgM中低滴度阳性。哪种判断最严谨？",
+      "options": [
+        "仅凭IgM阳性改判为首次急性乙肝",
+        "仅凭IgM滴度判定ACLF",
+        "结合慢性病程考虑慢性感染急性发作，严重度另行综合评估",
+        "IgM阳性证明疫苗有效",
+        "IgM阳性可排除慢性感染"
+      ],
+      "answer": 2,
+      "analysis": "持续HBsAg阳性提供慢性病程。核心IgM也可见急性发作；判断ACLF还需凝血、黄疸、意识与器官功能。",
+      "errorTag": "时间窗动态演变混淆",
+      "wrongReasons": [
+        "你把近期免疫应答线索当成首次感染的唯一证据，漏读18个月病史。",
+        "你把抗体滴度当成器官衰竭标准。",
+        "",
+        "疫苗通常不产生核心抗体。",
+        "你把急慢性病程与抗体类别绝对绑定。"
+      ],
+      "anchor": "window",
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "临床诊断 · 隐匿性HBV感染；血清学鉴别",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题",
+      "parentQuizId": "q1",
+      "variantKind": "预置同考点变式 · 独立新病例"
+    },
+    {
+      "id": "variant-q2",
+      "topicId": "markers",
+      "type": "A2",
+      "stem": "21岁医学生无自然感染史，接种后复查Anti-HBs阳性、Anti-HBc阴性。若题目追加“核心抗体为什么阴性”，最合理解释是？",
+      "options": [
+        "检测一定失效",
+        "疫苗通常不提供核心抗原刺激",
+        "所有抗体都应同步阳性",
+        "这是隐匿性感染的必要表现",
+        "只能解释为急性感染"
+      ],
+      "answer": 1,
+      "analysis": "接种产生针对表面抗原的应答，通常不产生核心抗体；表面抗体阳性不要求核心抗体同步阳性。",
+      "errorTag": "概念张冠李戴",
+      "wrongReasons": [
+        "你把符合免疫机制的结果误认为检测故障。",
+        "",
+        "你把不同抗原对应的抗体当作同一套同步反应。",
+        "隐匿性感染必须有核酸证据，不由核心阴性定义。",
+        "忽略了完整接种史与表面抗体单阳模式。"
+      ],
+      "anchor": "markers",
+      "sourceIds": [
+        "cdc"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "理解",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "实验室检查 · HBV血清学标志物",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题",
+      "parentQuizId": "q2",
+      "variantKind": "预置同考点变式 · 独立新病例"
+    },
+    {
+      "id": "variant-q3",
+      "topicId": "markers",
+      "type": "A2",
+      "stem": "44岁慢性乙肝合成病例，HBeAg阴性、Anti-HBe阳性，但HBV DNA为高水平阳性。哪种解释更合理？",
+      "options": [
+        "小三阳必定不复制，应忽略DNA",
+        "Anti-HBe可以直接杀灭全部病毒",
+        "HBeAg阴性不能排除复制，前C区/BCP变异等可参与其机制",
+        "表面抗体和e抗体完全等价",
+        "只能用ALT代替DNA"
+      ],
+      "answer": 2,
+      "analysis": "HBeAg表达与复制不是同一件事。前C区/BCP变异等机制下，HBeAg阴性仍可能存在明显复制。",
+      "errorTag": "概念张冠李戴",
+      "wrongReasons": [
+        "你让静态口诀覆盖了题干已经给出的核酸证据。",
+        "你把血清学转化当成病毒根除。",
+        "",
+        "你混淆了表面抗体和e抗体的靶抗原与意义。",
+        "ALT反映损伤，不能取代核酸定量。"
+      ],
+      "anchor": "markers",
+      "sourceIds": [
+        "hbv"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "实验室检查 · HBV血清学标志物",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题",
+      "parentQuizId": "q3",
+      "variantKind": "预置同考点变式 · 独立新病例"
+    },
+    {
+      "id": "variant-q4",
+      "topicId": "window",
+      "type": "A2",
+      "stem": "29岁合成体检者HBsAg阴性，仅Anti-HBc IgG阳性。若要区分既往感染后抗体衰减与隐匿性HBV感染，下列哪项新增结果最关键？",
+      "options": [
+        "血清HBV DNA检出",
+        "仅血型为O型",
+        "仅Anti-HBs仍为阴性",
+        "仅HBeAg阴性",
+        "仅体温正常"
+      ],
+      "answer": 0,
+      "analysis": "隐匿性感染需要HBsAg阴性与HBV DNA阳性证据；其他所列结果均不能补足这一必要依据。",
+      "errorTag": "时间窗动态演变混淆",
+      "wrongReasons": [
+        "",
+        "血型不回答病毒核酸是否存在。",
+        "表面抗体阴性仍保留多种解释。",
+        "e抗原阴性不能代替DNA检测。",
+        "没有发热不能排除持续或隐匿感染。"
+      ],
+      "anchor": "window",
+      "sourceIds": [
+        "cdc",
+        "hbv"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十一章 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "临床诊断 · 隐匿性HBV感染；血清学鉴别",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题",
+      "parentQuizId": "q4",
+      "variantKind": "预置同考点变式 · 独立新病例"
+    },
+    {
+      "id": "variant-q5",
+      "topicId": "types",
+      "type": "A2",
+      "stem": "护理课堂把HAV、HBV、HCV、HDV、HEV按核酸类型分类，要求找出唯一DNA病毒。应选择？",
+      "options": [
+        "HAV",
+        "HCV",
+        "HEV",
+        "HBV",
+        "HDV"
+      ],
+      "answer": 3,
+      "analysis": "五型肝炎病毒中HBV为DNA病毒，其余四型为RNA病毒；HDV虽依赖HBV，核酸类型并不随之变成DNA。",
+      "errorTag": "概念张冠李戴",
+      "wrongReasons": [
+        "你把甲型与乙型的核酸类型混淆。",
+        "你把丙型与乙型的核酸类型对调了；丙型为RNA病毒。",
+        "你把戊型与乙型的核酸类型混淆了；戊型为RNA病毒。",
+        "",
+        "依赖关系不改变HDV自身是RNA病毒。"
+      ],
+      "anchor": "types",
+      "sourceIds": [
+        "who"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "记忆",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "病原学与流行病学",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题",
+      "parentQuizId": "q5",
+      "variantKind": "预置同考点变式 · 独立新病例"
+    },
+    {
+      "id": "variant-q6",
+      "topicId": "types",
+      "type": "A2",
+      "stem": "血液病患者接受持续免疫抑制后出现HEV RNA持续阳性。课堂讨论哪条表述应修正？",
+      "options": [
+        "结合免疫状态理解病程",
+        "所有戊肝感染绝不慢性化",
+        "核酸可用于感染证据判断",
+        "需区分HEV与HBV",
+        "病例不能简单套用免疫正常者口诀"
+      ],
+      "answer": 1,
+      "analysis": "免疫抑制者HEV感染可慢性化。题干的免疫状态限制了“绝不慢性”的绝对化结论。",
+      "errorTag": "题干关键体征漏读",
+      "wrongReasons": [
+        "这一项恰好抓住了题干的免疫状态。",
+        "",
+        "核酸检出可以提供病毒学线索。",
+        "病原分型有助于避免错误套用。",
+        "这一项保留了病例背景，并非应修正之处。"
+      ],
+      "anchor": "types",
+      "sourceIds": [
+        "who"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "理解",
+      "textbookAnchors": [
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "hbv",
+          "title": "慢性乙型肝炎防治指南（2022年版）",
+          "locator": "病原学与流行病学",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677433/"
+        }
+      ],
+      "provenance": "原创合成教学命题",
+      "parentQuizId": "q6",
+      "variantKind": "预置同考点变式 · 独立新病例"
+    },
+    {
+      "id": "variant-q7",
+      "topicId": "failure",
+      "type": "A2",
+      "stem": "合成病例ALT一周内明显下降，但TBil持续升高、INR恶化，家属认为“酶降了就一定恢复”。教学中应怎样纠正？",
+      "options": [
+        "赞同，仅以ALT判定转归",
+        "只复查表面抗体即可",
+        "把胆红素、凝血与意识变化一起评估，警惕胆酶分离",
+        "将INR升高解释为免疫增强",
+        "因ALT下降停止观察"
+      ],
+      "answer": 2,
+      "analysis": "损伤酶下降不能等同合成功能恢复。胆红素上升与凝血恶化并存时，必须综合评估。",
+      "errorTag": "题干关键体征漏读",
+      "wrongReasons": [
+        "你只抓住酶值，忽略功能恶化。",
+        "表面抗体不是肝功能转归指标。",
+        "",
+        "INR反映凝血状态，不是免疫增强的刻度。",
+        "你把单项数字下降扩大为整体病情改善。"
+      ],
+      "anchor": "failure",
+      "sourceIds": [
+        "failure"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十七章 急性肝衰竭",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        },
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "failure",
+          "title": "肝衰竭诊治指南（2024年版）",
+          "locator": "2018版2.4分期；2024版2.1分类、表4及ACLF分级",
+          "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf"
+        },
+        {
+          "sourceId": "failure2018",
+          "title": "肝衰竭诊治指南（2018年版）· 版本对照",
+          "locator": "2018版2.4分期；2024版2.1分类、表4及ACLF分级",
+          "url": "https://cmab.yiigle.com/uploads/guide_html/肝衰竭诊治指南(2018年版).html"
+        }
+      ],
+      "provenance": "原创合成教学命题",
+      "parentQuizId": "q7",
+      "variantKind": "预置同考点变式 · 独立新病例"
+    },
+    {
+      "id": "variant-q8",
+      "topicId": "failure",
+      "type": "A2",
+      "stem": "无基础肝病史的合成病例急性起病3周，出现Ⅱ级肝性脑病及符合标准的凝血障碍。题目明确采用2024版肝衰竭指南，分类时间窗应如何理解？",
+      "options": [
+        "ALF仍限定在2周内，3周必排除",
+        "只要有脑病就不问病程",
+        "任何指南的时间窗完全相同",
+        "仅凭表面抗原决定分型",
+        "2024版ALF分类窗为4周以内，仍须综合满足诊断条件"
+      ],
+      "answer": 4,
+      "analysis": "2024版分类表把ALF时间窗更新为4周以内；需要结合基础病史、脑病和其余诊断标准，不能只拿一个时间数字确诊。",
+      "errorTag": "概念张冠李戴",
+      "wrongReasons": [
+        "你把2018版的2周界限机械用于2024版题目。",
+        "病程和基础肝病仍是分类关键。",
+        "版本更新确实改变了分类时间窗。",
+        "表面抗原提示病原相关线索，不负责肝衰竭分型。",
+        ""
+      ],
+      "anchor": "failure",
+      "sourceIds": [
+        "failure"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十七章 急性肝衰竭",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        },
+        {
+          "bookId": "infectious10",
+          "title": "人民卫生出版社《传染病学（第10版）》",
+          "locator": "第三章 病毒性疾病 · 第一节 病毒性肝炎",
+          "url": "https://wap.pmphmall.com/gdsdetail/653329-331926?adid=46705&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "failure",
+          "title": "肝衰竭诊治指南（2024年版）",
+          "locator": "2018版2.4分期；2024版2.1分类、表4及ACLF分级",
+          "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf"
+        },
+        {
+          "sourceId": "failure2018",
+          "title": "肝衰竭诊治指南（2018年版）· 版本对照",
+          "locator": "2018版2.4分期；2024版2.1分类、表4及ACLF分级",
+          "url": "https://cmab.yiigle.com/uploads/guide_html/肝衰竭诊治指南(2018年版).html"
+        }
+      ],
+      "provenance": "原创合成教学命题",
+      "parentQuizId": "q8",
+      "variantKind": "预置同考点变式 · 独立新病例"
+    },
+    {
+      "id": "variant-q9",
+      "topicId": "nursing",
+      "type": "A2",
+      "stem": "肝硬化合成病例上消化道出血后出现意识改变，课堂追问出血为何可能诱发肝性脑病。最佳解释是？",
+      "options": [
+        "肠道血液分解增加含氮负荷",
+        "出血必然使病毒突变",
+        "血氨与肠道完全无关",
+        "出血直接产生表面抗体",
+        "只需看HBsAg是否阳性"
+      ],
+      "answer": 0,
+      "analysis": "肠道血液分解增加含氮底物与肠源性氨负荷，是消化道出血诱发脑病的常考机制；同时需综合评估其他诱因。",
+      "errorTag": "护理措施禁忌误判",
+      "wrongReasons": [
+        "",
+        "你把并发症诱因误当成病毒基因变化。",
+        "忽略了肠源性氨的形成与吸收。",
+        "抗体应答不能解释这里的神经精神变化。",
+        "表面抗原不能替代诱因与意识评估。"
+      ],
+      "anchor": "nursing",
+      "sourceIds": [
+        "he",
+        "failure"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "nursing7",
+          "title": "人民卫生出版社《内科护理学（第7版）》",
+          "locator": "第四章 消化系统疾病病人的护理 · 肝硬化与肝性脑病护理",
+          "url": "https://www.pmphmall.com/gdsdetail/645558-323155"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十五章 肝硬化（肝性脑病相关内容）",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "he",
+          "title": "肝硬化肝性脑病诊疗指南（2024年版）",
+          "locator": "肝性脑病诱因处理与营养支持 · 蛋白质 / BCAA",
+          "url": "https://cmab.yiigle.com/uploads/guide_html/6797.html"
+        },
+        {
+          "sourceId": "failure",
+          "title": "肝衰竭诊治指南（2024年版）",
+          "locator": "肝性脑病诱因处理与营养支持 · 蛋白质 / BCAA",
+          "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf"
+        }
+      ],
+      "provenance": "原创合成教学命题",
+      "parentQuizId": "q9",
+      "variantKind": "预置同考点变式 · 独立新病例"
+    },
+    {
+      "id": "variant-q10",
+      "topicId": "nursing",
+      "type": "A2",
+      "stem": "肝硬化合成病例脑病缓解后准备营养随访。学生建议长期完全禁蛋白。更合适的课程表述是？",
+      "options": [
+        "永久完全禁蛋白最稳妥",
+        "任何患者都必须自行加BCAA",
+        "只限制食物，不评估营养",
+        "按分级和营养状况个体化恢复，目标可参考1.2–1.5 g/(kg·d)，避免长期过度限制",
+        "蛋白与肌肉状态和氨代谢无关"
+      ],
+      "answer": 3,
+      "analysis": "长期过度限蛋白可加重负氮平衡与肌少症。一般目标与恢复方式应结合疾病、脑病分级和医嘱；BCAA也有具体适用情境。",
+      "errorTag": "护理措施禁忌误判",
+      "wrongReasons": [
+        "你把短期病情调整扩展为永久措施，增加营养不良风险。",
+        "你把特定情境的营养支持当成人人必需，且忽略医嘱。",
+        "单独限制摄入不能替代营养与疾病评估。",
+        "",
+        "肌肉参与氨代谢，营养与肌肉状态不可忽视。"
+      ],
+      "anchor": "nursing",
+      "sourceIds": [
+        "he"
+      ],
+      "collection": "执业医/护考 A2/A3 临床情境标准命题",
+      "cognitiveLevel": "临床综合应用",
+      "textbookAnchors": [
+        {
+          "bookId": "nursing7",
+          "title": "人民卫生出版社《内科护理学（第7版）》",
+          "locator": "第四章 消化系统疾病病人的护理 · 肝硬化与肝性脑病护理",
+          "url": "https://www.pmphmall.com/gdsdetail/645558-323155"
+        },
+        {
+          "bookId": "internal10",
+          "title": "人民卫生出版社《内科学（第10版）》",
+          "locator": "第四篇 消化系统疾病 · 第十五章 肝硬化（肝性脑病相关内容）",
+          "url": "https://wap.pmphmall.com/gdsdetail/653239-331836?adid=49495&linktype=1"
+        }
+      ],
+      "guidelineAnchors": [
+        {
+          "sourceId": "he",
+          "title": "肝硬化肝性脑病诊疗指南（2024年版）",
+          "locator": "肝性脑病诱因处理与营养支持 · 蛋白质 / BCAA",
+          "url": "https://cmab.yiigle.com/uploads/guide_html/6797.html"
+        },
+        {
+          "sourceId": "failure",
+          "title": "肝衰竭诊治指南（2024年版）",
+          "locator": "肝性脑病诱因处理与营养支持 · 蛋白质 / BCAA",
+          "url": "https://www.sciengine.com/cfs/files/pdfs/view/1001-5256/2F1FA775579241BABE065314FA6AF296.pdf"
+        }
+      ],
+      "provenance": "原创合成教学命题",
+      "parentQuizId": "q10",
+      "variantKind": "预置同考点变式 · 独立新病例"
+    }
+  ]
+}

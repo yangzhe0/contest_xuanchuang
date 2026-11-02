@@ -1,0 +1,14 @@
+{
+  "devDependencies": {
+    "daisyui": "^4.12.10",
+    "tailwindcss": "^3.4.17"
+  },
+  "name": "hepatitis-companion-workbench",
+  "private": true,
+  "version": "1.0.0",
+  "description": "病毒性肝炎血清学数字伴学工作台",
+  "scripts": {
+    "start": "node --env-file=.env.local --env-file=.server/runtime.env server.mjs",
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/app.css --minify"
+  }
+}

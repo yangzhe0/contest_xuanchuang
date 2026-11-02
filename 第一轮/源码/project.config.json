@@ -1,0 +1,54 @@
+{
+  "project_name": "食迹",
+  "team_name": "2的10次幂",
+  "experience_url": "https://sa.zheoi.com/",
+  "document_date": "2026.10.22",
+  "school": "上海工程技术大学",
+  "team_members": [
+    {
+      "name": "杨哲",
+      "role": "开发/设计"
+    },
+    {
+      "name": "邱宇强",
+      "role": "调研/分析"
+    },
+    {
+      "name": "江媛",
+      "role": "设计/展示"
+    },
+    {
+      "name": "张新成",
+      "role": "设计/展示"
+    },
+    {
+      "name": "方子昊",
+      "role": "调研/分析"
+    },
+    {
+      "name": "白璐",
+      "role": "管理/调研"
+    }
+  ],
+  "advisor": "许雪花",
+  "english_name": "NutriTrace",
+  "advisor_title": "讲师",
+  "consultants": [
+    {
+      "name": "张会彦",
+      "institution": "上海工程技术大学"
+    },
+    {
+      "name": "沈世勇",
+      "institution": "上海工程技术大学"
+    },
+    {
+      "name": "孙鼎",
+      "institution": "上海中医药大学龙华医院"
+    },
+    {
+      "name": "刘婧",
+      "institution": "上海健康医学院"
+    }
+  ]
+}

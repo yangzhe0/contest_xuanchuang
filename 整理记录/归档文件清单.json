@@ -1,0 +1,1795 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 158,
+      "sha256": "c0dc75e3b285075e6d0767180c093b16588671497b16d11074392b9a7a7dc8e5"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 506,
+      "sha256": "c48fe0ed72a336f614e8d02c1ae7babf3a5ee4792c2a8e8726153a003932d50d"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 766,
+      "sha256": "100073b634d253473f79045d19f778b50cfd0afa01b316edc585689fe7ea70c2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3040,
+      "sha256": "baa542e87697c07c6c4d6656d570dc8262f36651d3a91f6dd330c6e389c7add5"
+    },
+    {
+      "path": "整理记录/功能检查.json",
+      "bytes": 878,
+      "sha256": "b09619fad9ace2288976f4f118407dec050e704de6136720ebab0ce49e6ab29c"
+    },
+    {
+      "path": "整理记录/归档说明.md",
+      "bytes": 2557,
+      "sha256": "705273075a56e9712b50945a92c35da7c00e0f9363798d8ebde23e1a885e2150"
+    },
+    {
+      "path": "整理记录/搬入文件核对.json",
+      "bytes": 104654,
+      "sha256": "f8590be6954a80fa70891a7063d9d0db806e3e1178634442658ec64728d96af8"
+    },
+    {
+      "path": "整理记录/整理验证.json",
+      "bytes": 696,
+      "sha256": "cd2dcd6ee9fa3c224d0c185454c3a01179ec2380d22e14e04c30184c2b29f429"
+    },
+    {
+      "path": "整理记录/清理结果.json",
+      "bytes": 729,
+      "sha256": "8a67adbb4493f557ec2cfecf05a6608aa66dcf02bbe699cc4bd46bf039570a10"
+    },
+    {
+      "path": "整理记录/验证归档.py",
+      "bytes": 579,
+      "sha256": "967ccf7ccb659e240c43348b4d939cf55c642d833d34812a196731b9dcb0f164"
+    },
+    {
+      "path": "第一轮/README.md",
+      "bytes": 745,
+      "sha256": "1a024f8e23597280acd57e4b1007aa1d67ad60700f7d57e254c16d7be4ebcb8c"
+    },
+    {
+      "path": "第一轮/仓库历史/project_ShiJi.bundle",
+      "bytes": 21928280,
+      "sha256": "090825ce3af6f10b75b802991caabb7a1bc40a59c670c627ea6efa523b798876"
+    },
+    {
+      "path": "第一轮/仓库历史/project_ShiJi.json",
+      "bytes": 318,
+      "sha256": "9eeee4c48d3cee016e56019bf5c9b4578a652a24f1e55904a29513c3f4e89bc0"
+    },
+    {
+      "path": "第一轮/原目录说明.md",
+      "bytes": 1299,
+      "sha256": "098cc5d7ede230167b7adaaec11d8cad583e41982e7c2a4d861b2448f2b05e9e"
+    },
+    {
+      "path": "第一轮/填报参考/提交说明.txt",
+      "bytes": 969,
+      "sha256": "1799a35e7a2beb3741f1b98140d020ac4218f41387c0189c0e1cf6081a785e98"
+    },
+    {
+      "path": "第一轮/填报参考/旋创赛-食迹-杨哲-诚信与授权确认书.docx",
+      "bytes": 106750,
+      "sha256": "a1e321485245229dcfd1474a40a09ffc99570bbd15550e93a6371812fc56576e"
+    },
+    {
+      "path": "第一轮/填报参考/项目简介_填表参考.txt",
+      "bytes": 1279,
+      "sha256": "8f6c9546f46a9ec217c6655e5b2c9d1553ee6b7e1cdac3345fe0e8b94f155805"
+    },
+    {
+      "path": "第一轮/官方资料/官方通知与答疑/2026旋创赛-Q&A汇总【持续更新中】.pdf",
+      "bytes": 426917,
+      "sha256": "89edf58aabc2f1168cff49a766587158ffa794eb2dbb1740ec8dfa3409d62c78"
+    },
+    {
+      "path": "第一轮/官方资料/官方通知与答疑/SUES_OFFICIAL_NOTICE.txt",
+      "bytes": 9248,
+      "sha256": "6cce279af8bab713498731cd6a416b88d025fde7fd58d659a311d479293d34d0"
+    },
+    {
+      "path": "第一轮/官方资料/官方通知与答疑/official_notice.html",
+      "bytes": 108107,
+      "sha256": "54d1179eddc0287e7699e8682748fb6b88ba1cae0510738f3de3bfa3b8e08533"
+    },
+    {
+      "path": "第一轮/官方资料/报名附件原件/附件1_2026旋创赛_报名表.docx",
+      "bytes": 35558,
+      "sha256": "b5d0f17ff6ad1319c89064872835e526fb1735ec2439d062f304aa5d85105298"
+    },
+    {
+      "path": "第一轮/官方资料/报名附件原件/附件2_2026旋创赛_诚信与授权承诺书.docx",
+      "bytes": 113409,
+      "sha256": "748018704ac6a8701e7e70a3f50846dcc2dfc2ba0829d3546af7a1fdc8284515"
+    },
+    {
+      "path": "第一轮/正式提交材料/旋创赛-食迹-杨哲-创意计划书.pdf",
+      "bytes": 2896047,
+      "sha256": "7a247ff33533d3f871155c57959e66adf65a6f36c1ae96933239828ec85c4d25"
+    },
+    {
+      "path": "第一轮/正式提交材料/旋创赛-食迹-杨哲-报名表.docx",
+      "bytes": 37171,
+      "sha256": "1c41cd4d348252a172a834b506ee7bbb6d6257c3343ca14f014ebbc1cd1edfb4"
+    },
+    {
+      "path": "第一轮/正式提交材料/旋创赛-食迹-杨哲-诚信与授权确认书.pdf",
+      "bytes": 275950,
+      "sha256": "88a21f7f7a98f2cf3aed23845edafa366b244a6dbaa8aa8b836ebbe6b080a2cd"
+    },
+    {
+      "path": "第一轮/源码/.env.example",
+      "bytes": 257,
+      "sha256": "f375d1e7fb2a300b24114be32f3dd70fc0564aa7c77f3b4997659d5151ae0b0d"
+    },
+    {
+      "path": "第一轮/源码/.gitattributes",
+      "bytes": 62,
+      "sha256": "491f4faaad42a3fe71be0e45283af182b1cd75001171b21db7d430f1c2a7d236"
+    },
+    {
+      "path": "第一轮/源码/.gitignore",
+      "bytes": 421,
+      "sha256": "6da27a0a9ad47c43d634db37f0313fa2282789b5231ea0a2252a350b8bc949ee"
+    },
+    {
+      "path": "第一轮/源码/README.md",
+      "bytes": 4913,
+      "sha256": "63159b0796c6367a0449fcabc6bb134a0be4c445dc2998018c7500d175425b65"
+    },
+    {
+      "path": "第一轮/源码/THIRD_PARTY_NOTICES.md",
+      "bytes": 1162,
+      "sha256": "99cfec1a2cdebd273f2c9626f3116a944d2417d2107ca6807096d72961092d55"
+    },
+    {
+      "path": "第一轮/源码/agent.cjs",
+      "bytes": 16599,
+      "sha256": "8a80071b675e28de0dd5ec62d365a85225f84d5e0d2cdf75c1d31cfe457f46bf"
+    },
+    {
+      "path": "第一轮/源码/assets/demo-access-qr.png",
+      "bytes": 7498,
+      "sha256": "83fa7836bb4dc3408154cd92745b6b6219917679babcfdec3ccee4c59e4bdee5"
+    },
+    {
+      "path": "第一轮/源码/assets/demo-access-qr.svg",
+      "bytes": 35160,
+      "sha256": "e7ede57620eae32371984810b5df0810646d77e3bee5890a4a427554bcfaa509"
+    },
+    {
+      "path": "第一轮/源码/assets/editorial/README.md",
+      "bytes": 914,
+      "sha256": "0c45994af58479b979f2ba0c62eb74e0445213d18d8271adb236f7761aa3327d"
+    },
+    {
+      "path": "第一轮/源码/assets/editorial/daily-chicken-pot.jpg",
+      "bytes": 748282,
+      "sha256": "2ece476f475ab653ec736e34e780d34d95a16ae1117c888665f41631903dc9f5"
+    },
+    {
+      "path": "第一轮/源码/assets/editorial/daily-egg-noodles.jpg",
+      "bytes": 652231,
+      "sha256": "42ce2c020c1882a0abd57012fb70c7c6ef15b4388c21e9cb04e613de0172eb1b"
+    },
+    {
+      "path": "第一轮/源码/assets/editorial/daily-egg-rice.jpg",
+      "bytes": 885127,
+      "sha256": "284f31922433559650345d2ddec444e98d8a88033040424d708559cb29d1ad13"
+    },
+    {
+      "path": "第一轮/源码/assets/editorial/daily-luffa-eggs.jpg",
+      "bytes": 337375,
+      "sha256": "6cc5db09ec9fcff4364876f43924c32bd4adea62821e71de85cc05cce9f7752d"
+    },
+    {
+      "path": "第一轮/源码/assets/editorial/daily-noodles.jpg",
+      "bytes": 755344,
+      "sha256": "eca0680321ba1fcd968dc639f68d92063476c00fbbc0952fb563a33e2f01fda0"
+    },
+    {
+      "path": "第一轮/源码/assets/editorial/daily-ribs-rice.jpg",
+      "bytes": 418702,
+      "sha256": "203554377ee782933251fbbd77c55a8a5ca10f31b2c3541b3f782dee8ba740a7"
+    },
+    {
+      "path": "第一轮/源码/assets/editorial/daily-shrimp-eggs.jpg",
+      "bytes": 862988,
+      "sha256": "ab16a5c94e52f0b6e70c385d8a704bc3c62ce741b2e4cde60369ac5a1d426b48"
+    },
+    {
+      "path": "第一轮/源码/assets/fonts/OFL-NotoSansSC.txt",
+      "bytes": 4481,
+      "sha256": "e35ffdebb2225b49814c31889cbb3ce69cb3509e6a9f431edaba5e1a6de8cd15"
+    },
+    {
+      "path": "第一轮/源码/assets/fonts/OFL-NotoSerifSC.txt",
+      "bytes": 4444,
+      "sha256": "64538aaa923b7e75559725ecf64eff7b18f623857b8e6d31a7347743ab27e907"
+    },
+    {
+      "path": "第一轮/源码/assets/fonts/README.txt",
+      "bytes": 301,
+      "sha256": "9df0f60e74964a0fbd8ed8c9751cdec84e785938118d9922eb73c26355fe343b"
+    },
+    {
+      "path": "第一轮/源码/assets/fonts/shiji-sans-bold.woff2",
+      "bytes": 113864,
+      "sha256": "19bd297068d8169b420b3ce2ff213124eea28320f19117c9624fcc1880134f16"
+    },
+    {
+      "path": "第一轮/源码/assets/fonts/shiji-sans-medium.woff2",
+      "bytes": 112596,
+      "sha256": "939ef14e7ebb91206fa7e9816b07e1650039f76f328ed9e13673d25697d13fbc"
+    },
+    {
+      "path": "第一轮/源码/assets/fonts/shiji-sans-regular.woff2",
+      "bytes": 111520,
+      "sha256": "bbb8f08cde10448dd0c4b1375608ae1a9f361d05ef69d7b654e09f743c95f03f"
+    },
+    {
+      "path": "第一轮/源码/assets/fonts/shiji-serif.woff2",
+      "bytes": 275596,
+      "sha256": "176d46b637055adeb085d2505c0d8f940bf990d692eb88f35ef656f1f684e749"
+    },
+    {
+      "path": "第一轮/源码/assets/meal-noodles.jpg",
+      "bytes": 237413,
+      "sha256": "18643c3ecebf4c0c7bcb86ae1299e5bf4dcad0a3580a9fc15d55609a3546358e"
+    },
+    {
+      "path": "第一轮/源码/assets/meal-rice.jpg",
+      "bytes": 244662,
+      "sha256": "a52d1bdff56f8436f7746b2e6b462b2e372aa48e677f7fe2afa4a6c60d4a33d7"
+    },
+    {
+      "path": "第一轮/源码/assets/meal-tray.jpg",
+      "bytes": 252753,
+      "sha256": "81c2101311e6db60017c95e4315186f45f04d57b0c755c53a1601b84a362e186"
+    },
+    {
+      "path": "第一轮/源码/assets/proposal-overview.jpg",
+      "bytes": 73469,
+      "sha256": "9a887f8561cd2f320c3890370c2ee4d6877b88c0e110bee5fb68c312b1f573ac"
+    },
+    {
+      "path": "第一轮/源码/assets/proposal-preview.jpg",
+      "bytes": 165333,
+      "sha256": "5468cb032bf688fefc11e0502666add669053425e3f19141c5109191234ca4f3"
+    },
+    {
+      "path": "第一轮/源码/assets/sues/README.md",
+      "bytes": 612,
+      "sha256": "7f22570f39b95aeb6bc4e23bb3ee331fdc670a8e0d5d272f79ea50fe80525fec"
+    },
+    {
+      "path": "第一轮/源码/assets/sues/heading-wing.svg",
+      "bytes": 296,
+      "sha256": "baed2b9245aca2298546c83d2ff8ec0ebd8b8ab7ce1a345187c8bc2188fe4282"
+    },
+    {
+      "path": "第一轮/源码/assets/sues/school-name.svg",
+      "bytes": 41677,
+      "sha256": "cff5caffb8c76d82260c2d41cf6cdd904028ee987f8dbac31a1e09369f90c86d"
+    },
+    {
+      "path": "第一轮/源码/assets/sues/school-symbol.svg",
+      "bytes": 948,
+      "sha256": "61bc5c46182f8408124838ca6e23e3f7d5e6ddaea779ed44301ccbab045a3da6"
+    },
+    {
+      "path": "第一轮/源码/demo/app.css",
+      "bytes": 21828,
+      "sha256": "10d594c3193d8062755577b789e3c247749e5781e053fd9291dc719202741634"
+    },
+    {
+      "path": "第一轮/源码/demo/app.js",
+      "bytes": 21360,
+      "sha256": "d27d022386e285a23ee7533bc80bc6438415f350a0d38c31e16d4af1a0b461c8"
+    },
+    {
+      "path": "第一轮/源码/demo/health-engine.js",
+      "bytes": 6609,
+      "sha256": "b27a6d6911e90d11c1ac17362b706b4f3226f5779e9c25ce6d398895e4995431"
+    },
+    {
+      "path": "第一轮/源码/demo/health-ui.js",
+      "bytes": 8218,
+      "sha256": "179318fe70cbb0eb695de229a8423151ce11075a1faa198f53079bf7ce0814dd"
+    },
+    {
+      "path": "第一轮/源码/demo/health.css",
+      "bytes": 7022,
+      "sha256": "7e34ed7c0b31c9db86addfb15875e9824e537b1b012968a7f1e5613358b574b1"
+    },
+    {
+      "path": "第一轮/源码/demo/index.html",
+      "bytes": 13898,
+      "sha256": "c7b7c5599828737fed03b45f4531b8df48fc37253ee66d31a657a41eba20facc"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-01.jpg",
+      "bytes": 65488,
+      "sha256": "ee8460aaafe5b2e58430f5b995789801186ec75c059a9b1a2735c95e835b64cd"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-02.jpg",
+      "bytes": 84089,
+      "sha256": "ee81658019db46a9d6c36226a937cc7b8cd297cdf0a57490b404f3e62ebd79bc"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-03.jpg",
+      "bytes": 80532,
+      "sha256": "322cd2822e98cf44430b2a74d6736b147e27a73df1a63ad1fb7241649883f522"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-04.jpg",
+      "bytes": 53368,
+      "sha256": "b851123d7fcf556fb3170eb01acf826388b12af2e0485f3b4f1f6512c4de17cc"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-05.jpg",
+      "bytes": 74509,
+      "sha256": "db9f334b96afcc76d8cf4886dd09c26fab83001200c8b90d63eb7bbdfb9ae473"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-06.jpg",
+      "bytes": 86412,
+      "sha256": "1a8894c71a05eedae346e6ce6a451df44e771f7c6795f741751650f1cc6cd75d"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-07.jpg",
+      "bytes": 89553,
+      "sha256": "c48b33664490f2cf145eee39fb12f6e13427e4a20057ea6700de65222a8bfeb5"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-08.jpg",
+      "bytes": 74039,
+      "sha256": "1d350dc7246442c14db4eca3f7ebcbfd6e5a9ed13136635ea465f0caabaffde7"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-09.jpg",
+      "bytes": 104027,
+      "sha256": "d1c1a24891c190758d202b6fc207aa335516109e98a68f30c64e16a37e8db71e"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-10.jpg",
+      "bytes": 87754,
+      "sha256": "15b073920db88ed5726ffb0d9e77acde09ac1c1cd2a5048573e047a5e733d752"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-11.jpg",
+      "bytes": 66877,
+      "sha256": "e2170377f03b3fd8e9bc0714a0e4d6727e820170a115490c7b845fd96c703376"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-12.jpg",
+      "bytes": 99515,
+      "sha256": "e1635e923ab2ebfb410ebc17205b6be92465748320228ac3010589ce2d6bceb8"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-13.jpg",
+      "bytes": 50706,
+      "sha256": "b8cac425b6ced617e207a3522813414d46ba7062a080ae4004496802cd4ed2dc"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-14.jpg",
+      "bytes": 88045,
+      "sha256": "b0a9c4c734653c552ad7cef628443771c25c6eae9b77166dea0733a44400b6bd"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/meal-15.jpg",
+      "bytes": 74512,
+      "sha256": "318ca5bb95ac22c236c7a8baebf28d2627e165844186616abc7d53dc26b354bd"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-01.jpg",
+      "bytes": 22368,
+      "sha256": "9c6caf55ad3a7941ba7d1e957fb6ede78478b93b132a9ae532a73f0e0a38b626"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-02.jpg",
+      "bytes": 28866,
+      "sha256": "e6f593d29ae7c2db18f517022c2e7cb6a6df833bae60a218eafa7c679a427d7d"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-03.jpg",
+      "bytes": 29054,
+      "sha256": "16e3a2cbbaa504060b8cb0f07c1e8a11ba033c53ee4953be957f1a769e94534c"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-04.jpg",
+      "bytes": 19478,
+      "sha256": "375e67f7389527f5ec4668dd100e3684526143926a83ed35bb57b18e1f2b31fd"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-05.jpg",
+      "bytes": 26341,
+      "sha256": "4c9e066e472aa3c0a6ee61c19cfc2f38307ffe336b8a0b567daee94c39ac8c4b"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-06.jpg",
+      "bytes": 28093,
+      "sha256": "7c96991af194a7d615f0419aaf72a2c67ae9959fe1c445e40b663de675dc92ca"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-07.jpg",
+      "bytes": 30457,
+      "sha256": "93d5d890cf4c62e415f8687f5289d7d0a5fe6df078ec2942a6b3c5b8888a02f9"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-08.jpg",
+      "bytes": 26252,
+      "sha256": "76becf74c86ee46e559c1dc48a20cce55fa1a800e3b16f50006b7d8f2ce999fd"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-09.jpg",
+      "bytes": 38242,
+      "sha256": "41c13ae690e70e6f63d13344df98d3a227df252c65c441acdd7caf03660fc2a9"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-10.jpg",
+      "bytes": 30113,
+      "sha256": "2fca20ac8d0b400c5c8f731bf305d7ce1206dfd9c8503bdefb88c97020e65abd"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-11.jpg",
+      "bytes": 23997,
+      "sha256": "300b6314256fec575a591a87607ddb3205f77dc113c9a4eb6d5be366329b94ea"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-12.jpg",
+      "bytes": 31928,
+      "sha256": "42e109c2251a4d2bea9a8f96d77e6654c57901f977337a26aa1bc815baaf4114"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-13.jpg",
+      "bytes": 18455,
+      "sha256": "7d8080983dfc535d9df34a31c7f5d5818be96b96d2459e42810ebfb899e45950"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-14.jpg",
+      "bytes": 29848,
+      "sha256": "7164c6bb8635ee4ae8c8e8a4fd579ac305980769ed5db2d75ea576a76040e717"
+    },
+    {
+      "path": "第一轮/源码/demo/meals/thumb-meal-15.jpg",
+      "bytes": 26138,
+      "sha256": "cb063609d48f503d48750505831420efdf8a72af9c9aa478a9dafef07ece09d6"
+    },
+    {
+      "path": "第一轮/源码/demo/nutrition-data.js",
+      "bytes": 4378,
+      "sha256": "9aba1df0da1633f706a4ac47b0c5e0357d44f9d14501df6aaf202455a719750b"
+    },
+    {
+      "path": "第一轮/源码/demo/seed.js",
+      "bytes": 7562,
+      "sha256": "046ee861495c4114e07541af1a31d8e9afcd6831521393311f67a0bfd438bb20"
+    },
+    {
+      "path": "第一轮/源码/docs/deployment.md",
+      "bytes": 1551,
+      "sha256": "3303ba2e880b3dad89d422368ba403b7d97441e87939b886ecec711041629933"
+    },
+    {
+      "path": "第一轮/源码/docs/project-brief.txt",
+      "bytes": 1295,
+      "sha256": "468d7c31322db0cad7ae93770b5a33bc95657f2d64eea6b56739cbbe3314dd00"
+    },
+    {
+      "path": "第一轮/源码/docs/proposal.html",
+      "bytes": 3518999,
+      "sha256": "7251f273f0774c66fe092386fb38b0bf5ddc0c7b8b3fbb96ae4a0ac766f6eb6a"
+    },
+    {
+      "path": "第一轮/源码/docs/proposal.md",
+      "bytes": 11680,
+      "sha256": "00f949f0f752473bddc6d2231f52db3267b391d8985bd2178a61b29dbad751c9"
+    },
+    {
+      "path": "第一轮/源码/docs/proposal.pdf",
+      "bytes": 2896047,
+      "sha256": "7a247ff33533d3f871155c57959e66adf65a6f36c1ae96933239828ec85c4d25"
+    },
+    {
+      "path": "第一轮/源码/docs/references.html",
+      "bytes": 5073,
+      "sha256": "c915094f55d00795502b6484faa956087747eac263982ed9a27446ec0767bf66"
+    },
+    {
+      "path": "第一轮/源码/docs/references.json",
+      "bytes": 1750,
+      "sha256": "385d41b64be13dcdf7cf58ac59c6b84738d324bd52724d1528b14f8f6e7c053d"
+    },
+    {
+      "path": "第一轮/源码/docs/references.md",
+      "bytes": 3367,
+      "sha256": "d853ea4cb0c701b8a30357286b80a649f84cfe3709c2b530a52417e536ecf770"
+    },
+    {
+      "path": "第一轮/源码/docs/validation.json",
+      "bytes": 1970,
+      "sha256": "0304602cd9f71a8569e6b457afbdc96b0524b68ee0430e1548b67c4f1229accf"
+    },
+    {
+      "path": "第一轮/源码/index.html",
+      "bytes": 4729,
+      "sha256": "6d515abf33a0f05adcf79f0131b0bb78505a2ff8077229ce17b0adc789a7fc29"
+    },
+    {
+      "path": "第一轮/源码/package-lock.json",
+      "bytes": 1786,
+      "sha256": "57121d9c20902ecff4aaafdadd933b27befe726da6db10af7510d85db094bfe8"
+    },
+    {
+      "path": "第一轮/源码/package.json",
+      "bytes": 480,
+      "sha256": "122ddcbcc1db9adfeaa4f3e257b97ba280466e9028c8919149972b63f1f28502"
+    },
+    {
+      "path": "第一轮/源码/project.config.json",
+      "bytes": 1131,
+      "sha256": "234c20717bab1ae4158dfc89be25820b3ba75c13b57b1a4654471244881afcb9"
+    },
+    {
+      "path": "第一轮/源码/requirements.txt",
+      "bytes": 46,
+      "sha256": "646eb3ecbaab209c6dfd92114bf70306b28aae58bab2e92c6e32d016e7e72f3f"
+    },
+    {
+      "path": "第一轮/源码/server.cjs",
+      "bytes": 5175,
+      "sha256": "be875721ed77fa5dbec05ac1eeeb843feed22cbd809ebef4244055599aa25285"
+    },
+    {
+      "path": "第一轮/源码/tools/build.py",
+      "bytes": 346,
+      "sha256": "2351ab86be7c252de8c48075fd92e675b5655fdd3b02fcb806420fb0ba85b5cb"
+    },
+    {
+      "path": "第一轮/源码/tools/build_project_index.py",
+      "bytes": 4930,
+      "sha256": "cb9d830a52ab9aa84146d409e9a84aee5f7266988520f01db724905badd3452b"
+    },
+    {
+      "path": "第一轮/源码/tools/build_proposal.py",
+      "bytes": 18548,
+      "sha256": "67c4e603126d8058cbfcb6f8b08e96c273f11da3f150b2673a05947a362ada0a"
+    },
+    {
+      "path": "第一轮/源码/tools/build_support.py",
+      "bytes": 4061,
+      "sha256": "f4a3b7a6ae3b723a3075383c20ea6b7074b2bb01a459eadba5fce88ec09411c3"
+    },
+    {
+      "path": "第一轮/源码/tools/deploy.py",
+      "bytes": 2603,
+      "sha256": "6d4ff3f2d5265b85f063963fb045ea10c7b0673e739388b4aea0a6d8cad428ba"
+    },
+    {
+      "path": "第一轮/源码/tools/proposal.css",
+      "bytes": 12016,
+      "sha256": "d96105f6c6af9941d56265d6e93b6fbacb7df19077591a14c574b12e9d321296"
+    },
+    {
+      "path": "第一轮/源码/tools/render_proposal.cjs",
+      "bytes": 2295,
+      "sha256": "75e48be92d100ddcbc7e6423386fa60073ae8d5ea03c10aeb0cc217492878027"
+    },
+    {
+      "path": "第一轮/源码/tools/start-local.ps1",
+      "bytes": 817,
+      "sha256": "bd541a49df43fed65c084d0269e3753824180771c7b0105703a7441af4208a6a"
+    },
+    {
+      "path": "第一轮/源码/tools/start.cjs",
+      "bytes": 855,
+      "sha256": "3c795a2e4bcee4d245f9dcfdb918ac4d9b31df0e9b33a38db73b7caca00388a4"
+    },
+    {
+      "path": "第一轮/源码/tools/sync_proposal_text.py",
+      "bytes": 2178,
+      "sha256": "23f5993649dfc0e4e8b4e1fd163f3a07ae2c1fe7a457804ce3ac8d1604301d29"
+    },
+    {
+      "path": "第一轮/源码/tools/test_demo.cjs",
+      "bytes": 7342,
+      "sha256": "6c9e5c9577b3a0377ee66abc7b378a0dd3703d261d61a38f2b1ec02f30e90c80"
+    },
+    {
+      "path": "第一轮/源码/tools/test_health.cjs",
+      "bytes": 2264,
+      "sha256": "7f6062f24a5766d1c64396ce6c45fd264ef8ee317f57a888d807c291436bde9a"
+    },
+    {
+      "path": "第一轮/源码/tools/update_entry.py",
+      "bytes": 862,
+      "sha256": "d60875de9646f4443e328edb9a7e4850c992c0c1b8a74f79b6ad9bc518c5af2a"
+    },
+    {
+      "path": "第一轮/素材/餐食原图/_来自小红书网页版 (1).jpg",
+      "bytes": 652231,
+      "sha256": "42ce2c020c1882a0abd57012fb70c7c6ef15b4388c21e9cb04e613de0172eb1b"
+    },
+    {
+      "path": "第一轮/素材/餐食原图/_来自小红书网页版 (2).jpg",
+      "bytes": 748282,
+      "sha256": "2ece476f475ab653ec736e34e780d34d95a16ae1117c888665f41631903dc9f5"
+    },
+    {
+      "path": "第一轮/素材/餐食原图/_来自小红书网页版 (3).jpg",
+      "bytes": 885127,
+      "sha256": "284f31922433559650345d2ddec444e98d8a88033040424d708559cb29d1ad13"
+    },
+    {
+      "path": "第一轮/素材/餐食原图/_来自小红书网页版 (4).jpg",
+      "bytes": 337375,
+      "sha256": "6cc5db09ec9fcff4364876f43924c32bd4adea62821e71de85cc05cce9f7752d"
+    },
+    {
+      "path": "第一轮/素材/餐食原图/_来自小红书网页版 (5).jpg",
+      "bytes": 862988,
+      "sha256": "ab16a5c94e52f0b6e70c385d8a704bc3c62ce741b2e4cde60369ac5a1d426b48"
+    },
+    {
+      "path": "第一轮/素材/餐食原图/_来自小红书网页版 (6).jpg",
+      "bytes": 418702,
+      "sha256": "203554377ee782933251fbbd77c55a8a5ca10f31b2c3541b3f782dee8ba740a7"
+    },
+    {
+      "path": "第一轮/素材/餐食原图/_来自小红书网页版.jpg",
+      "bytes": 755344,
+      "sha256": "eca0680321ba1fcd968dc639f68d92063476c00fbbc0952fb563a33e2f01fda0"
+    },
+    {
+      "path": "第一轮/素材/餐食原图/素材说明.md",
+      "bytes": 912,
+      "sha256": "91491765938e85ebf7bbc9e745e1222ce29af1d82ce7b556acf3347b9f36bf95"
+    },
+    {
+      "path": "第二轮/01-旋创赛/README.md",
+      "bytes": 1190,
+      "sha256": "4d8046c8d92d4540b5b8807e93849b216b6a1c7a3d16e2af9f683ea13d284581"
+    },
+    {
+      "path": "第二轮/01-旋创赛/仓库历史/project_XCS.bundle",
+      "bytes": 3155969,
+      "sha256": "cfd69771773c1d205fd0146beedeb3c06760af31102b5524a26da1178999aec4"
+    },
+    {
+      "path": "第二轮/01-旋创赛/仓库历史/project_XCS.json",
+      "bytes": 1494,
+      "sha256": "ec2742f423477f60bf4d1bb568d9dd7592679fd9886f68666472360fc04d0e7a"
+    },
+    {
+      "path": "第二轮/01-旋创赛/历史成果/课程搭子-Skill.zip",
+      "bytes": 40087,
+      "sha256": "75db9a1ad8bec775f1a0f41df973aea28208135d50f43853db57ed1a122240e4"
+    },
+    {
+      "path": "第二轮/01-旋创赛/历史成果/课程搭子-项目包.zip",
+      "bytes": 663023,
+      "sha256": "965f10a8db299959b3231d4dd2f1ac89c4b6d9512ccc49616f9a73420775e561"
+    },
+    {
+      "path": "第二轮/01-旋创赛/历史成果/重做版-Skill.zip",
+      "bytes": 2853,
+      "sha256": "568b0c96e82d556dc8bcf39f13a0ad1eb8fdee29e936ca22593140b4d2fd7c65"
+    },
+    {
+      "path": "第二轮/01-旋创赛/历史成果/重做版-项目包.zip",
+      "bytes": 28491,
+      "sha256": "40c2f0218d4bd82b5a5a197705d488c0a32f82282b5e040dd1f9ac6079451d8c"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/.env.example",
+      "bytes": 232,
+      "sha256": "fca0d8fef524687babaed2af70eff5d4b53219357f6a334b65c687b39f759e86"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/.gitignore",
+      "bytes": 169,
+      "sha256": "c56dfa034b4df68b6af5243f34904f442c4340c024dc9098c660c69e4fb339ca"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/LICENSE",
+      "bytes": 2043,
+      "sha256": "59f32c15dc73dc70795a15efe83e81a4931a6fccc8c1c962c55afc2199e433da"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/README.md",
+      "bytes": 8462,
+      "sha256": "54246f4d3a7c8b79379956898660972a45d391a570de52f6ac83c7bf746ecb8e"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/images/人群观察.jpg",
+      "bytes": 87526,
+      "sha256": "ae308497108060c9e2c4f53dd7735060a2c741b18191aaf0f77eb97d24f64bc6"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/images/手机练习.jpg",
+      "bytes": 40784,
+      "sha256": "758292663119b1d61fcc2b13cde9a0a378874b93d9d4806043958ce8ab76d625"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/images/新版首页.jpg",
+      "bytes": 52454,
+      "sha256": "7b183ac64df0febcddd836b57c403d5a5b4ecb2152662d853ca35ca5c612963e"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/images/本机交卷.jpg",
+      "bytes": 36672,
+      "sha256": "6bb13789f0f154216759c39d8e3faeeed8ba65a0e19cf623ed6042ec984b834b"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/images/本次练习.jpg",
+      "bytes": 68844,
+      "sha256": "cf7ea3d7c48a90bcd9fc0f7ef4b2758bbeed2dfe8aedfe06bce926398fc599cc"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/images/视频开场.jpg",
+      "bytes": 50411,
+      "sha256": "28b7903777dd89e5ab0c7a0a3d2de6dbdec6caf2aff4079b849f46138df298d0"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/今晚演示.md",
+      "bytes": 4271,
+      "sha256": "fa2ace99e24671984230e62e3bb3b88d41170d3347e9e7453dd8e4b1a902b758"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/作品说明书.pdf",
+      "bytes": 261870,
+      "sha256": "74bc3b695921870858a3dc72d1e0712df85e6c6cab08ad5cf01b1df5569d779d"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/作品说明书.tex",
+      "bytes": 10828,
+      "sha256": "18aaf4d9e6a1a697b11051b357f2f939df4a3f9fb7a2b854412853a6c4d0bb7b"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/展示课程与来源.md",
+      "bytes": 2863,
+      "sha256": "b82617def6a0c79e589ed5ec35578a8db95c3bd52c2d6e4ab0734dd34825ada3"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/试学与WorkBuddy任务.md",
+      "bytes": 2684,
+      "sha256": "7691b9a63075fab29f2d470c45b9c4b0f337bb2fedc5f9428c9f59202e991db5"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/docs/验证.md",
+      "bytes": 10840,
+      "sha256": "dd070cc7e3a3043adf0001d8d83f44d8783c6b8489d36009cccfe05e8cdcf322"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/communication/activity.json",
+      "bytes": 2076,
+      "sha256": "58258962941e0e932a54b924971022cfdf780707ccaf9618865476647817d0fb"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/communication/course.json",
+      "bytes": 597,
+      "sha256": "4fc81c48e1277b749d2d7fdfae877a9b0ca9d9c90ea08624dd950ba6b8c48539"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/communication/material.md",
+      "bytes": 2277,
+      "sha256": "76ae3f95fb850c633e7f16452ecc28797e6802618aed623778cab36e0b246191"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/hepatitis/activity.json",
+      "bytes": 3926,
+      "sha256": "fd63e86c0e33125f53e945197953f50265a49a461f38839812c88505d83c2996"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/hepatitis/course.json",
+      "bytes": 1531,
+      "sha256": "d8e6cb3ee397b758ba9efecd6052bf9c38b34c1ab3260eee19aaed7380cbf3f1"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/hepatitis/material.md",
+      "bytes": 4302,
+      "sha256": "8817d0db90be88d6773f2f87ca3eb18a9c867960639abcbb5114ea94c1ee0c15"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/hepatitis/structure.html",
+      "bytes": 11477,
+      "sha256": "284add6c34460430db8e8f50ce290e350ac58a2be1cfabd08cff1e8bbd2357e4"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/hepatitis/teaching.md",
+      "bytes": 3623,
+      "sha256": "bb0be04bd3f80e578d0592a347906979b31a32d3c79634b7afc41525ab5f98a2"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/screening/activity.json",
+      "bytes": 2309,
+      "sha256": "2742c4ca40ccbaeb1d2de0b1ded11ea2e4ea18123d6db01b8d9c01a55cde055a"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/screening/course.json",
+      "bytes": 689,
+      "sha256": "df4e639b61753c4b99c0b097a6c29e72fdef786a5bbcbafb4392d5150a58e42f"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/examples/screening/material.md",
+      "bytes": 3296,
+      "sha256": "18ebb344d16ff02bad3a6daed3bda64f7720c2ba3baacddbdeedc865f503cd7d"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/integrations/deeptutor/README.md",
+      "bytes": 4049,
+      "sha256": "4defc535d44f938b2c4aa469404e112f6b5e255fe2143cd511300bc47aa045cf"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/integrations/deeptutor/manage.py",
+      "bytes": 7264,
+      "sha256": "ea577455556ed7bea3e95d50b90726f66d4706c6f75ed9805afaecd92e95791f"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/integrations/deeptutor/requirements.txt",
+      "bytes": 89,
+      "sha256": "08fa917155e6fa8ca828e0ee839aafe0bbec4cb0e9b1d49cf162d8464cfba823"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/package.json",
+      "bytes": 487,
+      "sha256": "caca6cf89f7e70c4d9655233cd190dc730203af43462ff2fd0700472ae954dd7"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/agent-resources.md",
+      "bytes": 1332,
+      "sha256": "b2fb8eb5b7727f4c9c4b0578628449b17965cd02e539682c1964c855e767c078"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/data/diaphragm-frames.json",
+      "bytes": 398,
+      "sha256": "aeb8f5164a91be07892da9102e8fcb5dbb5bbac705948bc770982ee5d4cdabca"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/data/resources.json",
+      "bytes": 6084,
+      "sha256": "337acc4e053ece1ca917de754bd8a986cc8203d6b4d0d3e79ccdd737ae54484f"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/figure/index.html",
+      "bytes": 893,
+      "sha256": "1c766e8fa72a0c34757faa5935ae1db8accfa9b58718ad33e994b0bc2d3cdbca"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/icon.svg",
+      "bytes": 309,
+      "sha256": "b5fd23d2546a4eabf0fee433a542ff62b8577c42ef47b92de632abd71bfea4a1"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/index.html",
+      "bytes": 3432,
+      "sha256": "297c8902f5855b5ed3cefb2f4c8bf630a9cd1f3713a44cd390094a10aa8e9df9"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/a01-diaphragm-motion.gif",
+      "bytes": 426582,
+      "sha256": "8a656f8be84b58ee94bf870cb18c53016a78a925b656c7cd528156265f2b1244"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/a01-frames.png",
+      "bytes": 368306,
+      "sha256": "bcfd4f594f45217699a63a679c1758cfb1790d79f6da4566c4885fa17f802d12"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/a01-poster.png",
+      "bytes": 18627,
+      "sha256": "b00408668bb3e236920aa76b7313718cdc2fd4f47cf9269d3c11a6bc4deaf9f3"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/f02-alveolar-anatomy.png",
+      "bytes": 284697,
+      "sha256": "bc8af15d26129671bea65a1187456f57216992f4a67c9d21cd0cdc23b10bbe62"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/f02-alveolar-anatomy.svg",
+      "bytes": 62190,
+      "sha256": "cc40aa07dac7d77fe2373622ab241bd19462b8ce690c1e94693ce87d620d267c"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/f03-diaphragm.png",
+      "bytes": 246243,
+      "sha256": "2054774f2015538846e5828f087c3cbaf1fa5e071013dd1fe38d810aeec578a3"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/f03-diaphragm.svg",
+      "bytes": 49397,
+      "sha256": "545ca9a673bf35116a7a13dbb48359698985a7301b235850ca47cc98358aa28a"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/f04-pleura.png",
+      "bytes": 235718,
+      "sha256": "bf5429118c61c58addf25410e808c7edcedb050113932f18a1fc1da434840a93"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/f04-pleura.svg",
+      "bytes": 73038,
+      "sha256": "a223abcdabd3021d4391351f5056f938e7ca4469e17b2c60aa517648649035c9"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/f05-bronchial-tree.png",
+      "bytes": 474041,
+      "sha256": "63825043d2bbdf24e388decb768e9be03014a1258ed999bd5f099947adbc5e18"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/media/f05-bronchial-tree.svg",
+      "bytes": 408933,
+      "sha256": "d5a89377cc051f5ef0f6df5df52e345f657402f3ae98ae247836cdfbb3c9c667"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/observe/diaphragm/index.html",
+      "bytes": 2605,
+      "sha256": "c73610a8f36e04425ab7c5687ba391b5522ec2b12b261eaa4cfb646f6e736eea"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/observe/pressure/index.html",
+      "bytes": 2721,
+      "sha256": "71d65d802ec6ac7634ffa5956eeb284ef287ecb7d0a856c2db93c0f0c10f2248"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/observe/ventilation/index.html",
+      "bytes": 3229,
+      "sha256": "b6a98c1af4aba6ce614b95927178ce51b2a83672b6db02fc4024c1e352a2adbe"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/public/sources/index.html",
+      "bytes": 2229,
+      "sha256": "c4df79b03a21429fcee3dacfa531d16d4486d0d7cd5287f8800a1a62b7bf4d4f"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/scripts/build-report.mjs",
+      "bytes": 827,
+      "sha256": "4d0e9cca6a02abb1fc025fe9ba5776cb74e596bd442f67d2e8635a24deba03ce"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/scripts/build.mjs",
+      "bytes": 2677,
+      "sha256": "a638490c539321af61b2dad8157c5ab1fa68099b47f9874bb1ee234e4133f7ef"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/scripts/chat-server.mjs",
+      "bytes": 17887,
+      "sha256": "4f4d9b962c1fa018f9ae78e6379862495912f4f7303b41d05a544514d819db87"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/scripts/check.mjs",
+      "bytes": 2467,
+      "sha256": "3c84d58c85fa3e0d579fe278c407ad50617b35565b6d051752ae57be2be707fb"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/scripts/demo.mjs",
+      "bytes": 2210,
+      "sha256": "28e20c039bca182466cd73ac4d38bb477e6f1c3a9243fe1316de3776c0889d3b"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/scripts/exercise.mjs",
+      "bytes": 1688,
+      "sha256": "e027fcaa4412c6233b056494f7dd4625ebb2c8cfc58be8b8b9ea16bb51c9f681"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/scripts/package.mjs",
+      "bytes": 2015,
+      "sha256": "3ff7384d66f9f6f29576e8e231bbf233944de24d36d84a9af5ff55b7f07b6ff5"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/scripts/serve.mjs",
+      "bytes": 2583,
+      "sha256": "f4de26b565a6538db4b1ad360f04bf47811c87f0c037214ea942970df101ecee"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/scripts/zip.mjs",
+      "bytes": 1933,
+      "sha256": "3b492fda4c959c24e83c9a05a34597afdee754382e2a4dcc90c7b943cfe9ef00"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/LICENSE",
+      "bytes": 1488,
+      "sha256": "5a45a8cf14f6b814f7324e988bea18823fe832ba36eb31859b255963d5470218"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/SKILL.md",
+      "bytes": 5251,
+      "sha256": "94b35c2ed2b5517fd3f7e00ea6a4c7ebe9cfb1917ad8921c18ac12564557d674"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/assets/runner/index.html",
+      "bytes": 2263,
+      "sha256": "1b912c756fbc09a8ae5ed2c4fcc80fca3af5d2e507de16c7b523635a8405bed0"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/assets/runner/render.mjs",
+      "bytes": 5728,
+      "sha256": "0576d7af083980e460aa73cc6eb5375feb80a7ae65a851b95992c3723d0be55a"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/assets/runner/runner.mjs",
+      "bytes": 7877,
+      "sha256": "1a956f2a573838d86fe8ce34dfb31f4b2d9361d8810dc11191b2c41ee977175a"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/assets/runner/style.css",
+      "bytes": 6040,
+      "sha256": "fad3869f17454ff491e27827b79055ab5370a8c0414534872b2a178901c023d4"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/references/activities.md",
+      "bytes": 4107,
+      "sha256": "87be1b91ea343cdd07a8dde5fd414271782c07487c00641874baf4a601e9b93c"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/references/hosts.md",
+      "bytes": 2555,
+      "sha256": "435708861cdc39622edb2a7c601bcbb6cf22f16d9fa8a5ef39150977428aefe7"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/references/media.md",
+      "bytes": 2401,
+      "sha256": "4716d49655d7bccfc6e5306cec497659cd562b935e93402cb1f813ce8b7fdd47"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/references/runtime.md",
+      "bytes": 4178,
+      "sha256": "b2cd32a1d064675bff6fca9e9744b377f783cd73f0ecaf72ab8cde882ce81bba"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/references/teaching.md",
+      "bytes": 3681,
+      "sha256": "54b504ffe506efe06d982fcbe48591bf51c0c68155bd99ad47402e1f894e2408"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/scripts/activity-schema.mjs",
+      "bytes": 5023,
+      "sha256": "4439f8e0465d6fa0a1225ca5d135f0e3077cd7c4bc04a64feb5723e6ee7b14e0"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/scripts/activity.mjs",
+      "bytes": 7357,
+      "sha256": "11a43c0554fc8ef43c0f109d49e41b50879825bdf3f3f51885f395d05e8a94d8"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/scripts/course.mjs",
+      "bytes": 10447,
+      "sha256": "8af037a2b6295515d5b31ff98898359c4e9da28f0503d4430c2e22bf7165a86c"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/scripts/extract.py",
+      "bytes": 3197,
+      "sha256": "a399484227340013a5fb929e7d1f5759d92123970576dd8ecc5763bae4cb679d"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/scripts/server.mjs",
+      "bytes": 3580,
+      "sha256": "1e712dba9ca56d7b747d2912fc64233047fc4cc518c1055c2f06735a4ee2929f"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/skills/course-buddy/scripts/store.mjs",
+      "bytes": 4847,
+      "sha256": "ac85a9f4dbb2488d1242c9d48c5111bb0d5a129d55404c86dc100b3b9b0962c8"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/src/app.mjs",
+      "bytes": 9804,
+      "sha256": "356c06ada3d0f33af4b5ac623a88a3e5b54f9ed1c4807a5424819baf3b667e80"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/src/models.mjs",
+      "bytes": 642,
+      "sha256": "e8650cc1d7485b3d2dbab756b5ce34eff46d99b5b23d4af85730f84038245fa8"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/src/styles.css",
+      "bytes": 12865,
+      "sha256": "b24b9e26ad89aeace210d2a7d49e87887ad2b9f11b6b9da25b622a6b4e97f7c0"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/tests/runtime.test.mjs",
+      "bytes": 8233,
+      "sha256": "22dd0f8a8260ce7eb350e26c1fcedf61f789ee5e984832527ecda62cd474867f"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/tests/screening.test.mjs",
+      "bytes": 836,
+      "sha256": "c4934b93d37adaacc7dd9d4f34b113b275e9e196284e1d5bc2dc9a68cf0de304"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/vercel.json",
+      "bytes": 996,
+      "sha256": "5a0984f1f57297ec67ee405e8bed137286aa11254028e2005c5a6a9c4437effb"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/agent-resources.md",
+      "bytes": 2279,
+      "sha256": "a6556ad7e0bc1d67f4fc99f8c9bdd7b0dec950c0d32026b0fe55176e1104d048"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/chat/chat.css",
+      "bytes": 7821,
+      "sha256": "d94270185cd68f95ab6cddb03ced8e6d1b745bf4e02bbdedca5a0768d26e8a4a"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/chat/chat.mjs",
+      "bytes": 6336,
+      "sha256": "da6dcd18b3968b47a6ee1a38e6ddcaf7ddb76e3e53ecb10ae5427e9f9fff1352"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/chat/index.html",
+      "bytes": 4427,
+      "sha256": "6c4a89eea11b446a9c1c1e7d3da5584a7fb84c3ee50ab5f7425d488ec278605e"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/compare/compare.mjs",
+      "bytes": 2401,
+      "sha256": "00c3756370bb1af81c8ac67c2f914f869bf24ab0fce78222b07b16c885b25430"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/compare/index.html",
+      "bytes": 2427,
+      "sha256": "4df512829ca1d173d0685fef1fd6fba24348888b843f48994f2c962b5d761f7f"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/data/resources.json",
+      "bytes": 2500,
+      "sha256": "cbde0a8683201d576d17a5cbf97c9079c893b866c52c6a3822a6441bcf3383d2"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/help/index.html",
+      "bytes": 2288,
+      "sha256": "44563ecd1f0de1b68fa98aab2b227864d118dd47834bd89f7284ff14039e2e47"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/icon.svg",
+      "bytes": 228,
+      "sha256": "9ae857b4a4867e783b0cbfcda277533561b58ee9e97e1c52cc2ef132a291461c"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/index.html",
+      "bytes": 2982,
+      "sha256": "058a3f62e2c3224684aa93f05e06dc388ad5151aa4e264f3eeeff05649838580"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/observe/hepatitis/hepatitis.css",
+      "bytes": 12542,
+      "sha256": "44a8b637dd585bae738385e2f65ec68b9714dae823f85c472091b3f5ff30b53c"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/observe/hepatitis/hepatitis.mjs",
+      "bytes": 12239,
+      "sha256": "9effd3d451157797837f45a4cb4b5bed8d899b8cf4a79b14512851fb3dd2a683"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/observe/hepatitis/index.html",
+      "bytes": 10959,
+      "sha256": "8a862324f9ead610d0ac7006a52dac36e6ee4f32cf9902619bb0e7a36511d6a7"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/observe/screening/index.html",
+      "bytes": 6338,
+      "sha256": "b988a3f2d118817cf2ce8fdd1e3059c076e5086b8461c081e8721d986c758cc1"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/observe/screening/model.mjs",
+      "bytes": 483,
+      "sha256": "20d976a4281d75354579dda2d0204ef06d206f4720b367edd57a706a0907e04c"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/observe/screening/screening.css",
+      "bytes": 4481,
+      "sha256": "c92e824f996d3ef7e908ea25cff4b03d3cfb57245d51f1c68167d9dfe1d2cd22"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/observe/screening/screening.mjs",
+      "bytes": 5643,
+      "sha256": "47513b7c3d2b831f18f556521d11415a656368237e40561ae85dc17e6e1331e9"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/presentation/index.html",
+      "bytes": 4257,
+      "sha256": "cfb9c5100f1d4dc6c49036de5f77df26bde636e463649d3d7ed1838796d6a69b"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/presentation/slides.css",
+      "bytes": 2865,
+      "sha256": "cb096daa2216684305c2bbe3cfea1ccb03efb8ce72e29d2c729bec025eceac6b"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/presentation/slides.mjs",
+      "bytes": 1069,
+      "sha256": "86228cbeaaf9fe4a1800674143ac4aba70500a71a6d685739673428de99467c0"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/site.css",
+      "bytes": 7085,
+      "sha256": "b8ea241fbe45d9061b062bfac504673e1b93e0f0abfe677cdd78758ca66278eb"
+    },
+    {
+      "path": "第二轮/01-旋创赛/课程搭子/web/sources/index.html",
+      "bytes": 2891,
+      "sha256": "3abd362a68de9ab229dd6c4a027df996b4da83042a5251eb4bc01ae3f459fb4b"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/.env.example",
+      "bytes": 193,
+      "sha256": "03f5a50af64eac154d2b915657145fcd732bfb29ef256c245a4b54b4cafa5e7c"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/.gitignore",
+      "bytes": 61,
+      "sha256": "264d21382a483cfacc9741d37346545246e509edbe1674a43d566921606e45f1"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/lib/lesson.mjs",
+      "bytes": 6393,
+      "sha256": "ec394a0060c2e1b8c65e7b73a46e181c7292edb47df6739092a12184d8530fd8"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/lib/store.mjs",
+      "bytes": 1074,
+      "sha256": "8182e6b9c9a50925ada27cf2a89a4a44ea325a14093c619fbd5a7b65441d071a"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/package.json",
+      "bytes": 175,
+      "sha256": "66001e783b95f7a52226478b2821fdee95966721cf321412afc6d88b298e327e"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/run.sh",
+      "bytes": 99,
+      "sha256": "710f410546d18b8717c00dcc40e6843e8f389261f16966ad68e113a781df47dc"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/server.mjs",
+      "bytes": 15385,
+      "sha256": "955232c808c7956cc05932fbd8bded87bb6eb5dde17b02208ef79d32a1c1a8aa"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/skills/course-buddy/SKILL.md",
+      "bytes": 3782,
+      "sha256": "8f43e6e96009c3a4e487204d0c14ce02c051205c952d03fa91c7fd5f55dd36e9"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/skills/course-buddy/scripts/buddy.mjs",
+      "bytes": 1013,
+      "sha256": "18a649b63b2698dbe89f28cb70e9f55891563982c2dcd238c9426d394c9c7ab0"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/tests/core.test.mjs",
+      "bytes": 6673,
+      "sha256": "d045498ec10dce28f9e3ded380ca87c2c3918b70662747d5a1353d8af4554964"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/web/app.js",
+      "bytes": 14157,
+      "sha256": "4ff1d5a5e1042c148ff3262305b7ae7f3a1f0c75610b8d69dc492b85487bd796"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/web/index.html",
+      "bytes": 2819,
+      "sha256": "12181e2162784d0f6611511a1d557c886b7c974cfe9e3c814f655106bd4dd0ea"
+    },
+    {
+      "path": "第二轮/01-旋创赛/重做版/web/style.css",
+      "bytes": 8873,
+      "sha256": "84038f83dc1cac3960ee7b586a43460690e6dfadb3bd742faa0f669ba506244d"
+    },
+    {
+      "path": "第二轮/02-02版本/.env.example",
+      "bytes": 112,
+      "sha256": "e51ea97353cc18cf727b10435d6c1dd0c762bdf9b00b957436f1e5fd72116c64"
+    },
+    {
+      "path": "第二轮/02-02版本/.server/runtime.env",
+      "bytes": 139,
+      "sha256": "daa5bd3de8ccbdefa6f7ef23c2647e882d2c988ecf8861c1e7059a4e84f8f7cd"
+    },
+    {
+      "path": "第二轮/02-02版本/README.md",
+      "bytes": 8074,
+      "sha256": "a3754fc3cffc2e91cef0d26120398989230b3aea7410110f639d6bddd703a841"
+    },
+    {
+      "path": "第二轮/02-02版本/data/knowledge_base.json",
+      "bytes": 38570,
+      "sha256": "9156d26cd702606a4df1a3fea6ca84b80d352467e48811a658e9a59abee9f667"
+    },
+    {
+      "path": "第二轮/02-02版本/docs/preview.png",
+      "bytes": 535570,
+      "sha256": "4389e37b8897c79b080004fca5356af81f859179ccb4c911ae0e5cac9529599f"
+    },
+    {
+      "path": "第二轮/02-02版本/openapi-skill.json",
+      "bytes": 9690,
+      "sha256": "5530fdfeb6bd0c042574593f324e490d84845361d42dcfd2a2c0d58f18145a94"
+    },
+    {
+      "path": "第二轮/02-02版本/package-lock.json",
+      "bytes": 36249,
+      "sha256": "e77ee5fcbf58d2f281695f5d2a2a26893e64c7d1802b397a6b80a6b71e5533c4"
+    },
+    {
+      "path": "第二轮/02-02版本/package.json",
+      "bytes": 420,
+      "sha256": "d72054ce52643a2df8dc7bb38d5853b8a0b85fddccc7bfc73339029c8deba8da"
+    },
+    {
+      "path": "第二轮/02-02版本/public/app.css",
+      "bytes": 47986,
+      "sha256": "24328d918d6592f406ba1df749267bc9ef99ee3a23c6f23ec95b1c74f3eb1b63"
+    },
+    {
+      "path": "第二轮/02-02版本/public/index.html",
+      "bytes": 48805,
+      "sha256": "11c4f061667520e46b40d97215609aeac9166a98cf8e3a1855d2bd58bb1bdc70"
+    },
+    {
+      "path": "第二轮/02-02版本/run.sh",
+      "bytes": 84,
+      "sha256": "69251f684dcb9852c0d48e5b6b6b7bc6bba3508fc8b739f734b5e48a1ee24db9"
+    },
+    {
+      "path": "第二轮/02-02版本/server.mjs",
+      "bytes": 22128,
+      "sha256": "eb43dfd03058e2d2e019afb1b7ac7163f679f1ca335b2a066e80439c69c8ddb6"
+    },
+    {
+      "path": "第二轮/02-02版本/src/input.css",
+      "bytes": 59,
+      "sha256": "cc1a7ad0d019ddb1d32d0ecb588ba0ac26ce41d8625dd6c366348b25f83a28ec"
+    },
+    {
+      "path": "第二轮/02-02版本/tailwind.config.js",
+      "bytes": 377,
+      "sha256": "2b75b4d70d918590e0f59229c966a54f5856893c53f5e9407e4751d83b9827e6"
+    },
+    {
+      "path": "第二轮/02-02版本/归档说明.md",
+      "bytes": 638,
+      "sha256": "05b2c634e096d53877f23f8312e99438b1a5cc6b753438425a55a4495cfe672a"
+    },
+    {
+      "path": "第二轮/02-02版本/服务器指南.md",
+      "bytes": 6631,
+      "sha256": "33364052d4b4e570930ba74beff180c9715d9113c5d746088c4fc5dd9e1a230d"
+    },
+    {
+      "path": "第二轮/官方资料/2026旋创赛-第二轮赛题公布暨参赛须知(4).pdf",
+      "bytes": 299297,
+      "sha256": "55d2d48f611c50d4fd727f4b00a342bad7b13ac9ab1e55b2b6502d5832fa4d47"
+    },
+    {
+      "path": "第二轮/官方资料/261030旋创赛第二轮项目成果与提交要求(1).pdf",
+      "bytes": 827290,
+      "sha256": "94ad488f26306f3527d90cd7cac075a3ec5f6832ba48959669e49b5a2fd2dfc6"
+    },
+    {
+      "path": "第二轮/官方资料/关于2026旋创赛第二轮提交指引的通知.pdf",
+      "bytes": 280067,
+      "sha256": "996eb00fbca6880eba4da8fb4161dc7da615a117fab88d1563b1ac2b26a39447"
+    },
+    {
+      "path": "第二轮/最终版/.env.example",
+      "bytes": 283,
+      "sha256": "4324047af89749f48a5db9613833e4f281153327618a0be0eb85dc3829e99f95"
+    },
+    {
+      "path": "第二轮/最终版/.server/runtime.env",
+      "bytes": 134,
+      "sha256": "b61d15354df5a47b2dbdbdd7cb5b600a470f1cc1193fb5da9fffc72851e70e2d"
+    },
+    {
+      "path": "第二轮/最终版/README.md",
+      "bytes": 2522,
+      "sha256": "ec53531c9e36fcb5de00d00629c63a73197ddf057d123282e0ba478aaf8af23a"
+    },
+    {
+      "path": "第二轮/最终版/data/knowledge_base.json",
+      "bytes": 82693,
+      "sha256": "dbe4cf92e042bcbb7f255bcc4b17d2722ad8301c0a3c016f6eeb9352a2bd79b3"
+    },
+    {
+      "path": "第二轮/最终版/docs/INTERACTION_REVIEW.md",
+      "bytes": 2364,
+      "sha256": "471f99a431af7e0a982913b609a69370fcd7590d405f1e6459cdf63da8bc2946"
+    },
+    {
+      "path": "第二轮/最终版/docs/VERIFICATION.md",
+      "bytes": 4333,
+      "sha256": "b67b3f2f672a594bbc06a23f87f3168dc5a6b4be41b01c25a2fa8aec8b0629ab"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/01-原始开发与界面方案/01-02版本开发任务与交付.png",
+      "bytes": 565505,
+      "sha256": "44eb241b67a07b7893c47f1f450d6850166525fd9d3d14f463b36dd023b32af2"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/01-原始开发与界面方案/02-02版本前端排查与界面方案.png",
+      "bytes": 496781,
+      "sha256": "e5549232a60bf05dd844f6dc08914a54f0576a6fce788be4095bf185340c1dec"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/01-原始开发与界面方案/说明.md",
+      "bytes": 562,
+      "sha256": "ecd0115fba60439b2fb4697746e41e3e3cc44f8b2d606aa56900de839a1ac991"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/02-功能验收与测试/04-验收任务过程-含错误提示.png",
+      "bytes": 522776,
+      "sha256": "fd02a47be3d84e7332277ee69f224d0cc8c661af920fdab158e8e1e27368d274"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/02-功能验收与测试/证据截图/01-考点切换-护理.png",
+      "bytes": 346028,
+      "sha256": "7b66d6627c080068e336c4ecbc8daabc6c38458937c79ea43a04a1f27c612205"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/02-功能验收与测试/证据截图/02-三步推演-机制时间轴.png",
+      "bytes": 296298,
+      "sha256": "f6b6264d6ed212d0ce58bc1000c30018645edeba6252f3d121ea4b5a34e1e52e"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/02-功能验收与测试/证据截图/03-错题错因复盘.png",
+      "bytes": 311758,
+      "sha256": "23d027385dfb3acd4a9c11ff4baf28adca31457bd803c865d5198a742185e4c5"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/02-功能验收与测试/证据截图/04-教材回溯-答题状态保留.png",
+      "bytes": 339548,
+      "sha256": "f4e515b7043639034119a20363a2d2795bd91d4d2465a122f09d51613befbc1f"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/02-功能验收与测试/证据截图/05-跨考点教材回溯-状态保留.png",
+      "bytes": 385338,
+      "sha256": "96d335e2cfb2872f80c88bc719f36376faa83181a19adb4091a02c054d650a51"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/02-功能验收与测试/证据截图/06-同考点变式.png",
+      "bytes": 385256,
+      "sha256": "beb7d1a217daa7ce474262c0701c556c244907d55d5dfe91ced85f381008a739"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/02-功能验收与测试/说明.md",
+      "bytes": 604,
+      "sha256": "24576b64a5c1faccecdd5e6aade41ba964e6ab215c9f4c9fc1869778e4d6ed12"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/03-提交材料校验/03-提交材料核对与产物.png",
+      "bytes": 662410,
+      "sha256": "247015631bac9abbd0958aac655679d99672f4c9973e9482bf436ea216a750d6"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/03-提交材料校验/提交材料核对与采用建议.md",
+      "bytes": 14835,
+      "sha256": "014c604f9dbe1e2d24c45f32ad9b2de68875384442d3d174aa0477e56b1d8133"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/03-提交材料校验/说明.md",
+      "bytes": 598,
+      "sha256": "238611fbde19f84bc3112ee06f3e6315c710fb0a47873d4a20faeae62cff9c15"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/README.md",
+      "bytes": 2340,
+      "sha256": "eb6aca4b81116834e3c6a6c625e2401840b1845aa3a3e114b917446c96426999"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/操作提示词.md",
+      "bytes": 5525,
+      "sha256": "809fd7d9e9727c0a3afa48ffa9ecdb4fc3bf9cdf3e454523e7756d6f3cd89c31"
+    },
+    {
+      "path": "第二轮/最终版/docs/WorkBuddy使用证明/证据选择记录.md",
+      "bytes": 1910,
+      "sha256": "87b30f3631982da00036e555431fc9fdf9ef9780ad766b651fe17c46418eaf18"
+    },
+    {
+      "path": "第二轮/最终版/docs/screenshots/desktop-full.jpg",
+      "bytes": 264356,
+      "sha256": "b3bc7ca73f51e1c227745887e19a8327ae48dc26e893a56252851b3978b0122f"
+    },
+    {
+      "path": "第二轮/最终版/docs/screenshots/desktop.jpg",
+      "bytes": 72730,
+      "sha256": "825f3f98064180069034f266ee707b4ef5c4bf4fbd9700e0ac94c24ac6fbe7a5"
+    },
+    {
+      "path": "第二轮/最终版/docs/screenshots/manifest.json",
+      "bytes": 1552,
+      "sha256": "feb87b35701f88cfd54bae4f3648020886ba7dcf849c13bbf215f31ca948e06c"
+    },
+    {
+      "path": "第二轮/最终版/docs/screenshots/manual-preview.jpg",
+      "bytes": 64353,
+      "sha256": "3cccbde74e19804512c1ea160dd0e1cdb2b2fe2a6274eb30b0d4ed8f16333246"
+    },
+    {
+      "path": "第二轮/最终版/docs/screenshots/mobile-full.jpg",
+      "bytes": 241751,
+      "sha256": "f62aba4a1bbf4318647897e00c4a955ff46072f0cace76a07adc5f640e93ad18"
+    },
+    {
+      "path": "第二轮/最终版/docs/screenshots/mobile.jpg",
+      "bytes": 33901,
+      "sha256": "826f22046fd20ae213e9ec109e11589fc79068383a9923a0fe7703f75aadccc4"
+    },
+    {
+      "path": "第二轮/最终版/docs/submission/PROJECT_MANUAL_FINAL.md",
+      "bytes": 14600,
+      "sha256": "ef7f0288910d7c6d50f2b587731efd8749ad9340aa43fe2cad29529e5082f076"
+    },
+    {
+      "path": "第二轮/最终版/docs/submission/README_SUBMISSION.md",
+      "bytes": 7168,
+      "sha256": "03cfaad558975b26a5438dced664c495b3428ddd7779177cd459af94c7393fc8"
+    },
+    {
+      "path": "第二轮/最终版/docs/submission/assets/architecture.svg",
+      "bytes": 2864,
+      "sha256": "764de26a5d892fa5918302ac2b6beae5fb172f87355e5f30e3b5ff0f42d6f741"
+    },
+    {
+      "path": "第二轮/最终版/docs/submission/project.json",
+      "bytes": 617,
+      "sha256": "21f6d0e8672535dd1431e8ccc1c2ac872e6ca6bcf5ba76881e03d6a804254708"
+    },
+    {
+      "path": "第二轮/最终版/docs/submission/录屏操作与旁白.md",
+      "bytes": 7171,
+      "sha256": "912bac67ec72a453b68890704dfd52ea0fd11681def62f19cb33024860a99b8c"
+    },
+    {
+      "path": "第二轮/最终版/docs/submission/最终交付核对.md",
+      "bytes": 769,
+      "sha256": "0bd4a3f064028b7c6444dfbd672f0b146614dffd122a25de953a7407bdde5e8f"
+    },
+    {
+      "path": "第二轮/最终版/docs/submission/真实用户试用反馈.md",
+      "bytes": 4450,
+      "sha256": "076bbe20761b9bb06b2a2fc551c05957ca80e716e74e3a79086413aed19771d4"
+    },
+    {
+      "path": "第二轮/最终版/docs/submission/访问地址与测试说明.txt",
+      "bytes": 2621,
+      "sha256": "0eaa1a645ef7db47294a8e6aff8a12b3f6ae58372d6bdd0557df126f3ee5946d"
+    },
+    {
+      "path": "第二轮/最终版/feedback.mjs",
+      "bytes": 4244,
+      "sha256": "7e8f783f49d6c056f030ca40553e00c99cee9c7ea422e8fc710c09c1c0384ff3"
+    },
+    {
+      "path": "第二轮/最终版/openapi-skill.json",
+      "bytes": 20746,
+      "sha256": "ccd70a7eaa547b16aeb449f45c1ae7c1b6d60c834580497f09c774f7a6ba526a"
+    },
+    {
+      "path": "第二轮/最终版/package-lock.json",
+      "bytes": 34631,
+      "sha256": "569c4d7156e7fc30461c22268514034726e38a4d4f5406faa3b012efa548cd83"
+    },
+    {
+      "path": "第二轮/最终版/package.json",
+      "bytes": 388,
+      "sha256": "6b332bb6ab8809e26ba259ba4e7f171221faa5824a77e0563196047dfe0992ef"
+    },
+    {
+      "path": "第二轮/最终版/public/app.js",
+      "bytes": 19690,
+      "sha256": "888b74972a4dc8ff4eb4891711878d62e842f22c0f2fdce6d414a5cdf9a399c8"
+    },
+    {
+      "path": "第二轮/最终版/public/index.html",
+      "bytes": 27495,
+      "sha256": "4514a09e04381a6b530a81fcf1fee74b48d3c7fc0c8429f8e94ff99cefc7dd9e"
+    },
+    {
+      "path": "第二轮/最终版/public/r2.css",
+      "bytes": 11236,
+      "sha256": "2f5662716e59b4867aaff779a12d861bbbc979621113596f60ff139d1aee41a8"
+    },
+    {
+      "path": "第二轮/最终版/public/serology.js",
+      "bytes": 4221,
+      "sha256": "aeb51e8d46d1411ad724d6c067e42afa34a1f1aa0b990f091029a436b51d89a2"
+    },
+    {
+      "path": "第二轮/最终版/public/styles.css",
+      "bytes": 24992,
+      "sha256": "6dfc40dc2fd86f519d50cafeeb3b555291b174e1bbae8c6c7b716849ee15ccad"
+    },
+    {
+      "path": "第二轮/最终版/public/tailwind.input.css",
+      "bytes": 59,
+      "sha256": "cc1a7ad0d019ddb1d32d0ecb588ba0ac26ce41d8625dd6c366348b25f83a28ec"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/NOTICE.txt",
+      "bytes": 699,
+      "sha256": "0d9f8379ec414dd8ece3cefadaf48d90d9a89a58428ec3a97ad747b7f70feda8"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/alpine.esm.js",
+      "bytes": 102519,
+      "sha256": "5b70c56542266a40a653c8017e57b3155d29ca38e68645eba5f1c0cc6100effc"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/alpinejs.LICENSE.txt",
+      "bytes": 1092,
+      "sha256": "5f05c4925dd3edf049a70b4b403ac0dd43b20f72501d9359911ddd25d5ac657d"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/chart-js.LICENSE.txt",
+      "bytes": 1093,
+      "sha256": "41a84aa2caba645f966a18d9c2056b73e6d3a81d80bc0046bc0011a2634d4cce"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/chart.umd.min.js",
+      "bytes": 205889,
+      "sha256": "206b6e8bb00fc7bba2c7ee80ca41db3e9e05ba7be0aa35abeba9cfd5357f5d0e"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/daisyui.LICENSE.txt",
+      "bytes": 1071,
+      "sha256": "8709e3ac65c84637c422dc8082b893d9997fce093751c77b2f1983bf29dbf9ea"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/daisyui.min.css",
+      "bytes": 2930541,
+      "sha256": "3c5948b1ebb3a6344521dd01ab3b3660eb95bbdd0b6dfe008cd6f803e99ac054"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/lucide.LICENSE.txt",
+      "bytes": 880,
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/lucide.min.js",
+      "bytes": 357796,
+      "sha256": "3411692820cb8d47543f69496aa25fd603a358f4498046f41c508a5a3342210e"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/manifest.json",
+      "bytes": 1580,
+      "sha256": "c4325e0bf1d03275d9d25cf3b9f42c86dd954afbfa9511a3f6970dfbf45d8ec0"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/mermaid.LICENSE.txt",
+      "bytes": 1089,
+      "sha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/mermaid.min.js",
+      "bytes": 2571900,
+      "sha256": "a43bc1afd446f9c4cc66ac5dd45d02e8d65e26fc5344ec0ef787f88d6ddb6f9e"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/tailwind.min.css",
+      "bytes": 2514,
+      "sha256": "67ee47ade0381561df98f6e5b92c9f43009e00e7ebad06e95fa83332589cfc36"
+    },
+    {
+      "path": "第二轮/最终版/public/vendor/tailwindcss.LICENSE.txt",
+      "bytes": 1071,
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "path": "第二轮/最终版/public/visual.css",
+      "bytes": 30478,
+      "sha256": "d3e2c95d4746122e4c11c6935819323b1995eb1dee032967c85e4baab080f920"
+    },
+    {
+      "path": "第二轮/最终版/run.sh",
+      "bytes": 113,
+      "sha256": "a5da11885f3962797ce055d221de6c3d51aecb10255193eb647447754cdbc9c6"
+    },
+    {
+      "path": "第二轮/最终版/scripts/build-final-manual.py",
+      "bytes": 13313,
+      "sha256": "a1109430cd6012df479c42f6ae1ab57472eac37fe6044b1efa981a80678f407b"
+    },
+    {
+      "path": "第二轮/最终版/scripts/deploy.ps1",
+      "bytes": 2574,
+      "sha256": "7cfd90adabaa9f99304d2845fc73ea8c484bbf5e242f292ee26f36bf53cb7473"
+    },
+    {
+      "path": "第二轮/最终版/scripts/integration.mjs",
+      "bytes": 7674,
+      "sha256": "d0dbceb880c1ee22fad77c84780e3420c27bed266dd31dd470ff8f2196fef297"
+    },
+    {
+      "path": "第二轮/最终版/scripts/prepare-openapi.mjs",
+      "bytes": 8095,
+      "sha256": "7805366315d6108998371ed273485211bc22117268f89d2f68adb8d374afe3ed"
+    },
+    {
+      "path": "第二轮/最终版/scripts/smoke-live.mjs",
+      "bytes": 1934,
+      "sha256": "385ace64ab6aa4ad27fd9aa17132eabd3b46bb3282decd2348c643cdd0910e1e"
+    },
+    {
+      "path": "第二轮/最终版/scripts/stamp-assets.mjs",
+      "bytes": 1976,
+      "sha256": "bd65fbf7974eb7624cb125f0abc58ea692cd44b1df6e7974316a39591957030f"
+    },
+    {
+      "path": "第二轮/最终版/scripts/vendor-assets.mjs",
+      "bytes": 1684,
+      "sha256": "bd5707dca532c48f9d9e07f810566b3d8cf8083230058d43f35bf21181b4df0d"
+    },
+    {
+      "path": "第二轮/最终版/scripts/vendor-licenses.mjs",
+      "bytes": 1329,
+      "sha256": "e39e2afbd3ddfc8f69174028c90d3dc6a3c3585358c9961287c5622df288e69b"
+    },
+    {
+      "path": "第二轮/最终版/scripts/verify-interactions.mjs",
+      "bytes": 7004,
+      "sha256": "b0417e5800e264633910616fa43af3c30f267cb1e6f544cb8b0a581241e2cace"
+    },
+    {
+      "path": "第二轮/最终版/scripts/verify.mjs",
+      "bytes": 3495,
+      "sha256": "0a5fcf54bd200a6eb409c0a9290f05e870014d1ec771fe9bb4e6ffd9b43939c9"
+    },
+    {
+      "path": "第二轮/最终版/server.mjs",
+      "bytes": 17785,
+      "sha256": "221769c0c56637f675c0c979fc84b7cbecce2939f7aee5532105d42817d6497f"
+    },
+    {
+      "path": "第二轮/最终版/skills/hepatitis-course/SKILL.md",
+      "bytes": 2867,
+      "sha256": "fde1babe83e7870599fb38b820724d795d4f35eb9ceda31060873db3434a7efd"
+    },
+    {
+      "path": "第二轮/最终版/tailwind.config.cjs",
+      "bytes": 136,
+      "sha256": "9fc2c813200387c4306da3102f301bf3ad3e84d97d2494dc572d9efaa926f98a"
+    },
+    {
+      "path": "第二轮/最终版/服务器指南.md",
+      "bytes": 6631,
+      "sha256": "1de973c7ce4f67c35d9b1b4184846df956887f9481ca0709258c64acc8aaa47c"
+    },
+    {
+      "path": "第二轮/最终版/正式提交材料/02-项目说明书.pdf",
+      "bytes": 2844626,
+      "sha256": "738841c773ccbe8ef544dde1dce2457371e7fedd2f3781721b52a6b907224a42"
+    },
+    {
+      "path": "第二轮/最终版/正式提交材料/03-演示视频.mp4",
+      "bytes": 20308100,
+      "sha256": "58cd2dee76c71ae6454f621ddcfdee65125529657e18b9dcb6a3def48579d053"
+    },
+    {
+      "path": "第二轮/最终版/正式提交材料/A03-内科学传染病学数字伴学工作台.zip",
+      "bytes": 22943115,
+      "sha256": "07f4cba0398ba212cbe2fdf9bb69909678f7fa5aa4a8d5ea024744d0c92ccf60"
+    },
+    {
+      "path": "第二轮/最终版/正式提交材料/README.md",
+      "bytes": 7168,
+      "sha256": "03cfaad558975b26a5438dced664c495b3428ddd7779177cd459af94c7393fc8"
+    },
+    {
+      "path": "第二轮/最终版/正式提交材料/访问地址与测试说明.txt",
+      "bytes": 2621,
+      "sha256": "0eaa1a645ef7db47294a8e6aff8a12b3f6ae58372d6bdd0557df126f3ee5946d"
+    }
+  ],
+  "note": "Upload candidates; private local files and this manifest itself are excluded."
+}

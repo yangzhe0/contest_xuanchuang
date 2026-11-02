@@ -1,0 +1,13 @@
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {args,workspace,json,readState} from '../skills/course-buddy/scripts/store.mjs';
+import {initialize,importSource,readSource,focus} from '../skills/course-buddy/scripts/course.mjs';
+import {createActivity,launch} from '../skills/course-buddy/scripts/activity.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url)),{options:o}=args(['exercise',...process.argv.slice(2)]);
+if(!['screening','communication','hepatitis'].includes(o.example))throw Error('--example选择hepatitis、screening或communication');
+const dir=await workspace(o.workspace),folder=resolve(root,'examples',o.example),course=await json(resolve(folder,'course.json'));
+await initialize(dir,course);const imported=await importSource(dir,{file:resolve(folder,'material.md'),title:course.title+' · 本节学习材料',rights:course.rights});
+const material=await readSource(dir,{source:imported.sourceId,start:1,end:imported.segments});const ranges=[{sourceId:imported.sourceId,start:1,end:imported.segments}];
+await focus(dir,{...course.topic,sourceRanges:ranges},(await readState(dir)).revision);
+const definition=await json(resolve(folder,'activity.json'));const activity=await createActivity(dir,{...definition,sourceRanges:ranges},(await readState(dir)).revision);
+console.log(JSON.stringify({workspace:dir,course:course.title,materialRetrieved:material.segments.length,initialQuestion:course.initialQuestion,activityId:activity.id,...(o.launch==='false'?{}:await launch(dir,activity.id)),notice:'这是工具检查用初始化，没有模拟学生回答，也没有生成实际教学或掌握结论。'},null,2));

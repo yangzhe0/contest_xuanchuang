@@ -1,0 +1,2 @@
+# DeepTutor is an upstream dependency, not vendored project code.
+deeptutor[full]==1.7.1

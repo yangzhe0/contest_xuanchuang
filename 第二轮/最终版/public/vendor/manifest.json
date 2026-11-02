@@ -1,0 +1,45 @@
+[
+  {
+    "file": "daisyui.min.css",
+    "url": "https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css",
+    "license": "DaisyUI 4.12.10 / MIT",
+    "bytes": 2930541,
+    "sha256": "3c5948b1ebb3a6344521dd01ab3b3660eb95bbdd0b6dfe008cd6f803e99ac054"
+  },
+  {
+    "file": "alpine.esm.js",
+    "url": "https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/module.esm.js",
+    "license": "Alpine.js 3.14.8 / MIT",
+    "bytes": 102519,
+    "sha256": "5b70c56542266a40a653c8017e57b3155d29ca38e68645eba5f1c0cc6100effc"
+  },
+  {
+    "file": "chart.umd.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js",
+    "license": "Chart.js 4.4.7 / MIT",
+    "bytes": 205889,
+    "sha256": "206b6e8bb00fc7bba2c7ee80ca41db3e9e05ba7be0aa35abeba9cfd5357f5d0e"
+  },
+  {
+    "file": "mermaid.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js",
+    "license": "Mermaid 11.4.1 / MIT",
+    "bytes": 2571900,
+    "sha256": "a43bc1afd446f9c4cc66ac5dd45d02e8d65e26fc5344ec0ef787f88d6ddb6f9e"
+  },
+  {
+    "file": "lucide.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js",
+    "license": "Lucide 0.468.0 / ISC",
+    "bytes": 357796,
+    "sha256": "3411692820cb8d47543f69496aa25fd603a358f4498046f41c508a5a3342210e"
+  },
+  {
+    "file": "tailwind.min.css",
+    "version": "3.4.17",
+    "license": "MIT",
+    "source": "Compiled from package-lock.json, tailwind.config.cjs and public sources",
+    "bytes": 2514,
+    "sha256": "67ee47ade0381561df98f6e5b92c9f43009e00e7ebad06e95fa83332589cfc36"
+  }
+]

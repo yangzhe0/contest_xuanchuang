@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一起把理由想清楚 · 学习搭子</title><meta name="description" content="带着传染病学的具体疑问，与加载课程学习搭子Skill的模型讨论，需要时看图、练习与续学。"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="chat.css"></head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span aria-hidden="true">◒</span> 学习搭子</a><p class="tagline">一起把知识想明白</p>
+    <div class="course-label">正在学的课程</div><h2>传染病学</h2><p class="scope">病毒性肝炎 / 乙肝血清学</p>
+    <div class="chapter"><span>本节想弄懂</span><p>同样是抗体阳性，<br>含义为什么不同？</p><div class="chapter-line"></div><small>检测对象 → 组合证据 → 结论边界</small></div>
+    <div class="course-label">需要时再打开</div>
+    <a class="tool-link" href="/observe/hepatitis/#structure" target="_blank" rel="noopener"><span>01</span><div>看结构与指标<small>表面、核心，分别针对什么</small></div><b aria-hidden="true">↗</b></a>
+    <a class="tool-link" href="/observe/hepatitis/#compare" target="_blank" rel="noopener"><span>02</span><div>比较虚构结果<small>先留下自己的判断与理由</small></div><b aria-hidden="true">↗</b></a>
+    <details class="privacy"><summary>资料与记录</summary><p>以南方医科大学真实课程章节为切入点，指标解释按CDC来源核对。<a href="/observe/hepatitis/#sources" target="_blank" rel="noopener">查看来源</a></p><p>本机运行时，对话保存在独立学习目录；为生成回答，问题、相关材料与对话会发送给配置的模型API。请只讨论课程知识，不填写个人健康资料。</p><p>原学校课件未在本站分发。本节尚待独立专业复核与真人试学。</p></details>
+    <p class="sidebar-foot">先弄懂这一小步，<br>再决定接下来学什么。</p>
+  </aside>
+  <main class="conversation">
+    <header class="chat-header"><div><span class="status-dot" id="status-dot"></span><span id="connection">正在连接本机搭子…</span></div><a href="/observe/hepatitis/" target="_blank" rel="noopener">打开讲解页 ↗</a></header>
+    <div id="chat-scroll" class="chat-scroll">
+      <section class="welcome" id="welcome"><p class="eyebrow">从你的疑问开始</p><h1>这一步，<br>我们一起想清楚。</h1><p>可以直接提问，让搭子展开讲；<br>也可以看图、做一道题，再回来说说你的理由。</p><div class="starter-list"><button type="button" data-prompt="抗-HBs和抗-HBc都是抗体，为什么一个阳性和另一个阳性的意思不同？别让我背表，先帮我理解。"><span>问概念</span>两个抗体，为什么含义不同？<b>↗</b></button><button type="button" data-prompt="我分不清表面抗原和核心抗原的位置。带我看图，先讲清楚它们各是什么。"><span>一起看图</span>表面和核心，究竟在哪里？<b>↗</b></button><button type="button" data-prompt="我已经理解三项指标的基本含义，给我一份自测。我会自己回答，你收到后再帮我分析理由。"><span>练习一下</span>换一组结果，我能解释吗？<b>↗</b></button></div></section>
+      <div id="messages" aria-live="polite" aria-label="与学习搭子的对话"></div>
+      <div id="pending" class="pending" role="status" hidden><span class="spinner"></span><span id="pending-label">正在阅读材料、组织回答…</span></div>
+    </div>
+    <div class="composer-wrap"><div id="error" class="error" role="alert" hidden></div><div class="carry" id="carry" hidden><span>接着上次</span><p id="next-step"></p><button type="button" id="continue">继续聊 →</button></div><form id="composer"><label class="sr-only" for="message">你的学习问题或回答</label><textarea id="message" rows="2" maxlength="12000" placeholder="说说你卡在哪一步，或写下你的判断和理由…" disabled></textarea><button type="submit" id="send" disabled aria-label="发送消息">↑</button></form><div class="composer-note"><span>Enter发送 · Shift+Enter换行</span><span id="record-status">课程学习，不作个人诊断</span></div></div>
+  </main>
+  <script type="module" src="chat.mjs"></script>
+</body></html>

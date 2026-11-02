@@ -1,0 +1,33 @@
+# Local secrets and original private material
+.private/
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+**/*.p12
+**/data/user_feedback.json
+**/data/user_feedback.json.*
+**/.learning/
+**/.local-learning/
+**/.runtime/
+**/.server/*
+!**/.server/runtime.env
+
+# Reproducible runtime and test output
+**/node_modules/
+**/output/
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/.cache/
+**/.pytest_cache/
+**/.playwright-cli/
+**/test-results/
+**/playwright-report/
+**/.vercel/
+**/*.log
+**/Thumbs.db
+**/.DS_Store
+

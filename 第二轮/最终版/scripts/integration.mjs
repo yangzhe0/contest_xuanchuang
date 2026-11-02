@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import {spawn} from 'node:child_process';
+import {setTimeout as delay} from 'node:timers/promises';
+import {readFile,unlink} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+const feedbackFile=fileURLToPath(new URL('../.server/test-feedback-'+Date.now()+'.json',import.meta.url));
+const kb=JSON.parse(await readFile(new URL('../data/knowledge_base.json',import.meta.url),'utf8'));
+const {makeSteps}=await import('../public/serology.js');
+let primaryCalls=0,fallbackCalls=0,behavior='live',child;
+const primary=http.createServer((req,res)=>{primaryCalls++;res.writeHead(503);res.end('{}');});
+const fallback=http.createServer(async(req,res)=>{
+ fallbackCalls++;let raw='';for await(const b of req)raw+=b;
+ assert.equal(req.url,'/v1/chat/completions');assert.equal(req.headers.authorization,'Bearer test-only-not-a-real-key');
+ const request=JSON.parse(raw);assert.equal(request.model,'test-model');
+ if(behavior==='fail'){res.writeHead(502);res.end('{}');return;}
+ const p=JSON.parse(request.messages[1].content);let output;
+ if(p.task.includes('3步'))output=makeSteps(kb.topics[2],null,{});
+ else if(p.task.includes('诊断'))output=p.schema;
+ else output={...kb.quizzes.find(q=>q.topicId===p.topic.id),errorTag:p.topic.id==='window'?'隐匿性感染与窗口期判定混淆':'护理禁忌选择混淆',stem:'新病例训练：'+kb.quizzes.find(q=>q.topicId===p.topic.id).stem};
+ if(behavior==='bad-schema')output={steps:[]};
+ if(behavior==='banned')output={...output,title:'你好，这是AI助手'};
+ res.setHeader('Content-Type','application/json');res.end(JSON.stringify({choices:[{message:{content:'```json\n'+JSON.stringify(output)+'\n```'}}]}));
+});
+await new Promise(r=>primary.listen(0,'127.0.0.1',r));await new Promise(r=>fallback.listen(0,'127.0.0.1',r));
+const url='http://127.0.0.1:24188';
+const state={s:false,a:false,e:false,b:false,c:true,ig:'IgM',dna:'unknown'};
+const post=async(p,b,headers={})=>fetch(url+p,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(b)});
+const hostStatus=host=>new Promise((resolve,reject)=>{const req=http.get(url,{headers:{host}},res=>{res.resume();resolve(res.statusCode);});req.on('error',reject);});
+try{
+ try{await fetch(url+'/api/health');throw Error('Local port 24188 is already occupied; stop local preview before integration test');}catch(e){if(e.message.includes('occupied'))throw e;}
+ child=spawn(process.execPath,['server.mjs'],{cwd:new URL('..',import.meta.url),env:{...process.env,PORT:'24188',HOST:'127.0.0.1',PUBLIC_ORIGIN:'https://study3.zheoi.com',FEEDBACK_FILE:feedbackFile,FEEDBACK_EXPORT_KEY:'test-export-key-not-real',BUDDY_API_BASE:`http://127.0.0.1:${primary.address().port}/v1`,BUDDY_API_FALLBACK:`http://127.0.0.1:${fallback.address().port}/v1`,BUDDY_API_KEY:'test-only-not-a-real-key',BUDDY_MODEL:'test-model',BUDDY_TIMEOUT_MS:'1500'},stdio:['ignore','ignore','inherit']});
+ let ready=false;for(let i=0;i<50;i++){try{if((await fetch(url+'/api/health')).ok){ready=true;break;}}catch{}await delay(100);}assert(ready,'server ready');
+ assert.equal(await hostStatus('evil.example'),403);
+ assert.equal((await post('/api/sandbox-explain',{state},{Origin:'https://evil.example'})).status,403);
+ assert.equal(await hostStatus('study3.zheoi.com'),200);
+ assert.equal((await fetch(url+'/.env.local')).status,404);assert.equal((await fetch(url+'/server.mjs')).status,404);
+ assert.equal((await post('/api/sandbox-explain',{state:{}})).status,400);
+ assert.equal((await fetch(url+'/api/sandbox-explain')).status,405);
+ assert.equal((await fetch(url+'/api/generate-quiz',{method:'POST',headers:{'Content-Type':'text/plain'},body:'{}'})).status,415);
+ assert.equal((await fetch(url+'/api/generate-quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:'x'.repeat(25000)})).status,413);
+ const before=primaryCalls;const prepared=await(await post('/api/sandbox-explain',{state,topicId:'window'})).json();assert.equal(prepared.mode,'preset');assert.equal(primaryCalls,before);
+ const pv=await(await post('/api/diagnose-error',{quizId:'q1',selected:1,variant:true,prepared:true})).json();assert.equal(pv.mode,'preset');assert.equal(pv.quiz.parentQuizId,'q1');assert.equal(primaryCalls,before);
+ const p=await(await post('/api/sandbox-explain',{state,topicId:'window',realtime:true})).json();assert.equal(p.mode,'live');assert.equal(p.gateway,'fallback');assert.equal(p.steps.length,3);assert(primaryCalls&&fallbackCalls);
+ const q=await(await post('/api/generate-quiz',{topicId:'nursing'})).json();assert.equal(q.mode,'live');assert.equal(q.quiz.options.length,5);
+ const d=await(await post('/api/diagnose-error',{quizId:'q1',selected:1})).json();assert.equal(d.mode,'live');assert(d.diagnosis.thinking.includes('IgM'));
+ const v=await(await post('/api/diagnose-error',{quizId:'q1',selected:1,variant:true})).json();assert.equal(v.mode,'live');assert(v.quiz.id.startsWith('g-'));
+ assert.equal((await post('/api/diagnose-error',{quizId:'q1',selected:2})).status,400);
+ behavior='bad-schema';const bad=await(await post('/api/sandbox-explain',{state,question:'坏结构验证'})).json();assert.equal(bad.mode,'local');
+ behavior='banned';const ban=await(await post('/api/sandbox-explain',{state,question:'禁词验证'})).json();assert.equal(ban.mode,'local');
+ behavior='fail';const fail=await(await post('/api/generate-quiz',{topicId:'failure'})).json();assert.equal(fail.mode,'local');
+ const vf=await(await post('/api/diagnose-error',{quizId:'q1',selected:0,variant:true})).json();assert.equal(vf.mode,'local');assert(vf.quiz.variantKind);
+ const health=await(await fetch(url+'/api/health')).text();assert(!health.includes('test-only-not-a-real-key'));assert(!health.includes('127.0.0.1:'));
+ const fixture={major:'集成测试专业',grade:'测试年级',alias:'T01',modules:['血清学沙盘'],rating:4,comments:'仅隔离测试数据，不是实际用户反馈。',suggestions:'验证并发保存。',consent:true};
+ assert.equal((await post('/api/feedback',{...fixture,consent:false})).status,400);assert.equal((await post('/api/feedback',{...fixture,alias:'123456789'})).status,400);
+ const submits=await Promise.all([1,2,3].map(n=>post('/api/feedback',{...fixture,alias:'T0'+n})));assert(submits.every(r=>r.status===201));assert.equal(JSON.parse(await readFile(feedbackFile,'utf8')).length,3);
+ const denied=await new Promise((resolve,reject)=>{http.get(url+'/api/feedback/export',{headers:{Host:'study3.zheoi.com'}},res=>{res.resume();resolve(res.statusCode);}).on('error',reject);});assert.equal(denied,401);
+ const exported=await fetch(url+'/api/feedback/export',{headers:{Origin:'https://study3.zheoi.com','X-Feedback-Export-Key':'test-export-key-not-real'}});assert.equal(exported.status,200);assert((await exported.text()).includes('T03'));
+ assert.equal((await fetch(url+'/data/user_feedback.json')).status,404);assert.equal((await fetch(url+'/vendor/alpine.esm.js')).status,200);assert.equal((await fetch(url+'/visual.css')).status,200);
+ for(const route of ['/manual.html','/manual.js','/manual.css','/docs/manual/index.html','/screenshots/desktop.jpg'])assert.equal((await fetch(url+route)).status,404);
+ console.log('PASS: prepared paths without gateway calls; live failover/schema/security; isolated feedback persistence/export; local assets served and delivery documents inaccessible');
+}finally{if(child){child.kill();await new Promise(r=>child.once('exit',r));}await unlink(feedbackFile).catch(()=>{});primary.closeAllConnections();fallback.closeAllConnections();await Promise.all([new Promise(r=>primary.close(r)),new Promise(r=>fallback.close(r))]);}

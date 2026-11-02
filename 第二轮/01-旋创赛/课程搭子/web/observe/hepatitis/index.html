@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="从乙肝病毒的表面与核心出发，理解三项血清学指标，比较虚构教学结果，带着自己的理由继续学习。">
+  <title>抗体阳性，然后呢？ · 学习搭子</title>
+  <link rel="icon" href="/icon.svg"><link rel="stylesheet" href="hepatitis.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">◒</span> 学习搭子<span class="brand-note">一起把知识想明白</span></a>
+    <nav aria-label="本页导航"><a href="#structure">看结构</a><a href="#compare">比较结果</a><a href="#notes">带回对话 <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <div class="breadcrumb">传染病学 <span>/</span> 病毒性肝炎 <span>/</span> 乙肝血清学</div>
+    <section class="intro">
+      <div><p class="eyebrow"><span></span> 从一个容易混淆的问题开始</p><h1>抗体阳性，<br>然后呢<span class="accent">？</span></h1><p class="intro-copy">抗-HBs 和抗-HBc 都叫抗体，<br>却讲着不同的故事。先看它们各自针对什么，再把结果放在一起。</p></div>
+      <aside class="study-note"><span class="note-label">今天先弄懂</span><p>“有抗体”为什么<br>不能直接换成<br><strong>“现在感染了”</strong>？</p><div class="note-line"></div><small>三项指标 · 一个比较 · 两个变式<br>按你的疑问选择，不必顺序完成</small></aside>
+    </section>
+
+    <section id="structure" class="section-block">
+      <div class="section-heading"><div><p class="step">01 / 看清检测对象</p><h2>名字相近，问的事情不同。</h2></div><p>点选一项，沿着结构看它的含义。</p></div>
+      <div class="structure-grid">
+        <figure class="virus-panel" data-focus="surface">
+          <div class="figure-heading"><span>HBV</span><span>表面与核心 · 概念示意</span></div>
+          <svg viewBox="0 0 560 420" role="img" aria-labelledby="virus-title virus-desc">
+            <title id="virus-title">乙肝病毒表面与核心的概念关系</title>
+            <desc id="virus-desc">外侧为含表面抗原HBsAg的包膜，内部核心含HBcAg和病毒遗传物质。抗-HBs与抗-HBc是机体产生的抗体，不是病毒组成部分。</desc>
+            <defs>
+              <radialGradient id="envelope"><stop stop-color="#396f70"/><stop offset=".75" stop-color="#24585d"/><stop offset="1" stop-color="#163d45"/></radialGradient>
+              <radialGradient id="core"><stop stop-color="#f6c58d"/><stop offset="1" stop-color="#cc8c61"/></radialGradient>
+              <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#76a2a0" opacity=".17"/></pattern>
+              <g id="spike"><path d="M0-145V-164" stroke="#9ac9bc" stroke-width="5"/><ellipse cy="-167" rx="9" ry="6" fill="#b3d9bd"/></g>
+            </defs>
+            <rect width="560" height="420" fill="url(#dots)"/>
+            <circle class="orbit" cx="265" cy="209" r="187"/>
+            <circle class="orbit" cx="265" cy="209" r="175"/>
+            <g transform="translate(265 209)">
+              <circle class="surface-layer" r="147" fill="url(#envelope)" stroke="#76b7a5" stroke-width="3"/>
+              <g class="surface-spikes">
+                <use href="#spike"/><use href="#spike" transform="rotate(20)"/><use href="#spike" transform="rotate(40)"/><use href="#spike" transform="rotate(60)"/><use href="#spike" transform="rotate(80)"/><use href="#spike" transform="rotate(100)"/><use href="#spike" transform="rotate(120)"/><use href="#spike" transform="rotate(140)"/><use href="#spike" transform="rotate(160)"/><use href="#spike" transform="rotate(180)"/><use href="#spike" transform="rotate(200)"/><use href="#spike" transform="rotate(220)"/><use href="#spike" transform="rotate(240)"/><use href="#spike" transform="rotate(260)"/><use href="#spike" transform="rotate(280)"/><use href="#spike" transform="rotate(300)"/><use href="#spike" transform="rotate(320)"/><use href="#spike" transform="rotate(340)"/>
+              </g>
+              <path d="M-35-123A128 128 0 0 1 127 15" fill="none" stroke="#a2c9bd" stroke-opacity=".25" stroke-width="15" stroke-linecap="round"/>
+              <g class="core-layer">
+                <path d="M0-91 79-46 79 46 0 91-79 46-79-46Z" fill="url(#core)" stroke="#f2cb9d" stroke-width="2"/>
+                <path d="M0-91 0 0 79-46M0 0 79 46M0 0 0 91M0 0-79 46M0 0-79-46" fill="none" stroke="#714c3b" opacity=".22"/>
+                <ellipse rx="38" ry="22" transform="rotate(-32)" fill="none" stroke="#794b3b" stroke-width="4" stroke-dasharray="110 14 24 9"/>
+              </g>
+            </g>
+            <g class="surface-label"><path d="M364 100H438V79" class="callout"/><circle cx="364" cy="100" r="4" fill="#b3d9bd"/><text x="431" y="59" text-anchor="middle">表面抗原</text><text class="label-code" x="431" y="79" text-anchor="middle">HBsAg</text></g>
+            <g class="core-label"><path d="M200 243H94V287" class="callout"/><circle cx="200" cy="243" r="4" fill="#f6c58d"/><text x="92" y="309" text-anchor="middle">核心抗原</text><text class="label-code" x="92" y="330" text-anchor="middle">HBcAg</text></g>
+            <text x="265" y="387" text-anchor="middle" class="inside-note">抗体由机体产生，不是病毒的组成部分</text>
+          </svg>
+          <figcaption>概念示意用于区分表面与核心，不表示真实比例、分子数量或完整结构。依据见本页资料来源；图为独立绘制。</figcaption>
+        </figure>
+        <div class="marker-panel">
+          <div class="marker-tabs" role="group" aria-label="选择要理解的指标">
+            <button type="button" data-marker="antigen" aria-pressed="true">HBsAg<span>表面抗原</span></button>
+            <button type="button" data-marker="surface" aria-pressed="false">抗-HBs<span>表面抗体</span></button>
+            <button type="button" data-marker="core" aria-pressed="false">总抗-HBc<span>核心抗体</span></button>
+          </div>
+          <div class="marker-detail" aria-live="polite"><p id="marker-category" class="small-label"></p><h3 id="marker-question"></h3><p id="marker-explanation"></p><div class="remember"><span>别混淆</span><p id="marker-caution"></p></div></div>
+          <p class="mini-note">本页先看三项基础指标，不等于完整“乙肝两对半”。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section-block">
+      <div class="section-heading"><div><p class="step">02 / 把证据放在一起</p><h2>少看一行，结论就可能不同。</h2></div><span class="fiction-label">以下均为虚构教学结果</span></div>
+      <div class="case-tabs" role="group" aria-label="选择比较任务"><button type="button" data-case="pair" aria-pressed="true"><span>01</span> 同样有表面抗体</button><button type="button" data-case="isolated" aria-pressed="false"><span>02</span> 只有核心抗体</button><button type="button" data-case="current" aria-pressed="false"><span>03</span> 能说到哪一步</button></div>
+      <div class="case-board">
+        <div class="evidence"><p id="case-kicker" class="small-label"></p><h3 id="case-title"></h3><p id="case-context" class="case-context"></p><div class="table-wrap"><table id="result-table"></table></div><p id="case-observe" class="observe-hint"></p></div>
+        <form id="prediction" class="prediction">
+          <p class="small-label">先留下你的判断</p><fieldset><legend id="case-prompt"></legend><div id="case-choices"></div></fieldset>
+          <label for="reason">哪项证据支持你的判断？</label><textarea id="reason" rows="3" placeholder="先说你看到的证据，再说理由。不确定也可以写下来。" maxlength="6000"></textarea>
+          <button class="primary" type="submit" id="reveal">保存判断，看解释 <span aria-hidden="true">↗</span></button>
+          <p class="form-message" id="form-message" role="status"></p>
+          <div class="explanation" id="case-explanation" hidden><p class="small-label">对照思路</p><p id="feedback-text"></p><p id="follow-up"></p><p class="evidence-note">这是本题的预写解释。你的开放理由由搭子收到后讨论，不自动记为掌握。</p></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="notes" class="return-panel">
+      <div><p class="step">03 / 回到对话继续</p><h2>把“为什么”带回去。</h2><p>你可以继续追问，也可以让搭子换一道题。<br>还没想清楚的地方，正是下一步的起点。</p><a href="/activity/?example=hepatitis" class="text-link">另做一组练习 <span aria-hidden="true">↗</span></a><p class="mini-note">搭子已给你专属练习链接时，请使用那条链接交卷。</p></div>
+      <div class="notes-form"><label for="question">还有哪一步没想明白？</label><textarea id="question" rows="3" maxlength="6000" placeholder="例如：核心抗体阳性，为什么不能直接说现在有感染？"></textarea><div class="note-actions"><button id="download" type="button" class="primary">下载观察记录 <span aria-hidden="true">↓</span></button><button id="copy" type="button" class="secondary">复制给搭子</button></div><p id="save-status" role="status">填写后保存在当前浏览器，不会自动传给搭子。</p><p class="mini-note">下载后把文件交回对话；也可以复制后粘贴。记录不等于交卷。</p></div>
+    </section>
+    <details class="sources" id="sources"><summary>资料来源与本页范围</summary><p>课程切入点：<a href="https://aike.smu.edu.cn/course/view.php?id=2696&amp;section=4" target="_blank" rel="noopener">南方医科大学《传染病学》病毒性肝炎</a>学习指南二（二）3、二（六）3；原课件上册13、15页，下册19页。学校原件与插图未在本站分发。</p><p>指标解释与组合按<a href="https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm#T1_down" target="_blank" rel="noopener">CDC MMWR 2023：Interpretation of Screening Tests及Table 1与脚注</a>核对。免费原件从原站阅读；不表示学校或CDC审核、认可本页。</p><p>本页内容、示意图与教学情境为独立编写，只练习资料中的判断；不提供个人诊断或治疗方案。已核对所列来源，独立专业复核与真实试学仍待完成。<a href="/data/hepatitis-notes.md">阅读本节学习材料</a></p></details>
+  </main>
+  <footer><a href="/">学习搭子</a><span>不急着记结论，先把理由说清楚。</span><a href="#sources">资料来源 ↑</a></footer>
+  <script type="module" src="hepatitis.mjs"></script>
+</body>
+</html>

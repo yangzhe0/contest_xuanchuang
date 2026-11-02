@@ -1,0 +1,109 @@
+\documentclass[UTF8,fontset=windows,zihao=-4]{ctexart}
+\usepackage[a4paper,margin=22mm,headheight=16pt]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor,hyperref,fancyhdr,enumitem}
+\usepackage{xurl}
+\definecolor{forest}{RGB}{23,56,46}
+\definecolor{quiet}{RGB}{91,108,96}
+\hypersetup{colorlinks=true,urlcolor=forest,linkcolor=forest,pdftitle={课程学习搭子项目说明书},pdfauthor={学习搭子项目}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{5pt}
+\linespread{1.42}
+\setlist{nosep,leftmargin=2em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{quiet}课程学习搭子}\fancyhead[R]{\small\color{quiet}项目说明书 · 2.0}\fancyfoot[C]{\small\thepage}
+\ctexset{section={format=\Large\bfseries\color{forest}},subsection={format=\normalsize\bfseries\color{forest}}}
+\newcommand{\smallnote}[1]{{\small\color{quiet}#1}}
+\begin{document}
+\begin{center}
+{\Huge\color{forest}课程学习搭子}\par\vspace{8pt}
+{\large 围绕学生正在学的资料，组织能够继续的学习}\par\vspace{8pt}
+\smallnote{智慧树赛道 · 方向A\qquad 版本2.0.0\qquad 2026年10月30日}
+\end{center}
+\section{问题与方案}
+学生有教材和课程视频，也可以向AI提问，仍可能在某一步停住：能代入公式，却不知道分母所指的对象；看过一段解释，换了条件又无从下手。本项目围绕这些具体困难，让学生带着正在学习的资料与问题进入一段可继续的辅导。
+
+学生向Agent提供课程资料、章节或问题。加载Skill的Agent读取相应内容，开展答疑、分步讲解、重点梳理、自测与错因诊断；需要具体观察时，按当前任务选取图片、数据图或局部活动。学生回答后，Agent依据原始理由判断下一步，记录剩余疑问，之后接着教。
+
+主产品是Skill。网站提供按需观察与作答，WorkBuddy用于开发或验证。课程资料、活动条件和专业资源随当前课程准备；资料定位、交卷和续学使用相同工具，无需团队先为每门课另开发完整网站。
+\begin{center}
+\includegraphics[width=\linewidth]{images/新版首页.jpg}\par
+\smallnote{图1\quad 学生观察与练习首页。学生可打开当前练习或选择观察问题；画面使用合成教学题设。}
+\end{center}
+\newpage
+\section{功能、系统与使用}
+\noindent\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{26mm}X}
+\toprule
+组成&承担的工作\\\midrule
+课程学习搭子Skill&读取当前资料，选择讲法与资源，解释知识、出题、判读理由，并组织下一步。\\
+本地运行工具&导入并定位资料，保存课程与主题轮次，发起活动、保留原始作答、读取交卷和续学。\\
+网站延伸&按需显示本次材料与问题，提供表格选区、数据图及媒体；公开网页导出结果，不自动代替Agent教学。\\
+独立学习目录&保存原件定位、摘录、个人回答和活动身份，不进入公开网站、Git或Skill包。\\\bottomrule
+\end{tabularx}
+
+\subsection{从资料到一轮学习}
+学生已经提供范围和问题时直接读取并回应；只有缺少必要资料时再澄清。短答疑不强制建档，持续学习使用独立课程目录。MD、TXT、PDF、DOCX和可取得正文的网页均有导入路径；扫描页和复杂图表仍需宿主实际查看或OCR，不能把文字提取当作图像理解。
+
+Agent按当前困难选择解释、图文或操作。学生要求完整讲解时展开，要求动手时交付入口与任务并等待；可以追问、跳过或结束。客观答案、原始理由与后续修正分别保留，不按关键词或一次正确选择生成掌握分。
+
+\subsection{交卷与返回}
+本机专属活动使用本次链接，草稿可刷新恢复。交卷成功后回到Agent，工具读取真实选择、文字、理由和观察条件，Agent继续判读。页面先保存，再提供关闭尝试或切回对话说明。公开网页模式在浏览器读取活动文件，交卷后下载结果；将文件交给Agent导入后才能读取，不宣称自动回传。
+
+\subsection{继续与重学}
+新对话可从学习根目录列出已保存课程，定位后读取当前主题、最近回答、剩余问题和未完成活动。继续学习承接具体疑问；重学为指定主题建立新轮次，保留历史与其他主题。旧轮次迟到的结果归入原轮次，不能覆盖新的学习起点。
+
+加载、依赖与运行命令见项目根README。
+\newpage
+\section{课程实例与适配}
+主展示选取真实《流行病学》公开课程大纲中的筛检试验评价。国家高等教育智慧教育平台展示的智慧树课程以及北京大学慕课均列有相关模块[1--2]。本项目用这些大纲确认教学范围，未声称取得原课完整课件或接入课程平台。
+
+本节让学生区分灵敏度与阳性预测值。合成例题设1000人中100人具有目标状态，灵敏度与特异度均为90\%，构造以下人数表：
+\begin{center}
+\begin{tabular}{lrr}\toprule
+检测结果&有目标状态&无目标状态\\\midrule
+阳性&90&90\\阴性&10&810\\\bottomrule
+\end{tabular}
+\end{center}
+灵敏度从有目标状态的100人中看阳性的90人；阳性预测值从所有阳性的180人中看具有目标状态的90人。两者的条件方向不同[3--4]。Agent可以先解释对象，也可以让学生选出分母，再根据实际理由决定是否需要补充说明。改换人数后继续练习，不能把背出原题答案当作已经能迁移。
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/本次练习.jpg}\par
+\smallnote{图2\quad 本机活动实际界面，数据和作答均为合成检查。页面承担观察与作答，判读回到Agent。}
+\end{center}
+另一份输入为健康教育学的主信息与行动要求，参考CDC公开指南中的受众与信息组织原则[5]，使用独立合成通知。它采用选择与开放改写，同样通过资料导入、当前主题、活动与交卷工具运行，未增加按课程名称分支的代码。两例只支持已检查的适配范围，仍需用学生自带材料检验。
+\newpage
+\section{验证、价值与当前边界}
+本地已检查两类资料的定位、草稿恢复、交卷读取与重学归属。实际浏览器完成了表格选区、作答、刷新和交卷，公开网页完成了结果文件交接。这些结果验证本地工具，不是真人反馈或目标宿主教学效果。
+
+\subsection{需求与现有工具}
+面向正在学习大健康课程的大学生，本版聚焦课后理解、习题理由与学习接续。智慧树已有公开课程[1]，Gemini学习笔记等产品提供个性化学习和测验[7]。本版选择以可移植Skill围绕明确资料范围开展辅导，保留可定位来源和可读取作答；这些具体工作流程需要通过真实试学检验持续使用价值。
+
+这套实现希望降低每门课重复制作固定课件与活动的工作量，让学生在原有资料上得到连续辅导。它可作为课程平台组织课后学习的方案，课程授权、接入和教学责任仍需实际协商。本项目没有企业合作或既有接入。
+
+本版将课程资料、教学指令与个人记录分开。更换课程时，资料范围、目标、题目和专业媒体需要重新准备，资料定位、活动呈现、交卷与记录代码继续复用。Agent可以围绕当前问题组织一小段学习，不必先制作整门课件。
+
+\subsection{尚需取得的证据}
+目标宿主中的完整教学、独立专业复核、至少3名真实用户反馈、团队实际贡献与最终视频仍待取得。旧版反馈和本地截图不能冒充新版真人或WorkBuddy证据。当前公开网站没有在线结果回传，复杂实验需要Agent另行制作并核对，扫描和图表读取依赖宿主能力。
+
+第一轮《食迹》关注饮食营养管理，提出资料检索、工具计算和持续台账。本轮沿用这些问题处理思路，开发课程学习场景中的资料定位、活动和记录工具。
+
+\subsection{WorkBuddy使用证明}
+团队计划安排WorkBuddy检查两份不同资料的导入、交卷与续学，查找未覆盖边界并提出或实施修复，记录实际输入、输出、可复现结果及采用差异。新版的这项实际参与尚未完成，附录待补入3张代表性对话或操作截图。
+
+\newpage
+\section*{参考来源与使用条件}
+\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=9pt]
+\item 国家高等教育智慧教育平台，山东第二医科大学《流行病学》，智慧树开课，公开课程大纲。\url{https://www.chinaooc.com.cn/course/6536f79a95ac7bc6588c609d}
+\item 北京大学《流行病学基础（二）》，筛检模块公开大纲。\url{https://www.icourse163.org/course/pku002-1001956010}
+\item FDA. Statistical Guidance on Reporting Results from Studies Evaluating Diagnostic Tests. 2007, Appendix 7.1.\par\url{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda}
+\item National Cancer Institute. Cancer Screening Overview (PDQ), Screening test performance.\par\url{https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq}
+\item CDC. Clear Communication Index User Guide. August 2019，印刷页1、3、5至6。原件免费提供：\url{https://www.cdc.gov/ccindex/pdf/clear-communication-user-guide.pdf}
+\item Christy N Bazan. Principles of Epidemiology: A Primer, Chapter 4, Tables 4.3--4.4. 2026. CC BY 4.0.\par\url{https://iopn.library.illinois.edu/pressbooks/epidemiologyaprimer/chapter/chapter-4-screening-and-diagnostic-tests/}
+\item Google. 5 ways to learn with study notebooks in the Gemini app. June 25, 2026.\par\url{https://blog.google/innovation-and-ai/products/gemini-app/gemini-study-notebooks/}
+\end{enumerate}
+\normalsize
+教材章节、FDA与NCI网页及CDC指南已下载至研究区，课程与产品页面按原始链接阅读，实际阅读范围另行记录。开放教材个别描述存在对象混写，本版按FDA定义、NCI条件方向与公式交叉核对，未照搬该处文字。中文说明、例题、人数图表与通知为独立教学组织。学校原始课件、研究原文和个人记录不随公开Skill包分发。
+
+来源：CDC。本项目的使用与链接不表示CDC、HHS或美国政府认可，不复制其标志或第三方插图，也不声称实现其完整评分体系。其他专业素材需分别核对来源和许可。
+
+本项目用于课程学习，不构成医疗建议，不使用真实个人健康档案。赛事最终材料与真实参与证明仍需按实际取得情况补齐。
+\end{document}

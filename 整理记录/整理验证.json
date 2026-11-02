@@ -1,0 +1,19 @@
+{
+  "copiedFiles": 350,
+  "intentionalEdits": [
+    "第二轮/最终版/docs/submission/project.json",
+    "第二轮/最终版/package.json",
+    "第二轮/最终版/scripts/build-final-manual.py",
+    "第二轮/最终版/scripts/deploy.ps1"
+  ],
+  "finalZipEntries": 40,
+  "finalZipSha256": "07f4cba0398ba212cbe2fdf9bb69909678f7fa5aa4a8d5ea024744d0c92ccf60",
+  "finalVideoSha256": "58cd2dee76c71ae6454f621ddcfdee65125529657e18b9dcb6a3def48579d053",
+  "localSecretsIgnored": true,
+  "candidateFiles": 356,
+  "credentialScanPassed": true,
+  "gitHistoriesRestored": 2,
+  "legacyUncommittedFilesPreserved": 38,
+  "study2HttpHealthy": true,
+  "manualBuilderSyntaxPassed": true
+}

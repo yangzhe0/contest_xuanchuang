@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表面、核心与两份结果</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#183e44;background:#f6f5ef;font-size:16px}*{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:1020px;margin:auto}h1{font-size:clamp(24px,4vw,34px);margin:8px 0 12px}h2{font-size:21px}p{line-height:1.7}small,.muted{color:#53676a}.tag{color:#327469;font-size:13px;letter-spacing:.08em}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}.panel{border:1px solid #d9dfd9;border-radius:18px;background:white;padding:20px;margin:18px 0}.drawing{background:#1c454b;border-radius:14px;padding:4px}.drawing svg{width:100%;display:block}.orbit{fill:none;stroke:#91bdb1;stroke-opacity:.15}.callout{fill:none;stroke:#d9e8d7;stroke-width:1.4}svg text{fill:#eef5e9;font-size:17px}.label-code{font-size:14px}.inside-note{font-size:15px}.surface-layer,.core-layer{transition:opacity .2s,filter .2s}.drawing[data-marker="core"] .surface-layer,.drawing[data-marker="core"] .surface-spikes{opacity:.28}.drawing[data-marker="surface"] .core-layer{opacity:.35}.drawing[data-marker="antigen"] .core-layer{opacity:.35}button{font:inherit;cursor:pointer;border:1px solid #cbd6ce;background:#f5f6ef;color:#20474a;border-radius:10px;padding:11px 14px}button[aria-pressed="true"],.primary{background:#1c5459;color:white;border-color:#1c5459}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{flex:1;white-space:nowrap}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c67b50;outline-offset:3px}.focus{min-height:150px;padding:12px 0}.focus strong{font-size:20px}.caution{padding:12px;border-left:3px solid #b7744f;background:#fbf2e7}table{width:100%;border-collapse:collapse;margin:20px 0}th,td{padding:12px;text-align:center;border-bottom:1px solid #dfe5df}th{background:#edf1e9}fieldset{border:0;padding:0;margin:16px 0}legend{font-weight:650;margin-bottom:12px}.choice{display:block;padding:12px;background:#f6f7f1;border-radius:9px;margin:7px 0}.choice input{margin-right:9px}textarea{display:block;width:100%;font:inherit;line-height:1.6;border:1px solid #bdcbc3;border-radius:10px;padding:12px;margin:9px 0 16px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap}.status{min-height:25px}details{margin:22px 0}summary{cursor:pointer}a{color:#216d65}button:disabled{opacity:.6;cursor:default}@media(max-width:700px){body{padding:14px}.grid{grid-template-columns:1fr}.panel{padding:15px;margin:12px 0}.focus{min-height:0}}
+</style>
+</head>
+<body><main>
+<span class="tag">传染病学 · 乙肝血清学</span>
+<h1>同样是抗体，为什么含义不同？</h1>
+<p>先点选指标，看清它针对什么；再比较甲乙两份虚构结果，把你的判断交给搭子讨论。</p>
+<section class="grid" aria-label="观察检测对象">
+<div class="panel"><div class="drawing" data-marker="antigen" id="drawing">
+<svg viewBox="0 0 560 420" role="img" aria-labelledby="virus-title virus-desc">
+<title id="virus-title">乙肝病毒表面与核心的概念关系</title><desc id="virus-desc">外侧包膜含表面抗原HBsAg，内部核心含HBcAg。抗-HBs与抗-HBc是机体产生的抗体，不是病毒组成。</desc>
+<defs><radialGradient id="envelope"><stop stop-color="#396f70"/><stop offset="1" stop-color="#163d45"/></radialGradient><radialGradient id="core"><stop stop-color="#f6c58d"/><stop offset="1" stop-color="#cc8c61"/></radialGradient><g id="spike"><path d="M0-145V-164" stroke="#9ac9bc" stroke-width="5"/><ellipse cy="-167" rx="9" ry="6" fill="#b3d9bd"/></g></defs>
+<circle class="orbit" cx="265" cy="209" r="187"/>
+<g transform="translate(265 209)"><circle class="surface-layer" r="147" fill="url(#envelope)" stroke="#76b7a5" stroke-width="3"/>
+<g class="surface-spikes"><use href="#spike"/><use href="#spike" transform="rotate(30)"/><use href="#spike" transform="rotate(60)"/><use href="#spike" transform="rotate(90)"/><use href="#spike" transform="rotate(120)"/><use href="#spike" transform="rotate(150)"/><use href="#spike" transform="rotate(180)"/><use href="#spike" transform="rotate(210)"/><use href="#spike" transform="rotate(240)"/><use href="#spike" transform="rotate(270)"/><use href="#spike" transform="rotate(300)"/><use href="#spike" transform="rotate(330)"/></g>
+<g class="core-layer"><path d="M0-91 79-46 79 46 0 91-79 46-79-46Z" fill="url(#core)" stroke="#f2cb9d" stroke-width="2"/><path d="M0-91 0 0 79-46M0 0 79 46M0 0 0 91M0 0-79 46M0 0-79-46" fill="none" stroke="#714c3b" opacity=".22"/><ellipse rx="38" ry="22" transform="rotate(-32)" fill="none" stroke="#794b3b" stroke-width="4" stroke-dasharray="110 14 24 9"/></g></g>
+<path d="M364 100H438V79" class="callout"/><text x="431" y="59" text-anchor="middle">表面抗原</text><text class="label-code" x="431" y="79" text-anchor="middle">HBsAg</text>
+<path d="M200 243H94V287" class="callout"/><text x="92" y="309" text-anchor="middle">核心抗原</text><text class="label-code" x="92" y="330" text-anchor="middle">HBcAg</text>
+<text x="265" y="387" text-anchor="middle" class="inside-note">抗体由机体产生，不是病毒组成</text></svg></div>
+<p class="muted"><small>独立绘制的概念示意，不表示真实比例、分子数量或完整结构。</small></p></div>
+<div class="panel"><h2>选择一个指标</h2><div class="tabs" aria-label="检测指标"><button data-marker="antigen" aria-pressed="true">HBsAg</button><button data-marker="surface" aria-pressed="false">抗-HBs</button><button data-marker="core" aria-pressed="false">总抗-HBc</button></div>
+<div class="focus" aria-live="polite"><p><strong id="target"></strong></p><p id="meaning"></p></div><p class="caution" id="caution"></p>
+<p class="muted">观察：哪些名称指病毒成分，哪些名称指机体产生的抗体？</p></div>
+</section>
+<section class="panel"><h2>甲乙只差一行，能补充什么证据？</h2>
+<p>两人均为成年人常规教学情境，无近期被动输入抗体等特殊情况。甲有完成疫苗全程接种的记录，且本题给定其接种后抗体应答达到保护性水平。乙没有给出抗体定量浓度。</p>
+<table><caption>虚构教学结果</caption><thead><tr><th>指标</th><th>甲</th><th>乙</th></tr></thead><tbody><tr><th>HBsAg</th><td>阴性</td><td>阴性</td></tr><tr><th>抗-HBs</th><td>阳性</td><td>阳性</td></tr><tr><th>总抗-HBc</th><td>阴性</td><td>阳性</td></tr></tbody></table>
+<form id="answer"><fieldset><legend>哪种判断得到题设与结果组合的支持？</legend>
+<label class="choice"><input type="radio" name="choice" required value="甲支持接种后免疫；乙支持既往自然感染后恢复">甲支持接种后免疫；乙支持既往自然感染后恢复</label>
+<label class="choice"><input type="radio" name="choice" value="两人都有抗体，所以两人现在都有感染">两人都有抗体，所以两人现在都有感染</label>
+<label class="choice"><input type="radio" name="choice" value="两人都只能解释为接种疫苗后产生抗体">两人都只能解释为接种疫苗后产生抗体</label>
+<label class="choice"><input type="radio" name="choice" value="暂时不确定，我想讨论理由">暂时不确定，我想讨论理由</label></fieldset>
+<label for="reason">哪一行提供了关键证据？为什么？</label><textarea id="reason" rows="3" required minlength="2" maxlength="2000" placeholder="写你自己的理由。选对也可以有疑问，不确定就说明卡在哪里。"></textarea>
+<div class="actions"><button class="primary" type="submit" id="submit">把我的判断交给搭子</button><button type="button" id="reset">重新观察</button></div>
+<p class="status" id="status" role="status">提交后由搭子讨论你的原始理由，本页不自动判定掌握。</p>
+<textarea id="fallback" hidden readonly aria-label="待交给搭子的原始回答"></textarea></form></section>
+<details><summary>资料与本活动范围</summary><p>课程切入点为南方医科大学《传染病学》病毒性肝炎章节。指标与组合依据CDC MMWR 2023的Interpretation of Screening Tests、Table 1及脚注；对应课程材料“先分清：检测到了什么”和“两份都出现抗-HBs的结果”。图与活动为独立编写，不表示学校或CDC审核、认可。不用于个人诊断，独立专业复核仍待完成。</p><p><a href="https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm#T1_down" target="_blank" rel="noopener">阅读依据原文</a></p></details>
+</main>
+<script>
+const markers={antigen:['检测的是表面抗原。','HBsAg指图中的表面蛋白成分；抗原与抗体不是一回事。','不能把HBsAg与抗-HBs混为同一项。'],surface:['检测的是针对表面的抗体。','抗-HBs由机体产生，针对HBsAg。它可在成功接种后或自然感染恢复后出现。','图中突出的是它针对的部位，不是把抗体画进病毒。'],core:['检测的是针对核心的抗体。','总抗-HBc包括IgM和IgG，通常提示既往或当前的自然感染；仅由疫苗获得免疫不会产生它。','它不是另一种保护性抗体的同义词，也不能单独说明当前病毒复制水平。']};
+let seen=['HBsAg'],attempt=Date.now().toString(36);const $=s=>document.querySelector(s);
+function select(key){$('#drawing').dataset.marker=key;['target','meaning','caution'].forEach((id,i)=>$('#'+id).textContent=markers[key][i]);document.querySelectorAll('button[data-marker]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.marker===key)));const label={antigen:'HBsAg',surface:'抗-HBs',core:'总抗-HBc'}[key];if(!seen.includes(label))seen.push(label)}
+document.querySelectorAll('button[data-marker]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.marker)));select('antigen');
+$('#answer').addEventListener('submit',event=>{event.preventDefault();const choice=new FormData(event.target).get('choice');const reason=$('#reason').value.trim();if(!choice||reason.length<2)return;const text=['这是我在乙肝结构观察活动中的真实作答，请依据原始理由反馈，不要重新生成页面。','活动版本：hepatitis-serology-2026-11-01；本次标识：'+attempt,'我查看的指标：'+seen.join('、'),'题设：成年人常规情境，无近期被动输入抗体；甲完成全程接种且题目给定接种后保护性应答，乙未给定抗体定量浓度。','结果：甲HBsAg阴性、抗-HBs阳性、总抗-HBc阴性；乙HBsAg阴性、抗-HBs阳性、总抗-HBc阳性。','我的选择：'+choice,'我的原始理由：'+reason,'请先回应我这段理由中的关键一步；选择正确不代表理由正确，不凭一次回答判断掌握。'].join('\n');$('#fallback').value=text;$('#fallback').hidden=false;if(typeof window.sendPrompt==='function'){window.sendPrompt(text);$('#status').textContent='已请求交回对话。请确认对话中出现了你的回答；若未出现，可复制下方原文。'}else{$('#status').textContent='当前页面没有对话接口，请复制下方原文交给搭子。'}$('#submit').disabled=true});
+$('#reset').addEventListener('click',()=>{$('#answer').reset();$('#fallback').hidden=true;$('#submit').disabled=false;attempt=Date.now().toString(36);seen=[];select('antigen');$('#status').textContent='可以重新观察与作答；此前已经发送的回答仍保留在对话中。'});
+</script></body></html>

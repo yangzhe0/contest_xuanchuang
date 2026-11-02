@@ -1,0 +1,62 @@
+[
+  {
+    "file": "desktop.jpg",
+    "source": "https://study3.zheoi.com/",
+    "version": "2026.11.01-r2",
+    "fullPage": false,
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "width": 1425,
+    "height": 1039,
+    "bytes": 72730,
+    "sha256": "825f3f98064180069034f266ee707b4ef5c4bf4fbd9700e0ac94c24ac6fbe7a5",
+    "capturedAt": "2026-11-02T06:21:10.393Z"
+  },
+  {
+    "file": "desktop-full.jpg",
+    "source": "https://study3.zheoi.com/",
+    "version": "2026.11.01-r2",
+    "fullPage": true,
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "width": 1424,
+    "height": 2333,
+    "bytes": 264356,
+    "sha256": "b3bc7ca73f51e1c227745887e19a8327ae48dc26e893a56252851b3978b0122f",
+    "capturedAt": "2026-11-02T06:17:41.105Z"
+  },
+  {
+    "file": "mobile.jpg",
+    "source": "https://study3.zheoi.com/",
+    "version": "2026.11.01-r2",
+    "fullPage": false,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 390,
+    "height": 844,
+    "bytes": 33901,
+    "sha256": "826f22046fd20ae213e9ec109e11589fc79068383a9923a0fe7703f75aadccc4",
+    "capturedAt": "2026-11-02T06:20:49.223Z"
+  },
+  {
+    "file": "mobile-full.jpg",
+    "source": "https://study3.zheoi.com/",
+    "version": "2026.11.01-r2",
+    "fullPage": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "width": 374,
+    "height": 5816,
+    "bytes": 241751,
+    "sha256": "f62aba4a1bbf4318647897e00c4a955ff46072f0cace76a07adc5f640e93ad18",
+    "capturedAt": "2026-11-02T06:18:46.659Z"
+  }
+]

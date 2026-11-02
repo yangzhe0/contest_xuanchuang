@@ -1,0 +1,29 @@
+{
+  "status": "blocked_by_automatic_review",
+  "reason": "blocked by policy; no further reason supplied",
+  "originalDirectories": [
+    {
+      "path": "C:/Users/Y/Downloads/旋创赛",
+      "stillExists": true
+    },
+    {
+      "path": "C:/Users/Y/Documents/旋创赛",
+      "stillExists": true
+    },
+    {
+      "path": "C:/Users/Y/Documents/旋创赛2",
+      "stillExists": true
+    },
+    {
+      "path": "C:/Users/Y/Documents/旋创赛3",
+      "stillExists": true
+    }
+  ],
+  "productionModified": false,
+  "githubPushed": false,
+  "temporaryGitVerificationClones": {
+    "path": ".private/history-check",
+    "ignoredByGit": true,
+    "cleanupStatus": "blocked_by_automatic_review"
+  }
+}

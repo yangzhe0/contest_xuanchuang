@@ -1,0 +1,10 @@
+# Preserve archived bytes and hashes across checkouts.
+* -text
+*.pdf binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.zip binary
+*.bundle binary
+

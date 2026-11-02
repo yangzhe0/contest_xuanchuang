@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "course_id": "respiration-foundations",
+  "title": "呼吸观察资料",
+  "address_rule": "Resolve paths against the actual deployed origin. No production domain has been assigned here.",
+  "activity_result_handoff": "Observation pages do not submit answers to an Agent. Use the learning-buddy local activity session for saved hand-in and continuation.",
+  "resources": [
+    {
+      "id": "A01", "kind": "animation", "category": "motion", "title": "膈肌下降，上方空间怎样变化？", "label": "膈肌运动",
+      "media_url": "/media/a01-diaphragm-motion.gif", "poster_url": "/media/a01-poster.png", "viewer_url": "/observe/diaphragm/",
+      "alt": "绿色膈肌由高拱变平、下降，粉色肺部区域随之改变形态",
+      "observe": "跟随绿色膈肌，比较较高与较低的位置。",
+      "caption": "绿色曲线为膈肌，粉色区域为肺部。",
+      "limit": "简化二维运动，没有肌纤维、胸膜层次或压力读数；不可强行与压力模型同步。",
+      "credit": "John Pierce，2008", "license": "CC0 1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Diaphragmatic_breathing.gif",
+      "changes": "GIF原样提供；另提取原始帧供暂停、逐帧和位置比较，未改变结构与运动顺序。"
+    },
+    {
+      "id": "F03", "kind": "image", "category": "motion", "title": "收缩与放松时的膈肌位置", "label": "呼吸运动",
+      "media_url": "/media/f03-diaphragm.png", "vector_url": "/media/f03-diaphragm.svg", "viewer_url": "/figure/?id=F03",
+      "alt": "左侧膈肌收缩下降，右侧膈肌放松回到较高位置",
+      "observe": "比较两侧穹顶的高度与弧度，再看胸腔上下空间。",
+      "caption": "左为吸气，右为平静呼气；箭头表示运动或气流方向。",
+      "limit": "形态与大小为示意，不可据图进行精确容积测量。",
+      "credit": "Kindred Grey，2022，Binks教材图2.2", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://archive.org/details/2.2_20220125", "changes": "中文标注，移除图内阶段标题，附PNG展示版。"
+    },
+    {
+      "id": "F04", "kind": "image", "category": "structure", "title": "胸廓的动作怎样传到肺", "label": "胸膜层次",
+      "media_url": "/media/f04-pleura.png", "vector_url": "/media/f04-pleura.svg", "viewer_url": "/figure/?id=F04",
+      "alt": "肺外的脏层与壁层胸膜，左侧为层次放大图",
+      "observe": "沿放大图从胸壁走向肺，找两层胸膜与中间腔隙。",
+      "caption": "从胸壁方向依次为壁层胸膜、胸膜腔、脏层胸膜和肺组织。",
+      "limit": "图中胸膜腔宽度被放大，正常为含少量液体的潜在腔隙，不表示空气通路。",
+      "credit": "Kindred Grey，2022，Binks教材图2.5", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://archive.org/details/2.5_20220125", "changes": "中文标注，调整留白，附PNG展示版。"
+    },
+    {
+      "id": "F05", "kind": "image", "category": "structure", "title": "沿气道走到交换区", "label": "传导区与呼吸区",
+      "media_url": "/media/f05-bronchial-tree.png", "vector_url": "/media/f05-bronchial-tree.svg", "viewer_url": "/figure/?id=F05",
+      "alt": "右侧肺部与支气管树，左侧列出传导区和呼吸区层级",
+      "observe": "找到终末细支气管，再向下找到呼吸性细支气管。",
+      "caption": "肺部图帮助定位整体分支，左侧层级说明分区边界。",
+      "limit": "整体肺图没有分辨末端结构的精细形态，不能据此测量分支直径或数肺泡。",
+      "credit": "肺部绘图Patrick J. Lynch、C. Carl Jaffe；分区层级依据Kindred Grey，2022，Binks图1.4",
+      "license": "肺部CC BY 2.5；分区层级CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lungs_diagram_detailed.svg",
+      "additional_source_url": "https://archive.org/details/1.5._20220125", "additional_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "中文重排分区层级并增加气管引线；保留专业肺图。原SVG旧元数据另载CC BY 3.0，本版按原始文件公开页CC BY 2.5署名。"
+    },
+    {
+      "id": "F02", "kind": "image", "category": "structure", "title": "肺泡里的空气与外面的血液", "label": "交换区结构",
+      "media_url": "/media/f02-alveolar-anatomy.png", "vector_url": "/media/f02-alveolar-anatomy.svg", "viewer_url": "/figure/?id=F02",
+      "alt": "肺泡外包绕毛细血管网，红色肺静脉分支与蓝色肺动脉分支相连",
+      "observe": "分别指出肺泡内的空气与血管内的血液。",
+      "caption": "氧从肺泡侧进入血液，二氧化碳反向转移；颜色为示意。",
+      "limit": "无分压和屏障厚度数据，不能用来判断个人血氧。",
+      "credit": "LadyofHats绘图，Salman666更新SVG文字", "license": "公共领域", "license_url": "https://commons.wikimedia.org/wiki/File:Alveolus_diagram.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alveolus_diagram.svg",
+      "changes": "中文标注并修正原图动静脉文字与红蓝引线错配；依据NHLBI肺循环说明，附PNG展示版。"
+    },
+    {"id":"pressure","kind":"interactive","title":"观察压力与气流","viewer_url":"/observe/pressure/","use_for":"比较呼气末与吸气末的肺泡压、胸膜腔压、跨肺压、容积和气流","limit":"平静自主呼吸单腔线性示意，无在线交卷接口"},
+    {"id":"ventilation","kind":"interactive","title":"比较有效通气","viewer_url":"/observe/ventilation/","use_for":"固定VD模型下比较VE、VA与每分钟无效腔通气量","limit":"VT≥VD≥0，不包含弥散、灌注或代谢，无在线交卷接口"}
+  ]
+}
