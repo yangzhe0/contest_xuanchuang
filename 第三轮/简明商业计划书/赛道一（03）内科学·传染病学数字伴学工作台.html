@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赛道一（03）内科学·传染病学数字伴学工作台</title>
+  <style>
+    :root {
+      --primary: #1b365d;      /* 官方深藏青（克制主色） */
+      --ink: #111827;          /* 正文墨黑 */
+      --slate: #374151;        /* 次级深灰 */
+      --muted: #6b7280;        /* 辅助浅灰 */
+      --th-bg: #eef2f6;        /* 表头浅灰蓝 */
+      --soft-bg: #f7f8fa;      /* 极浅底灰 */
+      --border: #d1d5db;       /* 标准细线边框 */
+      --border-strong: #9ca3af;
+      --bg-canvas: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      color: var(--ink);
+      background: var(--bg-canvas);
+      line-height: 1.48;
+      font-size: 9pt;
+    }
+
+    /* 屏幕预览右侧悬浮导出按钮（打印时自动隐藏） */
+    .screen-actions {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 999;
+    }
+    .btn-print {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid #0f2342;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
+    .btn-print:hover {
+      background: #132847;
+    }
+
+    /* A4 页面容器 */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 16px auto;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 11.5mm 14mm 10.5mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* 页眉与页脚 */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      font-size: 7.7pt;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .page-header .left-tag {
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .page-header .right-tag {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6.5px;
+      min-height: 0;
+    }
+
+    .page-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 4.5px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.6pt;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .page-footer .pg-num {
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    /* 第1页：素雅官方报头与项目信息区 */
+    .doc-masthead {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      padding: 12px 15px;
+      display: grid;
+      grid-template-columns: 1fr 84px;
+      gap: 14px;
+      align-items: center;
+    }
+    .doc-kicker {
+      font-size: 7.9pt;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+    .doc-title {
+      font-size: 17.5pt;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .doc-subtitle {
+      font-size: 9pt;
+      color: var(--slate);
+      font-weight: 500;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-meta {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 3px 12px;
+      font-size: 7.9pt;
+      color: var(--slate);
+    }
+    .doc-meta div {
+      white-space: nowrap;
+    }
+    .doc-meta b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .doc-qr {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .doc-qr img {
+      width: 64px;
+      height: 64px;
+      display: block;
+      margin-bottom: 3px;
+      object-fit: contain;
+    }
+    .doc-qr span {
+      display: block;
+      font-size: 6.6pt;
+      font-weight: 600;
+      color: var(--slate);
+      line-height: 1.2;
+    }
+
+    /* 素净排版式章节标题（取消深色大条与亮色标签） */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--primary);
+      padding-bottom: 3.5px;
+      margin-top: 2px;
+    }
+    .sec-head h2 {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.2px;
+    }
+    .sec-head .sec-note {
+      font-size: 7.6pt;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* 核心指标摘要条（素净灰白卡片 + 细顶线） */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--primary);
+      padding: 6px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .kpi-card .num {
+      font-size: 9.9pt;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+    .kpi-card .desc {
+      font-size: 7.25pt;
+      color: var(--slate);
+      margin-top: 2px;
+      line-height: 1.28;
+    }
+
+    /* 栅格与统一素色卡片 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      align-items: stretch;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      align-items: stretch;
+    }
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      align-items: stretch;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-hd {
+      background: var(--th-bg);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 8.2pt;
+      padding: 4.5px 9px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .card-hd.center {
+      justify-content: center;
+      text-align: center;
+    }
+    .card-hd span.sub {
+      font-size: 7.4pt;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .card-bd {
+      padding: 6px 9px;
+      font-size: 8pt;
+      color: var(--ink);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .card-bd p.prose {
+      line-height: 1.48;
+      text-align: justify;
+    }
+    .card-bd ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .card-bd li {
+      line-height: 1.4;
+    }
+    .card-bd b {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* 学术公文式表格（浅灰蓝表头 + 深藏青上下框线） */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.8pt;
+      border-top: 1.5px solid var(--primary);
+      border-bottom: 1.5px solid var(--primary);
+    }
+    th {
+      background: var(--th-bg);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      vertical-align: middle;
+      padding: 4.5px 7px;
+      border: 1px solid var(--border);
+      border-bottom: 1.2px solid var(--primary);
+    }
+    th.tc {
+      text-align: center;
+    }
+    td {
+      padding: 4.5px 7px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+    tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+    td.lead {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--soft-bg);
+      text-align: center;
+      vertical-align: middle;
+    }
+    td.tc {
+      text-align: center;
+      vertical-align: middle;
+    }
+    td.lead-left {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--soft-bg);
+      vertical-align: middle;
+    }
+
+    /* 图片展示区（居中素净装裱） */
+    .figure-wrap {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    .figure-card {
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      background: var(--soft-bg);
+      padding: 6px 8px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4.5px;
+    }
+    .figure-card img {
+      display: block;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .figure-caption {
+      font-size: 7.45pt;
+      font-weight: 600;
+      color: var(--slate);
+      text-align: center;
+      line-height: 1.32;
+    }
+
+    /* 合规提示与边界说明（素灰稳重样式） */
+    .notice-box {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      padding: 5.5px 10px;
+      font-size: 7.7pt;
+      line-height: 1.38;
+      color: var(--slate);
+    }
+    .notice-box b {
+      color: var(--ink);
+    }
+
+    /* 系统架构三栏图（素雅官方版） */
+    .arch-box {
+      border: 1px solid var(--border);
+      background: var(--soft-bg);
+      padding: 7px 9px;
+      display: grid;
+      grid-template-columns: 1fr 22px 1.12fr 22px 1fr;
+      align-items: stretch;
+      gap: 2px;
+    }
+    .arch-col {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--primary);
+      padding: 6px 8px;
+      font-size: 7.6pt;
+      display: flex;
+      flex-direction: column;
+    }
+    .arch-col h4 {
+      font-size: 8.1pt;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+    }
+    .arch-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      line-height: 1.35;
+    }
+    .arch-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 12pt;
+    }
+
+    /* 商业化三阶段演进图（素雅版） */
+    .roadmap-flow {
+      display: grid;
+      grid-template-columns: 1fr 20px 1fr 20px 1fr;
+      align-items: stretch;
+      gap: 2px;
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+    }
+    .rm-step {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--primary);
+      padding: 6px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .rm-step .rm-tag {
+      font-size: 7.15pt;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .rm-step .rm-title {
+      font-size: 8.4pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .rm-step .rm-desc {
+      font-size: 7.35pt;
+      color: var(--slate);
+      line-height: 1.32;
+    }
+    .rm-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 12pt;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 7.3pt;
+      background: #f1f3f5;
+      padding: 0 3px;
+      border-radius: 2px;
+      color: var(--primary);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .screen-actions {
+        display: none !important;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="screen-actions">
+    <button class="btn-print" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+
+  <!-- ==================== 第 1 页：项目封面摘要、产品定位、实景全景与三轮演进 ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="left-tag">2026“AI赋能·三旋翼驱动”旋创赛暨创业体验科创营 · 商业计划书</span>
+      <span class="right-tag">赛道一（03）《内科学·传染病学》数字伴学工作台</span>
+    </div>
+
+    <div class="page-body">
+      <!-- 素雅官方报头区 -->
+      <div class="doc-masthead">
+        <div>
+          <div class="doc-kicker">赛道一：智慧树·大健康学习与实践智能体（方向A：大健康课程私人学习搭子）</div>
+          <div class="doc-title">《内科学·传染病学》数字伴学工作台</div>
+          <div class="doc-subtitle">教材 × 指南双锚点驱动的病毒性肝炎血清学动态沙盘与三步临床推演伴学系统</div>
+          <div class="doc-meta">
+            <div><b>参赛团队：</b>赛道一（03）2的10次幂（一轮序号42）</div>
+            <div><b>项目负责人：</b>杨哲（光学工程研三 · M440224101）</div>
+            <div><b>指导教师：</b>许雪花 讲师（上海工程技术大学 设计学院）</div>
+            <div><b>线上免登录体验：</b>https://study3.zheoi.com</div>
+          </div>
+        </div>
+        <div class="doc-qr">
+          <img src="assets/qr_study3.png" alt="线上体验二维码" />
+          <span>扫码体验系统<br/>study3.zheoi.com</span>
+        </div>
+      </div>
+
+      <!-- 4项核心成果量化摘要 -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="num">5大考点 × 7部权威源</div>
+          <div class="desc">人卫第10/7版3部规划教材<br/>+ 中华医学会4部指南条款双锚点</div>
+        </div>
+        <div class="kpi-card">
+          <div class="num">192种沙盘状态全覆盖</div>
+          <div class="desc">五项+IgM/IgG+DNA动态组合<br/>12组预设与6组三步推演秒开</div>
+        </div>
+        <div class="kpi-card">
+          <div class="num">10道标准题 + 10道变式</div>
+          <div class="desc">A2/A3合成临床情境命题<br/>逐选项错因回溯 + 5处误区纠偏</div>
+        </div>
+        <div class="kpi-card">
+          <div class="num">双轨同源 · 零依赖运行</div>
+          <div class="desc">Node.js 22 后端 + 本地静态组件<br/>预置秒开与主备AI网关自动容灾</div>
+        </div>
+      </div>
+
+      <!-- 一、产品定位 -->
+      <div class="sec-head">
+        <h2>一、产品定位：产品是什么？解决什么核心断层？</h2>
+        <span class="sec-note">单模块高密度闭环 · 来源可核查 · 交互零等待</span>
+      </div>
+
+      <div class="card">
+        <div class="card-bd">
+          <ul>
+            <li><b>1. 一句话定位：</b>面向高校临床医学、护理学及大健康核心课程的<b>双锚点动态沙盘与三步临床推演AI学习搭子</b>。</li>
+            <li><b>2. 填补的学习断层：</b>面对“病毒性肝炎血清学演变与临床鉴别”等高频易混模块，<b>静态教材</b>难以呈现多指标动态组合，<b>通用大模型</b>缺乏固定课程边界且易脱离大纲，<b>传统题库</b>仅给对错无法带学生推演机制或跳回教材原文。本工作台将<b>“教材×指南双锚点溯源、192种状态动态化验单沙盘、三步启发式临床推演、A2/A3靶向自测、逐选项错因回溯与独立变式巩固”</b>集成于同一Web工作台。</li>
+            <li><b>3. 明确范围与边界：</b>专注高频难点单模块做深做透，不虚夸全科覆盖；全部病例均为原创合成教学情境，严守非临床诊断边界。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 图 1：工作台首屏全景 -->
+      <div class="figure-wrap">
+        <div class="figure-card">
+          <img src="assets/fig1_overview.png" style="height: 92mm;" alt="已上线工作台三栏全景实景" />
+          <div class="figure-caption">图1 已上线工作台三栏全景（https://study3.zheoi.com）：知识图谱与双源锚点、动态沙盘推演与五维雷达靶向自测同屏联动</div>
+        </div>
+      </div>
+
+      <!-- 二、全过程演进 -->
+      <div class="sec-head">
+        <h2>二、全过程演进：第一轮 → 第二轮 → 第三轮的反思改进与能力沉淀</h2>
+        <span class="sec-note">从泛健康台账到垂直医护课程伴学的聚焦跃迁</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th class="tc" style="width: 17%;">赛程阶段</th>
+            <th class="tc" style="width: 27%;">阶段作品与核心探索</th>
+            <th class="tc" style="width: 28%;">暴露问题与关键反思</th>
+            <th class="tc" style="width: 28%;">迭代落地与能力沉淀</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lead">第一轮<br/>团队序号：42</td>
+            <td><b>《食迹 NutriTrace》</b><br/>个人饮食台账营养管理智能体（sa.zheoi.com）</td>
+            <td>泛健康C端场景下，纯靠大模型生成易受网络延时影响，且缺少高校专业课的严谨教材依据。</td>
+            <td>沉淀了<b>Node.js全栈同源架构、AI网关容灾、健康数据脱敏与非处方红线</b>三大工程底座。</td>
+          </tr>
+          <tr>
+            <td class="lead">第二轮<br/>编号：A03</td>
+            <td>聚焦智慧树方向A，历经01/02版原型迭代，正式上线<b>Study3数字伴学工作台</b>。</td>
+            <td>早期概念铺得过宽，外部CDN偶发阻塞，考点切换与错题教材回溯的状态同步不够彻底。</td>
+            <td>果断聚焦<b>病毒性肝炎5大考点×192状态沙盘</b>；实现全本地化静态组件与<code>requestSeq</code>并发隔离。</td>
+          </tr>
+          <tr>
+            <td class="lead">第三轮<br/>赛道一（03）</td>
+            <td>结合设计思维与商业化培训，通过校内多专业内测打磨，深化真实痛点定义与B2B2C落地路径。</td>
+            <td>内测暴露出“换限制条件易混淆、英文缩写解读、新手引导与间隔复习待补强”等体验短板。</td>
+            <td>确立<b>“知识库与推演引擎解耦”</b>的跨章节复制模式，明确校内试点→插件包→智慧树合作三阶段路径。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-footer">
+      <span>参赛团队：2的10次幂（杨哲、邱宇强、方子昊、江媛、张新成、白璐）｜指导教师：许雪花｜专家顾问：张会彦、沈世勇、孙鼎、刘婧</span>
+      <span class="pg-num">第 1 页 / 共 6 页</span>
+    </div>
+  </section>
+
+  <!-- ==================== 第 2 页：用户研究、四维痛点、市场对比与五处误区纠偏 ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="left-tag">2026“AI赋能·三旋翼驱动”旋创赛暨创业体验科创营 · 商业计划书</span>
+      <span class="right-tag">赛道一（03）《内科学·传染病学》数字伴学工作台</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-head">
+        <h2>三、背景、目标用户与四维痛点：面向谁？解决什么真实问题？</h2>
+        <span class="sec-note">设计思维驱动：定义真问题 · 对齐课程核心场景</span>
+      </div>
+
+      <!-- 三类目标客户 -->
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-hd center">① 核心用户（C端医护及大健康学生）</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>覆盖人群：</b>临床医学、护理学、养老服务管理等本专科与研究生。</li>
+              <li><b>核心场景：</b>专业课日常复盘、期末考核与执业医/护考A2/A3情境题冲刺。</li>
+              <li><b>关键诉求：</b>把难背指标变成“能动手拨动、看得懂机制、查得到教材”的学习搭子。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd center">② 场景决策（B端任课教师与教研室）</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>覆盖人群：</b>医学院、护理学院《传染病学》《内科学》《内科护理学》任课教师。</li>
+              <li><b>核心场景：</b>课堂动态演示“窗口期/隐匿性感染”演变与课后薄弱点追踪。</li>
+              <li><b>关键诉求：</b>内容严格对齐人卫教材与学会指南，课堂演示零网络卡顿。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd center">③ 生态合作（高校平台与数字教材）</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>覆盖对象：</b>智慧树等高校课程平台、医学新形态数字教材出版机构。</li>
+              <li><b>合作切入：</b>现有慕课视频与静态知识图谱缺少“高交互临床沙盘实训组件”。</li>
+              <li><b>关键诉求：</b>标准化、轻量化、同源无外部依赖的章节级伴学插件包。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四维痛点表 -->
+      <table>
+        <thead>
+          <tr>
+            <th class="tc" style="width: 17%;">需求维度</th>
+            <th class="tc" style="width: 41.5%;">医护学习真实痛点与典型失分场景</th>
+            <th class="tc" style="width: 41.5%;">本工作台提供的针对性价值响应</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lead">显性痛点<br/>死记口诀难迁移</td>
+            <td>学生能背“大三阳/小三阳”，拿到合成化验单却难解释<b>窗口期双阴性（HBsAg-/抗-HBs-而抗-HBc IgM+）</b>、孤立核心抗体或e抗原阴性复制；护理题常误用旧口诀认为肝性脑病“长期绝对禁蛋白”。</td>
+            <td>提供可自由拨动的<b>乙肝五项+IgM/IgG分型+补充HBV DNA动态沙盘（192种状态全覆盖）</b>，并在前台显式对照纠偏5处考场与指南高频误区。</td>
+          </tr>
+          <tr>
+            <td class="lead">潜在需求<br/>权威溯源防幻觉</td>
+            <td>通用AI问答缺乏固定课程边界，易脱离教学大纲甚至违背新指南；常规刷题软件只给文字解析，学生难以快速跳回教材章节核实依据。</td>
+            <td>建立<b>人卫版3部规划教材章节 × 中华医学会4部指南条款</b>双锚点；选错后点击<b>“定位薄弱教材切片”</b>一键定位并高亮左栏对应课程来源。</td>
+          </tr>
+          <tr>
+            <td class="lead">心理需求<br/>低挫败启发推演</td>
+            <td>面对多指标复杂限定条件的A2/A3长题干容易畏难盲猜；大段说教文本或数十秒AI网络等待极易打断推理心流。</td>
+            <td>采用<b>“病案线索&二选一反问 → 机制时间轴 → 考场避坑结论”</b>三步渐进推演；预置层本地毫秒级响应，降低认知负荷。</td>
+          </tr>
+          <tr>
+            <td class="lead">未来需求<br/>防背题能力闭环</td>
+            <td>校内可用性内测表明：“看懂单题解析不等于真正消化，刷几遍容易把答案背下来，换一组限制条件自己做还是拿不准。”</td>
+            <td>每道标准题配备<b>独立同考点预置变式（10道标准题+10道独立变式）</b>，并支持针对当前考点调用在线模型实时重命新题，检验迁移能力。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sec-head">
+        <h2>四、市场替代方案对比与五处临床高频认知误区纠偏机制</h2>
+        <span class="sec-note">填补“静态阅读—自由问答—机械刷题”之间的推演空白</span>
+      </div>
+
+      <!-- 竞品对比表 -->
+      <table>
+        <thead>
+          <tr>
+            <th class="tc" style="width: 18%;">学习工具形态</th>
+            <th class="tc" style="width: 24%;">优势与适用任务</th>
+            <th class="tc" style="width: 29%;">在医护核心课伴学中的局限</th>
+            <th class="tc" style="width: 29%;">本工作台的差异化补充价值</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lead">纸质教材与笔记</td>
+            <td>体系权威、概念严谨、符合大纲</td>
+            <td>静态文字与表格难以直观呈现192种血清学组合的动态窗口演变</td>
+            <td>将静态章节转化为可拨动的化验单条件开关与即时机制时间轴</td>
+          </tr>
+          <tr>
+            <td class="lead">通用大模型问答</td>
+            <td>开放追问、自然语言解释灵活</td>
+            <td>缺乏固定教材章节锚点、响应等待长、未与自测错因闭环联动</td>
+            <td>固定教材×指南双锚点边界，核心推演本地秒开，无缝衔接错题与变式</td>
+          </tr>
+          <tr>
+            <td class="lead">传统刷题题库App</td>
+            <td>题量大、适合考前机械刷题</td>
+            <td>重结果轻机制推演，答错无法直接跳回教材原文切片，易陷入“背答案”</td>
+            <td>逐选项拆解思维偏差，一键回溯薄弱教材切片并紧接独立变式巩固</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 五处临床误区纠偏 -->
+      <div class="card">
+        <div class="card-hd">
+          <span>前台显式内嵌的 5 处考场与临床高频认知误区对照（医学严谨性底座）</span>
+          <span class="sub">严格保留适用疾病与分级限定条件</span>
+        </div>
+        <div class="card-bd" style="padding: 5px 7px;">
+          <table>
+            <thead>
+              <tr>
+                <th class="tc" style="width: 23%;">高频易错口诀 / 误区</th>
+                <th class="tc" style="width: 49%;">教材与指南严谨界定（工作台显式纠偏要点）</th>
+                <th class="tc" style="width: 28%;">锚定权威来源依据</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="lead-left">① 小三阳 = 停止复制？</td>
+                <td><b>错误。</b>HBeAg阴性、抗-HBe阳性若伴HBV DNA阳性及ALT升高，需警惕前C/BCP区变异导致的<b>HBeAg阴性慢性乙型肝炎</b>，仍有活跃复制。</td>
+                <td>人卫《传染病学》第10版 + 2022慢乙肝防治指南</td>
+              </tr>
+              <tr>
+                <td class="lead-left">② 孤立抗-HBc+ = OBI？</td>
+                <td><b>错误。</b>可见于急性窗口期、既往感染恢复期等；确诊<b>隐匿性HBV感染（OBI）</b>必须核查血清和/或肝组织<b>HBV DNA</b>结果。</td>
+                <td>2022慢性乙型肝炎防治指南（OBI定义条款）</td>
+              </tr>
+              <tr>
+                <td class="lead-left">③ 抗-HBc IgM+ = 急性初感？</td>
+                <td><b>错误。</b>高滴度提示急性期，但<b>慢性乙肝急性发作（重度活动）</b>时抗-HBc IgM亦可呈阳性，须结合既往病史与动态滴度综合鉴别。</td>
+                <td>人卫《内科学》第10版 + 《传染病学》第10版</td>
+              </tr>
+              <tr>
+                <td class="lead-left">④ 脑病护理 = 长期绝对禁蛋白？</td>
+                <td><b>错误。</b>仅严重脑病/昏迷期可短暂限蛋白，长期禁蛋白反加重营养不良。一般参考目标<b>1.2–1.5 g/(kg·d)</b>（须按脑病分级与耐受个体化调整）。</td>
+                <td>人卫《内科护理学》第7版 + 2024肝性脑病指南</td>
+              </tr>
+              <tr>
+                <td class="lead-left">⑤ 2018与2024肝衰竭标准混用？</td>
+                <td><b>错误。</b>两版指南分期表述存在演进，讨论时须明确所依年份与分型条件（如PTA≤40%或INR≥1.5等核心红线），不可机械混套。</td>
+                <td>中华医学会 2018 / 2024 肝衰竭诊治指南</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>参赛团队：2的10次幂（杨哲、邱宇强、方子昊、江媛、张新成、白璐）｜指导教师：许雪花｜专家顾问：张会彦、沈世勇、孙鼎、刘婧</span>
+      <span class="pg-num">第 2 页 / 共 6 页</span>
+    </div>
+  </section>
+
+  <!-- ==================== 第 3 页：五步伴学闭环与双核心交互实景（图2、图3） ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="left-tag">2026“AI赋能·三旋翼驱动”旋创赛暨创业体验科创营 · 商业计划书</span>
+      <span class="right-tag">赛道一（03）《内科学·传染病学》数字伴学工作台</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-head">
+        <h2>五、解决方案与核心功能：五步伴学闭环（来源·交互·推演·作答·复盘同屏联动）</h2>
+        <span class="sec-note">内置“3分钟路演导览”，一键走通全闭环</span>
+      </div>
+
+      <!-- 五步闭环横排卡片 -->
+      <div class="grid-5">
+        <div class="card">
+          <div class="card-hd center">① 重点梳理·双锚点</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>五大考点图谱：</b>病原分型、五项动态、窗口与隐匿、肝衰竭、脑病护理。</li>
+              <li><b>双源定位：</b>3部教材+4部指南，随练习更新五维掌握度雷达。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd center">② 动态沙盘·192状态</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>多维开关：</b>五项阴阳+IgM/IgG+HBV DNA+12典型组合。</li>
+              <li><b>确定性判读：</b>192种组合全覆盖本地秒判或非典型兜底。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd center">③ 启发推演·三步卡</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>渐进拆解：</b>①线索二选一反问 → ②机制时间轴 → ③考场口诀。</li>
+              <li><b>双轨响应：</b>6组预设秒开 + 自定义问题在线深度追问。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd center">④ 靶向自测·A2/A3</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>10道原创题：</b>按执业考A2/A3情境命题，标注认知层级。</li>
+              <li><b>严格同步：</b>切考点时教材、推演与“下一道本考点”联动切换。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd center">⑤ 错因透视·变式巩固</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>逐选项复盘：</b>还原错选思维偏差，一键定位左栏薄弱切片。</li>
+              <li><b>防背题闭环：</b>10道独立预置变式 + 在线实时重命新题。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 图 2：动态沙盘与三步启发式临床推演 -->
+      <div class="figure-wrap">
+        <div class="figure-card">
+          <img src="assets/fig2_sandbox.png" style="height: 92mm;" alt="窗口期三步临床推演与靶向题同步实景" />
+          <div class="figure-caption">图2 窗口期三步推演实景：选中“窗口与隐匿”考点后，中栏展开线索反问与机制拆解，右栏同步呈现A2情境题</div>
+        </div>
+      </div>
+
+      <!-- 图 3：错因透视复盘与教材切片回溯 -->
+      <div class="figure-wrap">
+        <div class="figure-card">
+          <img src="assets/fig3_diagnosis.png" style="height: 97mm;" alt="错因透视复盘与定位薄弱教材切片实景" />
+          <div class="figure-caption">图3 错因透视与教材回溯闭环：选错后还原思维偏差，一键定位左栏薄弱教材切片并保留作答状态，无缝衔接标准变式</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>参赛团队：2的10次幂（杨哲、邱宇强、方子昊、江媛、张新成、白璐）｜指导教师：许雪花｜专家顾问：张会彦、沈世勇、孙鼎、刘婧</span>
+      <span class="pg-num">第 3 页 / 共 6 页</span>
+    </div>
+  </section>
+
+  <!-- ==================== 第 4 页：双轨技术架构、护理考点联动实景（图4）与产品内测迭代闭环 ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="left-tag">2026“AI赋能·三旋翼驱动”旋创赛暨创业体验科创营 · 商业计划书</span>
+      <span class="right-tag">赛道一（03）《内科学·传染病学》数字伴学工作台</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-head">
+        <h2>六、技术路径与工程创新：确定性预置底座 + 主备AI网关容灾</h2>
+        <span class="sec-note">Node.js 22 同源零依赖 · 密钥后端隔离 · requestSeq 并发安全</span>
+      </div>
+
+      <!-- 矢量系统架构图 -->
+      <div class="arch-box">
+        <div class="arch-col">
+          <h4>① 前端三栏交互层（全本地组件）</h4>
+          <ul>
+            <li><b>本地零阻塞栈：</b>Alpine.js 3.14 + Tailwind 3.4 + Chart.js 4.4 + Mermaid 11.4（经SHA256校验本地化，不依赖外部CDN）。</li>
+            <li><b>192状态引擎：</b>五项布尔×IgM/IgG×DNA全组合毫秒级判读。</li>
+            <li><b>并发安全：</b><code>requestSeq</code> 递增令牌隔离慢请求，防止旧响应覆盖新选考点或新题。</li>
+          </ul>
+        </div>
+        <div class="arch-arrow">⇄</div>
+        <div class="arch-col">
+          <h4>② Node.js 22 同源服务与解耦知识库</h4>
+          <ul>
+            <li><b>零依赖服务（server.mjs）：</b>内置 Host/Origin 白名单、请求体大小限制、JSON校验与并发限流。</li>
+            <li><b>解耦知识底座（knowledge_base.json）：</b>独立维护5大考点、双锚点、12组合、6推演、10+10题与逐选项复盘。</li>
+            <li><b>全量自测：</b><code>npm run check</code> 与 <code>integration.mjs</code> 沙箱测试全通过。</li>
+          </ul>
+        </div>
+        <div class="arch-arrow">⇄</div>
+        <div class="arch-col">
+          <h4>③ 异构双网关容灾与标准插件协同</h4>
+          <ul>
+            <li><b>异构双网关容灾：</b>主力采用低延迟轻量化模型保障秒级响应，异常自动切换跨平台异构模型热备，双败回退本地课程兜底；按真实访客独立限流。</li>
+            <li><b>协作与插件赋能：</b>结合 WorkBuddy 排查界面隐患；内置标准 OpenAPI 工具规范，支持外部课程智能体即插即用调用。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 图 4：护理学考点三栏同步联动 -->
+      <div class="figure-wrap">
+        <div class="figure-card">
+          <img src="assets/fig4_nursing_sync.png" style="height: 71mm;" alt="肝性脑病护理考点三栏同步联动实景" />
+          <div class="figure-caption">图4 医护多考点无缝联动：切换第5考点“肝性脑病诱因与护理禁忌”，中栏同步展示避坑结论，右栏同步切换护理专项题</div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2>七、产品内测检验、关键体验洞察与迭代闭环</h2>
+        <span class="sec-note">可用性内测与工程自检双驱动 · 问题逐项转化为迭代排期</span>
+      </div>
+
+      <!-- 体验痛点与迭代闭环表 -->
+      <table>
+        <thead>
+          <tr>
+            <th class="tc" style="width: 17%;">体验洞察维度</th>
+            <th class="tc" style="width: 31%;">内测发现的真实使用障碍</th>
+            <th class="tc" style="width: 26%;">工作台当前已落地支撑</th>
+            <th class="tc" style="width: 26%;">下一阶段迭代与验证计划</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lead">防背答案与<br/>条件迁移</td>
+            <td>单看推演解析能顺畅理清逻辑，但换一组限制条件独立作答时仍易拿不准，刷题久了容易记住选项位置。</td>
+            <td>每道标准题配备独立预置变式（共10+10题），并支持针对当前考点在线实时重命新题。</td>
+            <td>扩充多限制条件合成临床病例库，并结合医学课程班级开展前后测迁移率检验。</td>
+          </tr>
+          <tr>
+            <td class="lead">英文缩写与<br/>术语门槛</td>
+            <td>HBsAg、Anti-HBc、OBI、BCAA等专业英文缩写密集出现，初学或跨专业用户在阅读时易出现理解卡顿。</td>
+            <td>动态沙盘开关均已附带中文全称，左栏双锚点切片提供核心标志物与临床概念释义。</td>
+            <td>上线<b>“英文缩写即点解释小弹窗”</b>（列为近期第1优先级），实现零跳转即时查义。</td>
+          </tr>
+          <tr>
+            <td class="lead">首次进入与<br/>动线引导</td>
+            <td>学科基础薄弱者初次面对高密度三栏工作台时，容易先各自点看零散卡片而未能完整走完单个考点闭环。</td>
+            <td>内置<b>“3分钟路演导览”</b>按五步顺序高亮定位模块，顶部实时展示当前考点与同步状态。</td>
+            <td>强化首次访问的新手引导动线与“第一步看哪里”提示，缩短首屏认知适应时间。</td>
+          </tr>
+          <tr>
+            <td class="lead">错题保持与<br/>间隔复习</td>
+            <td>即时查看逐选项错因复盘并做对变式题，不代表隔一段时间后遇到跨考点综合题仍能稳定做对。</td>
+            <td>实现逐选项错选思维还原、一键回溯左栏薄弱教材切片并保留当前答题与作答状态。</td>
+            <td>开发<b>“错题间隔穿插复习队列”</b>，在后续练习中按遗忘节奏自动穿插回访错题考点。</td>
+          </tr>
+          <tr>
+            <td class="lead">多栏滚动与<br/>移动端适配</td>
+            <td>桌面端左中右三栏各自独立滚动需短暂适应；手机端单列排列时上下翻页较长，定位步骤不够醒目。</td>
+            <td>已完成响应式小屏纵向重排与“定位教材切片”自动滚动聚焦，保障桌面与手机均可访问。</td>
+            <td>新增当前学习进度悬浮提示与移动端折叠面板，减少小屏来回翻页操作。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="notice-box">
+        <b>验证边界与实证推进说明：</b>现阶段已完成校内跨专业可用性内测与工程自检（<code>npm run check</code> 与 <code>integration.mjs</code> 全量通过），重点保障交互流畅度、三栏联动一致性与零等待稳定性；后续将在医护顾问指导下，面向临床医学、护理及康养班级开展小班对照试用与内容抽检。
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>参赛团队：2的10次幂（杨哲、邱宇强、方子昊、江媛、张新成、白璐）｜指导教师：许雪花｜专家顾问：张会彦、沈世勇、孙鼎、刘婧</span>
+      <span class="pg-num">第 4 页 / 共 6 页</span>
+    </div>
+  </section>
+
+  <!-- ==================== 第 5 页：商业化路径（B2B2C）、商业画布与科创营行动计划 ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="left-tag">2026“AI赋能·三旋翼驱动”旋创赛暨创业体验科创营 · 商业计划书</span>
+      <span class="right-tag">赛道一（03）《内科学·传染病学》数字伴学工作台</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-head">
+        <h2>八、商业化路径与落地计划：怎样商业化？（从单模块标杆到平台生态）</h2>
+        <span class="sec-note">知识库与推演引擎解耦 · 低成本跨章节复制</span>
+      </div>
+
+      <!-- 商业化三阶段演进图 -->
+      <div class="roadmap-flow">
+        <div class="rm-step">
+          <div class="rm-tag">阶段一 · 1—3个月（0→1）</div>
+          <div class="rm-title">校内教研标杆试点</div>
+          <div class="rm-desc">依托解耦知识库验证迁移率<br/>50—100名医护/康养学生实测</div>
+        </div>
+        <div class="rm-arrow">→</div>
+        <div class="rm-step">
+          <div class="rm-tag">阶段二 · 3—6个月（1→N）</div>
+          <div class="rm-title">高难章节伴学插件矩阵</div>
+          <div class="rm-desc">横向复制至心衰/呼衰/血气分析<br/>面向医学院校教研室模块化采购</div>
+        </div>
+        <div class="rm-arrow">→</div>
+        <div class="rm-step">
+          <div class="rm-tag">阶段三 · 6—12个月（生态协同）</div>
+          <div class="rm-title">智慧树平台与数字教材</div>
+          <div class="rm-desc">B2B平台插件授权 + 新形态教材<br/>叠加B2C执业考前靶向冲刺包</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bd">
+          <ul>
+            <li><b>可复制的商业化技术前提：</b>本项目将课程内容（<code>data/knowledge_base.json</code>）与前端三步推演、错因回溯引擎完全解耦。扩展至医学/护理其他高频难点章节（如心衰分级、呼吸衰竭血气分析、酸碱失衡沙盘），仅需按标准 JSON Schema 注入教材×指南锚点与状态判读规则，<b>无需重写前后端架构，边际拓展成本极低</b>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 三阶段商业化表格 -->
+      <table>
+        <thead>
+          <tr>
+            <th class="tc" style="width: 19%;">商业化阶段</th>
+            <th class="tc" style="width: 27%;">核心目标与产品形态</th>
+            <th class="tc" style="width: 27%;">目标客户与合作渠道</th>
+            <th class="tc" style="width: 27%;">价值兑现与收益模式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lead">阶段一（0 → 1）<br/>校内教研标杆试点<br/>（1—3个月）</td>
+            <td>打磨“病毒性肝炎血清学与护理”标杆样板，完成50—100名医护及养老服务管理学生小班前后测对照验证。</td>
+            <td>上海健康医学院、本校养老服务管理专业及合作医学院校专业课任课教师、教研室。</td>
+            <td><b>种子验证与教研共建：</b>联合申报高校教学改革课题、沉淀示范教学案例，验证学习迁移率与内容维护成本。</td>
+          </tr>
+          <tr>
+            <td class="lead">阶段二（1 → N）<br/>高难章节交互伴学包<br/>（3—6个月）</td>
+            <td>横向复制至《传染病学》《内科学》《内科护理学》10—15个高频易混难点（心衰、呼衰、血气分析、重症护理等）。</td>
+            <td>医学院校、护理学院、高职康养专业教研室（作为实验课/理论课配套数字实训插件）。</td>
+            <td><b>B2B院校模块采购：</b>按课程包或年度教学授权向院系教研室提供“动态沙盘+临床推演”交互伴学系统。</td>
+          </tr>
+          <tr>
+            <td class="lead">阶段三（生态协同）<br/>智慧树平台与数字教材<br/>（6—12个月）</td>
+            <td>遵循标准 OpenAPI 工具规范（已备 <code>openapi-skill.json</code>），支持第三方课程智能体热插拔调用，将沙盘组件嵌入高校精品慕课与新形态数字教材。</td>
+            <td><b>智慧树（赛道一合作企业）</b>大健康课程生态、人民卫生出版社等医学数字教材出版平台。（注：当前尚未接入智慧树数据，属后续对接计划）</td>
+            <td><b>B2B2C混合商业模式：</b><br/>① B2B平台交互组件授权/课程建设分成；<br/>② B2C医护执业考前靶向冲刺增值服务。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 商业模式核心画布 -->
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-hd center">核心价值主张与竞争壁垒</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>权威防幻觉：</b>人卫教材章节×学会指南条款双锚点，每道题可一键回溯原文切片。</li>
+              <li><b>极速强交互：</b>192种化验单状态本地毫秒级判读，主备AI网关容灾不中断教学。</li>
+              <li><b>医工护交叉：</b>校内工程+设计+管理团队联合龙华医院、上海健康医学院专家把关。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd center">成本结构（轻资产高毛利）</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>算力成本极低：</b>约85%高频沙盘与典型推演由本地确定性知识库承载（零Token消耗）；其余15%在线推演采用低延迟轻量化模型，单班并发边际成本可控。</li>
+              <li><b>内容审校可控：</b>依托结构化模板由医护专业顾问抽检复核，单模块维护轻量可控。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd center">收入来源（多元可持续）</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>B2B 课程插件授权：</b>面向高校教研室与智慧树知识图谱课程提供交互沙盘组件包。</li>
+              <li><b>新形态教材配套：</b>为数字教材提供“扫码即练”章节动态沙盘定制开发。</li>
+              <li><b>B2C 考前冲刺包：</b>执业医/护考A2/A3高频易混模块靶向训练与AI深度错因诊断。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2>九、进入创业体验科创营后的行动计划与专家智能体分身协同方案</h2>
+        <span class="sec-note">任务可执行 · 指标可观测 · 节点可验收</span>
+      </div>
+
+      <!-- 科创营行动计划 -->
+      <table>
+        <thead>
+          <tr>
+            <th class="tc" style="width: 18%;">行动阶段</th>
+            <th class="tc" style="width: 36%;">核心迭代与落地任务</th>
+            <th class="tc" style="width: 24%;">专家智能体 & 导师协同</th>
+            <th class="tc" style="width: 22%;">可量化验收指标（KPI）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lead">近期行动<br/>第1—2周<br/>体验迭代闭环</td>
+            <td>逐条落实可用性内测清单：①上线<b>英文缩写即点解释小弹窗</b>；②实现<b>错题间隔穿插复习队列</b>；③强化首屏新手引导与手机端折叠进度提示；④扩充多限制条件合成病例。</td>
+            <td>调用赛事<b>【设计专家智能体】</b>优化卡片层级与移动端触控动线；调用<b>【工程专家智能体】</b>审查间隔复习状态机。</td>
+            <td>5项体验优化项100%上线闭环；标准题+变式扩充至40道；移动端首屏操作步数减少30%。</td>
+          </tr>
+          <tr>
+            <td class="lead">中期行动<br/>第1—2个月<br/>医学抽检实测</td>
+            <td>联合医学与护理专家顾问开展题库与错因解析专业抽检；在本校养老服务管理及上海健康医学院合作班级开展<b>目标专业学生小班试用与前后测对照实验</b>。</td>
+            <td>邀请<b>刘婧老师（上海健康医学院）、孙鼎医生（龙华医院）</b>开展医学复核；调用<b>【管理专家智能体】</b>设计前后测问卷与MVP实验。</td>
+            <td>完成≥50名医护/健康相关专业学生实测；形成前测-后测错题迁移率与教师评价报告。</td>
+          </tr>
+          <tr>
+            <td class="lead">远期行动<br/>第3—6个月<br/>企业对接扩展</td>
+            <td>与<b>智慧树赛道导师</b>深入沟通，厘清企业实际课程场景、插件嵌入接口规范、运行条件与验收标准；横向扩展内科学、护理学3—5个新章节沙盘。</td>
+            <td>工程×设计×管理三旋翼按企业交付标准协同开发，完成从独立演示网站向平台级标准课程插件的转化。</td>
+            <td>交付3—5个核心章节交互伴学包；跑通智慧树/院校课程试点接入并形成正式验收报告。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-footer">
+      <span>参赛团队：2的10次幂（杨哲、邱宇强、方子昊、江媛、张新成、白璐）｜指导教师：许雪花｜专家顾问：张会彦、沈世勇、孙鼎、刘婧</span>
+      <span class="pg-num">第 5 页 / 共 6 页</span>
+    </div>
+  </section>
+
+  <!-- ==================== 第 6 页：团队组成、三旋翼分工、工程协作图（图5）与合规声明 ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <span class="left-tag">2026“AI赋能·三旋翼驱动”旋创赛暨创业体验科创营 · 商业计划书</span>
+      <span class="right-tag">赛道一（03）《内科学·传染病学》数字伴学工作台</span>
+    </div>
+
+    <div class="page-body">
+      <div class="sec-head">
+        <h2>十、团队组成、“工程×设计×管理”三旋翼分工与医工学术支撑</h2>
+        <span class="sec-note">数理与统计学院 × 设计学院 × 管理学院跨学科协同</span>
+      </div>
+
+      <!-- 指导教师与顾问团 -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd center">指导教师与校内专家顾问</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>指导教师：</b>许雪花 讲师（上海工程技术大学 设计学院）—— 指导交互视觉规范、信息层级与设计思维落地。</li>
+              <li><b>校内顾问：</b>张会彦、沈世勇（上海工程技术大学）—— 指导系统工程架构、数据分析与跨学科创新方法。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd center">临床医学与护理学专业顾问团</div>
+          <div class="card-bd">
+            <ul>
+              <li><b>临床医学顾问：</b>孙鼎 医生（上海中医药大学附属龙华医院）—— 指导肝炎血清学判读逻辑、指南条款对齐与安全边界。</li>
+              <li><b>护理与健康顾问：</b>刘婧 老师（上海健康医学院）—— 指导护理学课程痛点对齐、脑病护理禁忌与院校试用规划。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 团队成员分工表 -->
+      <table>
+        <thead>
+          <tr>
+            <th class="tc" style="width: 13%;">姓名</th>
+            <th class="tc" style="width: 26%;">学院 / 专业 / 年级</th>
+            <th class="tc" style="width: 15%;">三旋翼角色</th>
+            <th class="tc" style="width: 46%;">在本项目中的核心职责与相关能力经验</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lead">杨　哲<br/>（队长）</td>
+            <td class="tc">数理与统计学院<br/>光学工程 · 研三（M440224101）</td>
+            <td class="lead">工程翼 / 架构</td>
+            <td>负责系统整体架构、Node.js全栈开发、主备AI网关容灾、<code>requestSeq</code>并发隔离及双锚点知识库工程整合；具备全栈Web与智能体工程经验。</td>
+          </tr>
+          <tr>
+            <td class="lead">邱宇强</td>
+            <td class="tc">数理与统计学院<br/>光学工程 · 研三</td>
+            <td class="lead">工程翼 / 核验</td>
+            <td>负责课程痛点调研、乙肝血清学192种布尔/分型/核酸状态判读规则核验、自动化检查脚本（<code>check-kb.mjs</code>）与系统集成测试分析。</td>
+          </tr>
+          <tr>
+            <td class="lead">方子昊</td>
+            <td class="tc">数理与统计学院<br/>数据计算及应用 · 大四</td>
+            <td class="lead">工程翼 / 数据</td>
+            <td>负责10道A2/A3临床情境标准命题与10道独立变式数据结构构建、逐选项错因分类映射、五维掌握度雷达算法与试用数据统计分析。</td>
+          </tr>
+          <tr>
+            <td class="lead">江　媛</td>
+            <td class="tc">设计学院<br/>数媒与影像数字化 · 研二</td>
+            <td class="lead">设计翼 / 交互</td>
+            <td>负责工作台高密度三栏视觉规范、血清学动态沙盘交互状态设计、错因回溯高亮动效及第三轮易拉宝展示版面视觉设计。</td>
+          </tr>
+          <tr>
+            <td class="lead">张新成</td>
+            <td class="tc">设计学院<br/>数媒与影像数字化 · 研二</td>
+            <td class="lead">设计翼 / 视效</td>
+            <td>负责“3分钟路演导览”交互动线设计、五大考点知识关系图与机制时间轴可视化呈现、168.6秒演示视频编导与制作。</td>
+          </tr>
+          <tr>
+            <td class="lead">白　璐</td>
+            <td class="tc">管理学院<br/>养老服务管理 · 大三</td>
+            <td class="lead">管理翼 / 运营</td>
+            <td>结合护理与健康管理专业背景，负责《内科护理学》考点与临床护理场景对齐、校内真实用户试用组织、医疗伦理合规复核与商业化规划。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 168字团队简介 -->
+      <div class="card">
+        <div class="card-hd">
+          <span>团队简介（168字）</span>
+          <span class="sub">数理 × 设计 × 管理 跨院协同</span>
+        </div>
+        <div class="card-bd" style="padding: 6px 10px; font-size: 7.85pt;">
+          <p class="prose">
+            “2的10次幂”是由数理与统计学院、设计学院、管理学院6名本硕学生组成的“三旋翼”跨学科团队。<b>工程翼</b>具备全栈Web开发、主备AI网关容灾与结构化知识工程能力；<b>设计翼</b>深耕数字媒体交互与高密度医学信息可视化；<b>管理翼</b>具备养老服务与护理管理专业背景，保障医护课程场景贴合度与伦理边界。团队在医工专家顾问指导下，坚持“来源可核查、交互零等待、迭代有实据”，致力于打造真正懂医护学生的AI学习搭子。
+          </p>
+        </div>
+      </div>
+
+      <!-- 图 5：WorkBuddy 智能体辅助工程排查与界面迭代实证 -->
+      <div class="figure-wrap">
+        <div class="figure-card">
+          <img src="assets/fig5_team_collab.png" style="height: 75mm;" alt="WorkBuddy辅助前端健壮性排查与界面演进实景" />
+          <div class="figure-caption">图5 AI赋能开发协作实证：利用 WorkBuddy 排查前端容错与Cloudflare隧道限流等6项隐患，驱动三栏工作台演进</div>
+        </div>
+      </div>
+
+      <!-- 合规与医疗边界声明 -->
+      <div class="notice-box">
+        <b>健康数据脱敏与非临床医疗建议合规声明：</b><br/>
+        1. <b>隐私与数据脱敏：</b>本工作台全部病例、题干与化验单均为原创合成教学情境，严禁用户输入或上传任何真实患者个人隐私数据。<br/>
+        2. <b>严守医学教学边界：</b>知识库严格溯源至人民卫生出版社规划教材及中华医学会公开指南（如肝性脑病蛋白质参考 1.2–1.5 g/(kg·d) 等均保留疾病与分级适用限定），仅供高校专业课程伴学与考前训练，<b>不构成任何临床医疗诊断、处方或个人治疗建议</b>。
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>参赛团队：2的10次幂（杨哲、邱宇强、方子昊、江媛、张新成、白璐）｜指导教师：许雪花｜专家顾问：张会彦、沈世勇、孙鼎、刘婧</span>
+      <span class="pg-num">第 6 页 / 共 6 页</span>
+    </div>
+  </section>
+
+</body>
+</html>

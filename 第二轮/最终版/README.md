@@ -28,7 +28,7 @@ npm run check
 node scripts/integration.mjs
 ```
 
-默认127.0.0.1:24188；在线功能配置BUDDY_API_BASE、BUDDY_API_KEY、BUDDY_MODEL与可选BUDDY_API_FALLBACK。Base已含/v1，后端只追加/chat/completions。密钥不进入前端。
+默认127.0.0.1:24188；在线功能配置BUDDY_API_BASE、BUDDY_API_KEY、BUDDY_MODEL与可选BUDDY_API_FALLBACK、BUDDY_API_FALLBACK_KEY、BUDDY_API_FALLBACK_MODEL。Base已含/v1，后端只追加/chat/completions。密钥不进入前端。
 
 集成检查使用独立反馈文件与模拟网关；运行时需24188空闲，不会把测试评价写进真实数据库。
 

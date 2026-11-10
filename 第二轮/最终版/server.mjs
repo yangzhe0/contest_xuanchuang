@@ -16,7 +16,13 @@ const origin=process.env.PUBLIC_ORIGIN||process.env.BUDDY_PUBLIC_ORIGIN||'https:
 if(origin!=='https://study3.zheoi.com') throw new Error('Project public origin mismatch');
 const origins=new Set([origin,'https://study3-api.zheoi.com','https://study3-origin.zheoi.com',`http://localhost:${PORT}`,`http://127.0.0.1:${PORT}`]);
 const hosts=new Set([new URL(origin).host,'study3-api.zheoi.com','study3-origin.zheoi.com',`localhost:${PORT}`,`127.0.0.1:${PORT}`]);
-const gateways=[process.env.BUDDY_API_BASE,process.env.BUDDY_API_FALLBACK].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i);
+const primaryModel=process.env.BUDDY_MODEL||'gemini-3.8-flash-low';
+const fallbackKey=process.env.BUDDY_API_FALLBACK_KEY||process.env.BUDDY_FALLBACK_KEY||process.env.BUDDY_API_KEY;
+const fallbackModel=process.env.BUDDY_API_FALLBACK_MODEL||process.env.BUDDY_FALLBACK_MODEL||primaryModel;
+const gateways=[
+  process.env.BUDDY_API_BASE&&process.env.BUDDY_API_KEY?{role:'primary',base:process.env.BUDDY_API_BASE,key:process.env.BUDDY_API_KEY,model:primaryModel}:null,
+  process.env.BUDDY_API_FALLBACK&&fallbackKey?{role:'fallback',base:process.env.BUDDY_API_FALLBACK,key:fallbackKey,model:fallbackModel}:null
+].filter(Boolean).filter((g,i,a)=>a.findIndex(x=>x.base===g.base&&x.key===g.key&&x.model===g.model)===i);
 let active=0;
 const rate=new Map(),cache=new Map();
 const modelStatus={lastSuccess:null,lastGateway:null,failures:0,lastFailure:null};
@@ -35,18 +41,18 @@ function allowedOutput(x){return !banned.test(JSON.stringify(x));}
 function sanitizeQuiz(q,topic){if(!validQuiz(q)||q.topicId!==topic.id)throw new Error('schema');return {...q,id:'g-'+randomUUID(),type:'A2',anchor:topic.id,sourceIds:topic.sourceIds,textbookAnchors:topic.textbookAnchors,guidelineAnchors:topic.guidelineAnchors,cognitiveLevel:'临床综合应用',provenance:'原创合成教学命题'};}
 function parseJSON(s){if(typeof s!=='string')throw new Error('json');const cleaned=s.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');try{return JSON.parse(cleaned);}catch{}const start=cleaned.indexOf('{'),end=cleaned.lastIndexOf('}');if(start<0)throw new Error('json');return JSON.parse(cleaned.slice(start,end+1));}
 async function completion(payload,validator){
-  if(!process.env.BUDDY_API_KEY||!gateways.length)throw new Error('unconfigured');
-  for(let i=0;i<gateways.length;i++){
+  if(!gateways.length)throw new Error('unconfigured');
+  for(const gw of gateways){
     let phase='connection';
     try{
-      const r=await fetch(gateways[i].replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.BUDDY_API_KEY},body:JSON.stringify({model:process.env.BUDDY_MODEL||'gemini-3.8-flash-high',temperature:0.35,max_tokens:2200,response_format:{type:'json_object'},messages:[{role:'system',content:system+' 输出简洁：题干不超过150字，解析不超过180字，每条错因不超过70字；推演各步正文不超过180字。'},{role:'user',content:JSON.stringify(payload)}]}),signal:AbortSignal.timeout(Number(process.env.BUDDY_TIMEOUT_MS||40000))});
+      const r=await fetch(gw.base.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+gw.key},body:JSON.stringify({model:gw.model,temperature:0.35,max_tokens:2200,response_format:{type:'json_object'},messages:[{role:'system',content:system+' 输出简洁：题干不超过150字，解析不超过180字，每条错因不超过70字；推演各步正文不超过180字。'},{role:'user',content:JSON.stringify(payload)}]}),signal:AbortSignal.timeout(Number(process.env.BUDDY_TIMEOUT_MS||40000))});
       phase='http-'+r.status;if(!r.ok)throw new Error('upstream');
       phase='json';const d=await r.json(),value=parseJSON(d.choices?.[0]?.message?.content);
       if(value&&typeof value==='object'){if(value.errorTag)value.errorTag=normalizeTag(value.errorTag);if(value.tag)value.tag=normalizeTag(value.tag);}
       phase='wording';if(!allowedOutput(value))throw new Error('wording');
       phase='schema';if(!validator(value))throw new Error('schema');
-      modelStatus.lastSuccess=new Date().toISOString();modelStatus.lastGateway=i===0?'primary':'fallback';
-      return {value,gateway:modelStatus.lastGateway};
+      modelStatus.lastSuccess=new Date().toISOString();modelStatus.lastGateway=gw.role;
+      return {value,gateway:gw.role};
     }catch(e){modelStatus.failures++;modelStatus.lastFailure=e.name==='TimeoutError'?'timeout':phase;} // Never log upstream bodies, request content or credentials.
   }
   throw new Error('unavailable');
@@ -96,6 +102,7 @@ const files={'/':'public/index.html','/index.html':'public/index.html','/app.js'
 async function registerFiles(folder,prefix){for(const entry of await readdir(path.join(root,folder),{withFileTypes:true}).catch(()=>[])){if(entry.isFile()&&/^[a-zA-Z0-9_.-]+\.(js|css|json|txt|jpg|png|svg)$/.test(entry.name))files[prefix+entry.name]=folder+'/'+entry.name;}}
 await registerFiles('public/vendor','/vendor/');
 const assetCache=new Map();
+function clientIp(req){const remote=req.socket.remoteAddress||'';if(remote==='127.0.0.1'||remote==='::1'||remote==='::ffff:127.0.0.1'){const cf=String(req.headers['cf-connecting-ip']||'').trim();if(cf)return cf.slice(0,64);const xff=String(req.headers['x-forwarded-for']||'').split(',')[0].trim();if(xff)return xff.slice(0,64);}return remote||'unknown';}
 const server=http.createServer(async(req,res)=>{
   try{
     if(!hosts.has((req.headers.host||'').toLowerCase()))return send(res,403,{error:'Host不被允许'});
@@ -104,7 +111,7 @@ const server=http.createServer(async(req,res)=>{
     res.setHeader('Vary','Origin');
     const url=new URL(req.url,origin),p=url.pathname;
     if(req.method==='OPTIONS')return send(res,204,'',{'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'});
-    if(p==='/api/health'&&req.method==='GET')return send(res,200,{ok:true,project:'旋创赛3',version:kb.version,modelConfigured:!!process.env.BUDDY_API_KEY&&gateways.length>0,modelStatus});
+    if(p==='/api/health'&&req.method==='GET')return send(res,200,{ok:true,project:'旋创赛3',version:kb.version,modelConfigured:gateways.length>0,modelStatus});
     if(p==='/api/knowledge'&&req.method==='GET')return send(res,200,kb);
     if(p==='/api/feedback/export'&&req.method==='GET'){
       if(!feedback.authorized(req))return send(res,401,{error:'导出需要反馈管理码；普通试用无需管理码'});
@@ -115,7 +122,7 @@ const server=http.createServer(async(req,res)=>{
       if(req.method!=='POST')return send(res,405,{error:'请使用POST'},{Allow:'POST'});
       if(req.headers['sec-fetch-site']==='cross-site')return send(res,403,{error:'不允许跨站请求'});
       if(!String(req.headers['content-type']||'').includes('application/json'))return send(res,415,{error:'请使用application/json'});
-      const ip=req.socket.remoteAddress;const now=Date.now(),r=rate.get(ip)||{count:0,start:now};if(now-r.start>60000){r.count=0;r.start=now;}if(++r.count>60)return send(res,429,{error:'练习请求较密，请稍后重试'});rate.set(ip,r);
+      const ip=clientIp(req);const now=Date.now(),r=rate.get(ip)||{count:0,start:now};if(now-r.start>60000){r.count=0;r.start=now;}if(++r.count>60)return send(res,429,{error:'练习请求较密，请稍后重试'});rate.set(ip,r);
       if(rate.size>5000)for(const [k,v]of rate)if(now-v.start>60000)rate.delete(k);
       const b=await body(req),key=createHash('sha256').update(p+JSON.stringify(b)).digest('hex'),cached=cache.get(key);
       if(p==='/api/feedback')return send(res,201,await feedback.submit(b));

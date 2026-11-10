@@ -8,11 +8,11 @@ const feedbackFile=fileURLToPath(new URL('../.server/test-feedback-'+Date.now()+
 const kb=JSON.parse(await readFile(new URL('../data/knowledge_base.json',import.meta.url),'utf8'));
 const {makeSteps}=await import('../public/serology.js');
 let primaryCalls=0,fallbackCalls=0,behavior='live',child;
-const primary=http.createServer((req,res)=>{primaryCalls++;res.writeHead(503);res.end('{}');});
+const primary=http.createServer(async(req,res)=>{primaryCalls++;let raw='';for await(const b of req)raw+=b;assert.equal(req.headers.authorization,'Bearer test-only-not-a-real-key');assert.equal(JSON.parse(raw).model,'test-model');res.writeHead(503);res.end('{}');});
 const fallback=http.createServer(async(req,res)=>{
  fallbackCalls++;let raw='';for await(const b of req)raw+=b;
- assert.equal(req.url,'/v1/chat/completions');assert.equal(req.headers.authorization,'Bearer test-only-not-a-real-key');
- const request=JSON.parse(raw);assert.equal(request.model,'test-model');
+ assert.equal(req.url,'/v1/chat/completions');assert.equal(req.headers.authorization,'Bearer test-fallback-key-not-real');
+ const request=JSON.parse(raw);assert.equal(request.model,'test-fallback-model');
  if(behavior==='fail'){res.writeHead(502);res.end('{}');return;}
  const p=JSON.parse(request.messages[1].content);let output;
  if(p.task.includes('3步'))output=makeSteps(kb.topics[2],null,{});
@@ -29,7 +29,7 @@ const post=async(p,b,headers={})=>fetch(url+p,{method:'POST',headers:{'Content-T
 const hostStatus=host=>new Promise((resolve,reject)=>{const req=http.get(url,{headers:{host}},res=>{res.resume();resolve(res.statusCode);});req.on('error',reject);});
 try{
  try{await fetch(url+'/api/health');throw Error('Local port 24188 is already occupied; stop local preview before integration test');}catch(e){if(e.message.includes('occupied'))throw e;}
- child=spawn(process.execPath,['server.mjs'],{cwd:new URL('..',import.meta.url),env:{...process.env,PORT:'24188',HOST:'127.0.0.1',PUBLIC_ORIGIN:'https://study3.zheoi.com',FEEDBACK_FILE:feedbackFile,FEEDBACK_EXPORT_KEY:'test-export-key-not-real',BUDDY_API_BASE:`http://127.0.0.1:${primary.address().port}/v1`,BUDDY_API_FALLBACK:`http://127.0.0.1:${fallback.address().port}/v1`,BUDDY_API_KEY:'test-only-not-a-real-key',BUDDY_MODEL:'test-model',BUDDY_TIMEOUT_MS:'1500'},stdio:['ignore','ignore','inherit']});
+ child=spawn(process.execPath,['server.mjs'],{cwd:new URL('..',import.meta.url),env:{...process.env,PORT:'24188',HOST:'127.0.0.1',PUBLIC_ORIGIN:'https://study3.zheoi.com',FEEDBACK_FILE:feedbackFile,FEEDBACK_EXPORT_KEY:'test-export-key-not-real',BUDDY_API_BASE:`http://127.0.0.1:${primary.address().port}/v1`,BUDDY_API_FALLBACK:`http://127.0.0.1:${fallback.address().port}/v1`,BUDDY_API_KEY:'test-only-not-a-real-key',BUDDY_API_FALLBACK_KEY:'test-fallback-key-not-real',BUDDY_MODEL:'test-model',BUDDY_API_FALLBACK_MODEL:'test-fallback-model',BUDDY_TIMEOUT_MS:'1500'},stdio:['ignore','ignore','inherit']});
  let ready=false;for(let i=0;i<50;i++){try{if((await fetch(url+'/api/health')).ok){ready=true;break;}}catch{}await delay(100);}assert(ready,'server ready');
  assert.equal(await hostStatus('evil.example'),403);
  assert.equal((await post('/api/sandbox-explain',{state},{Origin:'https://evil.example'})).status,403);
@@ -50,7 +50,10 @@ try{
  behavior='banned';const ban=await(await post('/api/sandbox-explain',{state,question:'禁词验证'})).json();assert.equal(ban.mode,'local');
  behavior='fail';const fail=await(await post('/api/generate-quiz',{topicId:'failure'})).json();assert.equal(fail.mode,'local');
  const vf=await(await post('/api/diagnose-error',{quizId:'q1',selected:0,variant:true})).json();assert.equal(vf.mode,'local');assert(vf.quiz.variantKind);
- const health=await(await fetch(url+'/api/health')).text();assert(!health.includes('test-only-not-a-real-key'));assert(!health.includes('127.0.0.1:'));
+ const health=await(await fetch(url+'/api/health')).text();assert(!health.includes('test-only-not-a-real-key'));assert(!health.includes('test-fallback-key-not-real'));assert(!health.includes('127.0.0.1:'));
+ for(let n=0;n<60;n++)assert.equal((await post('/api/sandbox-explain',{state,topicId:'window'},{'cf-connecting-ip':'198.51.100.10'})).status,200);
+ assert.equal((await post('/api/sandbox-explain',{state,topicId:'window'},{'cf-connecting-ip':'198.51.100.10'})).status,429);
+ assert.equal((await post('/api/sandbox-explain',{state,topicId:'window'},{'cf-connecting-ip':'198.51.100.20'})).status,200);
  const fixture={major:'集成测试专业',grade:'测试年级',alias:'T01',modules:['血清学沙盘'],rating:4,comments:'仅隔离测试数据，不是实际用户反馈。',suggestions:'验证并发保存。',consent:true};
  assert.equal((await post('/api/feedback',{...fixture,consent:false})).status,400);assert.equal((await post('/api/feedback',{...fixture,alias:'123456789'})).status,400);
  const submits=await Promise.all([1,2,3].map(n=>post('/api/feedback',{...fixture,alias:'T0'+n})));assert(submits.every(r=>r.status===201));assert.equal(JSON.parse(await readFile(feedbackFile,'utf8')).length,3);
