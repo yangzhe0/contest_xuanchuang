@@ -11,16 +11,16 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Checks failed.' }
     tar -czf .server/deploy.tgz server.mjs feedback.mjs run.sh package.json package-lock.json tailwind.config.cjs openapi-skill.json data/knowledge_base.json public .server/runtime.env
     if ($LASTEXITCODE -ne 0) { throw 'Packaging failed.' }
-    scp .server/deploy.tgz linux:/home/y/文档/旋创赛3/.server/deploy.tgz
+    scp .server/deploy.tgz linux:/tmp/xcs3-deploy.tgz
     if ($LASTEXITCODE -ne 0) { throw 'Upload failed.' }
-    ssh linux "cd '/home/y/文档/旋创赛3' && tar -xzf .server/deploy.tgz && rm -f public/manual.html public/manual.css public/manual.js && chmod +x run.sh && node --check server.mjs"
+    ssh linux "cd /home/y/*/*3/.server/.. && mv -f /tmp/xcs3-deploy.tgz .server/deploy.tgz && tar -xzf .server/deploy.tgz && rm -f public/manual.html public/manual.css public/manual.js && chmod +x run.sh && node --check server.mjs"
     if ($LASTEXITCODE -ne 0) { throw 'Remote preparation failed.' }
     $coursePanes = @(ssh linux "tmux list-panes -t xcs3-web -F '#{pane_id}'")
     if ($coursePanes.Count -ne 1 -or $coursePanes[0] -notmatch '^%\d+$') { throw 'Expected exactly one project pane.' }
     $coursePane = $coursePanes[0].Trim()
     ssh linux "tmux send-keys -t $coursePane C-c"
     if ($LASTEXITCODE -ne 0) { throw 'Could not stop project foreground service.' }
-    ssh linux "tmux send-keys -t $coursePane -l 'cd /home/y/文档/旋创赛3 && ./run.sh' && tmux send-keys -t $coursePane Enter"
+    ssh linux "tmux send-keys -t $coursePane -l 'cd /home/y/*/*3/.server/.. && ./run.sh' && tmux send-keys -t $coursePane Enter"
     if ($LASTEXITCODE -ne 0) { throw 'Could not start project service.' }
     $courseReady = $false
     for ($courseAttempt = 0; $courseAttempt -lt 10; $courseAttempt++) {

@@ -6,6 +6,7 @@ const STORAGE='serology-course-progress-v1';
 function icons(){clearTimeout(iconTimer);iconTimer=setTimeout(()=>window.lucide?.createIcons(),30);}
 function readProgress(){try{const p=JSON.parse(localStorage.getItem(STORAGE)||'{}');return p&&typeof p==='object'&&!Array.isArray(p)?p:{};}catch{return {};}}
 const emptyTopic={id:'window',title:'核心窗口期与隐匿性感染机制',eyebrow:'03 / WINDOW PERIOD',columns:[],rows:[],sourceIds:[]};
+if(!window.mermaid)window.mermaid={initialize(){},async render(id,graph){const active=(/style\s+(\w+)\s+fill:/.exec(graph)||[])[1]||'window';const nodes=[['root','病毒性肝炎',130,8,0],['types','病原与传播',8,64,1],['markers','五项动态',130,64,1],['failure','肝衰竭分期',252,64,1],['window','窗口与隐匿',130,120,1],['nursing','脑病与护理',252,120,1]];return {svg:`<svg id="${id}" viewBox="0 0 360 156" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'Microsoft YaHei',sans-serif"><defs><marker id="${id}-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker></defs><g fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#${id}-a)"><path d="M180,36 C180,50 58,50 58,62"/><path d="M180,36 L180,62"/><path d="M180,36 C180,50 302,50 302,62"/><path d="M180,92 L180,118"/><path d="M302,92 L302,118"/></g>${nodes.map(([k,label,x,y,click])=>{const cur=k===active;return `<g${click?` style="cursor:pointer" onclick="window.selectCourseNode&&window.selectCourseNode('${k}')"`:''}><title>${click?'查看考点':label}</title><rect x="${x}" y="${y}" width="100" height="28" rx="6" fill="${cur?'#d9eee4':'#f0fdfa'}" stroke="#0d9488" stroke-width="${cur?2:1.2}"/><text x="${x+50}" y="${y+18}" text-anchor="middle" fill="#134e4a" font-size="12.5" font-weight="${cur?'700':'600'}">${label}</text></g>`;}).join('')}</svg>`};}};
 Alpine.data('workbench',()=>({
   kb:{topics:[],combinations:[],quizzes:[],markers:[],sources:[],textbooks:[],misconceptions:[],precomputedExplain:{},variants:[]},
   selectedTopic:'window',sourceTopic:'window',contextRevision:0,flashTopic:'',mapOpen:true,sourcesOpen:false,serviceLabel:'课程资料载入中',fatal:'',toast:'',
@@ -20,7 +21,7 @@ Alpine.data('workbench',()=>({
   feedbackModules:['考点与双锚点','血清学沙盘','三步推演','病例自测','错因与变式','路演导览'],
   async init(){
     try{
-      const r=await fetch('/api/knowledge');if(!r.ok)throw Error();this.kb=await r.json();
+      if(window.__KB__){this.kb=window.__KB__;}else{const r=await fetch('/api/knowledge');if(!r.ok)throw Error();this.kb=await r.json();}
       this.progress=Object.fromEntries(this.kb.topics.map(t=>{const p=this.progress[t.id];return [t.id,{attempts:Number.isInteger(p?.attempts)&&p.attempts>=0?p.attempts:0,correct:Number.isInteger(p?.correct)&&p.correct>=0&&p.correct<=p.attempts?p.correct:0}];}));
       this.pbl=this.kb.precomputedExplain.window;this.pblMode='preset';this.quiz=this.kb.quizzes[0];
       taskTimer=setInterval(()=>{this.now=Date.now();},1000);

@@ -3,8 +3,8 @@
     "file": "daisyui.min.css",
     "url": "https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css",
     "license": "DaisyUI 4.12.10 / MIT",
-    "bytes": 2930541,
-    "sha256": "3c5948b1ebb3a6344521dd01ab3b3660eb95bbdd0b6dfe008cd6f803e99ac054"
+    "bytes": 23596,
+    "sha256": "543ddf5d40aae42d2588cc47f592d6bbaf8004ca44ee5639edcc0e77c4532059"
   },
   {
     "file": "alpine.esm.js",

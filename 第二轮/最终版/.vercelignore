@@ -1,0 +1,7 @@
+node_modules
+.server
+.private
+.env*
+docs
+正式提交材料
+public/vendor/mermaid.min.js

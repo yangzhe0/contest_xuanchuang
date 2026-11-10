@@ -14,8 +14,8 @@ const PORT=Number(process.env.PORT||24188);
 if(PORT!==24188 || (process.env.HOST&&process.env.HOST!=='127.0.0.1')) throw new Error('Project port / host mismatch');
 const origin=process.env.PUBLIC_ORIGIN||process.env.BUDDY_PUBLIC_ORIGIN||'https://study3.zheoi.com';
 if(origin!=='https://study3.zheoi.com') throw new Error('Project public origin mismatch');
-const origins=new Set([origin,`http://localhost:${PORT}`,`http://127.0.0.1:${PORT}`]);
-const hosts=new Set([new URL(origin).host,`localhost:${PORT}`,`127.0.0.1:${PORT}`]);
+const origins=new Set([origin,'https://study3-api.zheoi.com','https://study3-origin.zheoi.com',`http://localhost:${PORT}`,`http://127.0.0.1:${PORT}`]);
+const hosts=new Set([new URL(origin).host,'study3-api.zheoi.com','study3-origin.zheoi.com',`localhost:${PORT}`,`127.0.0.1:${PORT}`]);
 const gateways=[process.env.BUDDY_API_BASE,process.env.BUDDY_API_FALLBACK].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i);
 let active=0;
 const rate=new Map(),cache=new Map();
@@ -127,10 +127,11 @@ const server=http.createServer(async(req,res)=>{
     if(req.method!=='GET'&&req.method!=='HEAD')return send(res,405,{error:'不支持的方法'});
     if(!files[p])return send(res,404,{error:'未找到页面'});
     const f=files[p],ext=path.extname(f),type=({'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.txt':'text/plain','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'})[ext]||'application/octet-stream';
-    let asset=assetCache.get(f);if(!asset){const data=await readFile(path.join(root,f));asset={data};if(data.length>1500&&!type.startsWith('image/')){asset.br=brotliCompressSync(data,{params:{[zlibConstants.BROTLI_PARAM_QUALITY]:4}});asset.gzip=gzipSync(data);}assetCache.set(f,asset);}
+    let asset=assetCache.get(f);if(!asset){let data=await readFile(path.join(root,f));if(f==='public/index.html')data=Buffer.from(data.toString('utf8').replace('</head>',`<script>window.__KB__=${JSON.stringify(kb)};</script></head>`),'utf8');asset={data};if(data.length>1000&&!type.startsWith('image/')){asset.br=brotliCompressSync(data,{params:{[zlibConstants.BROTLI_PARAM_QUALITY]:11}});asset.gzip=gzipSync(data,{level:9});}assetCache.set(f,asset);}
     const accept=String(req.headers['accept-encoding']||''),encoding=accept.includes('br')&&asset.br?'br':accept.includes('gzip')&&asset.gzip?'gzip':null;
-    const payload=encoding?asset[encoding]:asset.data;
-    res.writeHead(200,{'Content-Type':type+(type.startsWith('image/')?'':'; charset=utf-8'),'Content-Length':payload.length,...(encoding?{'Content-Encoding':encoding}:{}),'Vary':'Origin, Accept-Encoding','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Cache-Control':p.startsWith('/vendor/')?'public, max-age=86400':'no-store, max-age=0',...(!p.startsWith('/vendor/')?{'CDN-Cache-Control':'no-store','Cloudflare-CDN-Cache-Control':'no-store'}:{}),'Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"});res.end(req.method==='HEAD'?undefined:payload);
+    const payload=encoding?asset[encoding]:asset.data,immutable=p.startsWith('/vendor/')||(url.searchParams.has('v')&&(ext==='.js'||ext==='.css'));
+    const cacheHdr=immutable?{'Cache-Control':'public, max-age=604800, immutable'}:(f==='public/index.html'?{'Cache-Control':'public, max-age=300, s-maxage=86400','CDN-Cache-Control':'public, max-age=86400','Cloudflare-CDN-Cache-Control':'public, max-age=86400'}:{'Cache-Control':'no-store, max-age=0','CDN-Cache-Control':'no-store','Cloudflare-CDN-Cache-Control':'no-store'});
+    res.writeHead(200,{'Content-Type':type+(type.startsWith('image/')?'':'; charset=utf-8'),'Content-Length':payload.length,...(encoding?{'Content-Encoding':encoding}:{}),'Vary':'Origin, Accept-Encoding','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin',...cacheHdr,'Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"});res.end(req.method==='HEAD'?undefined:payload);
   }catch(e){send(res,e.status||500,{error:e.status?e.message:'服务暂忙，请稍后重试'});}
 });
 server.requestTimeout=100000;server.headersTimeout=10000;
