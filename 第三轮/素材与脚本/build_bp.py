@@ -7,7 +7,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, KeepTogether
 
-ROOT = Path(r"c:\Users\Y\Documents\xuanchuang-2026")
+ROOT = Path(__file__).resolve().parents[2]  # 仓库根：第三轮/素材与脚本/ → ../..
 OUT_DIR = ROOT / "第三轮" / "简明商业计划书"
 MD_OUT = OUT_DIR / "赛道一（03）2的10次幂-简明商业计划书.md"
 PDF_OUT = OUT_DIR / "赛道一（03）2的10次幂-简明商业计划书.pdf"

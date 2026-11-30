@@ -12,7 +12,7 @@ from pptx.enum.shapes import MSO_SHAPE
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-ROOT = Path(r"c:\Users\Y\Documents\xuanchuang-2026")
+ROOT = Path(__file__).resolve().parents[2]  # 仓库根：第三轮/素材与脚本/ → ../..
 TEMPLATE_PATH = ROOT / "第三轮" / "官方文件" / "展示模板-易拉宝_80x200cm.pptx"
 OUT_DIR = ROOT / "第三轮" / "展示版面"
 ASSETS_DIR = OUT_DIR / "assets"
@@ -25,8 +25,9 @@ PPTX_LONG = OUT_DIR / "旋创赛-赛道一-内科学·传染病学数字伴学�
 PDF_MAIN = OUT_DIR / "赛道一（03）2的10次幂.pdf"
 PREVIEW_PNG = OUT_DIR / "展示版面预览.png"
 
-QR_STUDY3 = ASSETS_DIR / "qr_study3.png"
-QR_VOTE = ASSETS_DIR / "qr_vote.png"
+BP_ASSETS = ROOT / "第三轮" / "简明商业计划书" / "assets"  # 去重后二维码/配图唯一副本
+QR_STUDY3 = BP_ASSETS / "qr_study3.png"
+QR_VOTE = ASSETS_DIR / "qr_vote.png"  # 投票码仅在处理后素材中保留的唯一副本
 
 # Crop out empty browser side gutters & scrollbar (165..2035 x 0..1173 -> 1870x1173)
 # and upscale 2x with Lanczos + crisp UnsharpMask so screenshots are ultra-sharp in PPTX/PDF
